@@ -17,7 +17,7 @@ accounts, or decisions.
 ## Read this first
 
 - [`REVIEW.md`](REVIEW.md) — one combined file: the review package plus all
-  design documents 01–15, audit responses 17–19, and the index. Attach this single file to an
+  design documents 01–15, audit responses 17–19, the platform capability matrix 20, and the index. Attach this single file to an
   agent/model to test the design, or read it end to end.
 - [`docs/design/16-paket-uji-agent-luar.md`](docs/design/16-paket-uji-agent-luar.md)
   — concept, context, direction, and the ready-to-use review prompt
@@ -33,14 +33,19 @@ edition follows with the level 1 build.
 1. **See** — this repository, self-describing: any agent or human can read it
    with no account or install and understand the system, its promise, limits,
    authority model, choices, and next step.
-2. **Install** — the way of working attaches to your agent platform: manifest,
-   versioned skills, workspace/role templates, a guided choice map, lockfile,
-   and init/doctor/upgrade/rollback/inject tooling. No new account or server.
-   Mandatory onboarding then makes it live for you, including a living
-   onboarding trace of what is done, pending, or skipped.
-3. **Connect** — a live connection to your hub. A core feature whose live
-   implementation waits for real need; its contracts already live
-   manually/semi-manually in your and your agent's hands.
+2. **Install and connect** — the way of working attaches to your agent
+   platform (manifest, versioned skills, templates, guided choice map,
+   lockfile, tooling), then you choose your hub backend and connecting tools
+   (native platform features, Git, Notion, Drive, Supabase/Postgres, a memory
+   engine, an MCP gateway). Features that need a connection are only active
+   after setup is verified: read, write-read-back, version, permissions, and
+   conflict handling. Mandatory onboarding then makes it live for you,
+   including a living onboarding trace of what is done, pending, or skipped,
+   and an honest per-installation label.
+3. **Connect live, in full** — Jalora's fuller live connection: hub server,
+   per-agent authentication and revocation, persistent operations, and live
+   announcement propagation. A core feature whose live implementation waits
+   for real need; its contracts already live manually/semi-manually.
 
 ## Principles
 
@@ -52,7 +57,7 @@ edition follows with the level 1 build.
 - **Authority only narrows.** Policy can be tightened at every hop, never
   loosened. Material actions stay your decision.
 - **Alive, not static.** A living onboarding trace, an announcement board in
-  every direction, knowledge care, and proactive automation offers inside
+  every direction, knowledge care, and optional proactive automation offers inside
   your mandate.
 - **Proven on ourselves first.** The owner is user number one; claims are
   measured in real use before anyone else relies on them.
