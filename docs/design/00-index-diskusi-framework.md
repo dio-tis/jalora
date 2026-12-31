@@ -142,3 +142,6 @@ Dokumen konsep, blueprint, dan kode dibedakan statusnya. Tidak ada file yang
 boleh mengklaim fitur aktif, koneksi terbukti, atau keamanan enforced sebelum
 bukti ujinya ada.
 
+
+
+**Keputusan Dio (1 Jan 2027): backend referensi vertical slice adalah Git privat lebih dulu; Supabase menjadi adapter kedua.** Keputusan ini mengunci backend slice untuk blueprint, terpisah dari rekomendasi produk dan pilihan hub pribadi Dio.

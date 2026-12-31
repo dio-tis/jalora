@@ -184,3 +184,6 @@ sampai habis, membedakan fakta/asumsi/pendapat, menilai pemahaman, celah,
 matriks platform, skor tingkat 1–2, dan putusan eksplisit: cukup baik untuk
 lanjut menyusun blueprint, atau masih perlu revisi dulu beserta daftar
 revisinya. Prompt lengkap ada di file 16.
+
+
+**Keputusan Dio (1 Jan 2027): backend referensi vertical slice adalah Git privat lebih dulu; Supabase menjadi adapter kedua.** Keputusan ini mengunci backend slice untuk blueprint, terpisah dari rekomendasi produk dan pilihan hub pribadi Dio.
