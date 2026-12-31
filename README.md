@@ -11,13 +11,13 @@ being taught from zero again, and without you losing control of your data,
 accounts, or decisions.
 
 > Status: **design phase, beta 0.x.** This repository currently hosts the
-> finalized design documents for independent review before the level 1 build.
+> design documents, revised after independent review, as concept-test material before a mature blueprint and any build.
 > Nothing here is a maturity claim.
 
 ## Read this first
 
 - [`REVIEW.md`](REVIEW.md) — one combined file: the review package plus all
-  design documents 01–15 and the index. Attach this single file to an
+  design documents 01–15, audit responses 17–19, and the index. Attach this single file to an
   agent/model to test the design, or read it end to end.
 - [`docs/design/16-paket-uji-agent-luar.md`](docs/design/16-paket-uji-agent-luar.md)
   — concept, context, direction, and the ready-to-use review prompt
