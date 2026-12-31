@@ -136,3 +136,6 @@ Perubahan arah memperbarui file poinnya dan index ini di sesi yang sama.
 Dokumen konsep, blueprint, dan kode dibedakan statusnya. Tidak ada file yang
 boleh mengklaim fitur aktif, koneksi terbukti, atau keamanan enforced sebelum
 bukti ujinya ada.
+
+- `20-riset-matriks-kapabilitas-platform.md` — riset matriks kapabilitas
+  platform fokus web AI UI dan label jujur per instalasi.
