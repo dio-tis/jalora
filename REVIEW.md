@@ -1,11 +1,123 @@
 # Jalora — Paket Uji Lengkap Revisi Audit (satu file)
 
-Berisi paket uji revisi (16), dokumen diskusi 01–15 revisi audit, tanggapan audit dan sanggahan arah (17–19), riset matriks kapabilitas platform (20), dan index.
+Revision: audit-revisi-2027-01-01. Berisi peta repo (24), paket uji (16), dokumen konsep 01–15 revisi audit, tanggapan/sanggahan/riset/katalog/sintesis (17–23), index, dan detail katalog tools (22a–22d). Lampirkan sekali ke agent/model penguji atau penyusun blueprint.
 
 
 ---
 
-<!-- ===== 16-paket-uji-agent-luar.md ===== -->
+<!-- ===== docs/design/24-peta-repo-bahan-blueprint.md ===== -->
+
+# 24 — Peta Repo dan Bahan Pembuatan Blueprint
+
+Tanggal: 1 Januari 2027 · Revisi: audit-revisi-2027-01-01 ·
+Status: bahan uji konsep Fase 0 dan bahan pembuatan blueprint antar-agent.
+Bukan blueprint final. Bukan izin build. Build hanya setelah Dio bilang
+build.
+
+## Tujuan repo saat ini
+
+Repo ini dibersihkan dan dilengkapi agar agent mana pun, dari chat baru
+tanpa konteks sebelumnya, bisa:
+
+1. Memahami Jalora, janji, batas, tingkat, dan statusnya tanpa mengarang.
+2. Menilai apakah bahan ini cukup baik untuk lanjut menyusun blueprint, atau
+   masih perlu revisi dulu.
+3. Menyusun blueprint Jalora dari bahan yang sama, agar blueprint antar-agent
+   bisa dibandingkan dan celahnya saling diisi.
+
+## Peta baca
+
+### Pintu masuk
+
+- `README.md` — pintu manusia dan agent: definisi, status, tiga tingkat,
+  prinsip, dan peta file.
+- `REVIEW.md` — satu file gabungan seluruh bahan uji revisi audit. Lampirkan
+  file ini sekali ke agent/model penguji atau penyusun blueprint.
+- File ini (24) — peta repo, urutan baca, dan kontrak bahan blueprint.
+
+### Konsep inti (01–15)
+
+Dokumen diskusi revisi audit, berurutan: masalah dan janji hasil; definisi
+dan batas framework; lima pilar; perjalanan user; tingkat 1 repo; tingkat 2
+install dan terkoneksi; onboarding wajib dan jejak hidup; siklus knowledge
+dan belajar; propagasi dan papan pengumuman; kewenangan dan keamanan;
+tingkat 3 kontrak; pembuktian di kita dulu; open source dan publikasi;
+roadmap; sintesis garis besar.
+
+### Paket uji dan audit (16–23)
+
+- 16 paket uji agent luar revisi, termasuk prompt pengujian.
+- 17 tanggapan audit ChatGPT pertama; 18 tanggapan audit Gemini pertama.
+- 19 sanggahan Dio: arah hub dan tools penghubung sejak awal.
+- 20 riset matriks kapabilitas platform, termasuk koreksi audit revisi.
+- 21 tanggapan audit Gemini atas revisi.
+- 22 katalog tools aktivasi Jalora; detailnya di `docs/research/tools/`
+  (22a backend/memory, 22b gateway/konektor/docs, 22c distribusi/skill/
+  policy/adapter, 22d keamanan/eval/sync).
+- 23 sintesis audit revisi ChatGPT dan Gemini: skor, temuan bersama, dan
+  tiga paket pekerjaan blueprint.
+- Laporan audit mentah ada di `docs/audit/` untuk verifikasi.
+
+### Index
+
+`00-index-diskusi-framework.md` adalah index seluruh pembahasan, keputusan,
+dan pengingat terbuka.
+
+## Keputusan yang sudah dikunci bahan ini
+
+- Jalora adalah composition layer open source Apache-2.0: peta, kontrak
+  logis kanonis, template, skill, dan policy. Bukan LLM, runtime, vendor,
+  atau layanan hosted yang memegang data user.
+- Backend hub pilihan user; tools penghubung di luar framework, resepnya di
+  dalam framework; fitur koneksi aktif hanya setelah setup terkoneksi
+  terverifikasi lewat gerbang aktivasi.
+- Label jujur per instalasi dan mode operasional background/session-start/
+  manual; kelas keamanan install-time, runtime hard enforcement, dan
+  prompt-only advisory.
+- HOT/WARM/COLD, meta-tugas opsional, platform target pertama Muse
+  (provisional/unverified sampai uji tangan), adopsi agentskills.io dan
+  Microsoft APM bila teruji.
+- Skor audit revisi: tingkat 1 sekitar 7/10, tingkat 2 sekitar 4–4,5/10.
+  Cukup matang untuk menyusun blueprint, belum cukup untuk blueprint final
+  atau build.
+
+## Yang wajib dihasilkan blueprint dari bahan ini
+
+Blueprint bukan rangkuman ulang. Ia harus menghasilkan artefak yang bisa
+diperiksa:
+
+1. Arsitektur: komponen, alur data, trust boundary, hubungan
+   agent–backend–gateway.
+2. Kontrak mesin: manifest, schema definitif entitas inti, ID, versi,
+   migrasi, kompatibilitas, contoh valid/invalid, conformance test.
+3. Backend: capability profile/tier per backend, satu jalur tulis
+   otoritatif, atomicity/concurrency/idempotency/konflik, resep setup dan
+   koneksi, ekspor/impor, fitur yang dinonaktifkan per backend.
+4. Adapter: capability matrix berbasis uji, bootstrap HOT yang benar-benar
+   termuat, pemanggilan dan refresh hub, jadwal, izin, label per instalasi.
+5. Keamanan: threat model menjadi kontrol spesifik, model kredensial per
+   agent, secret scanner terpilih dan teruji, enforcement, revoke, audit,
+   uji negatif teknis.
+6. UX: state machine onboarding, skip, gagal koneksi, retry, resume,
+   doctor, bahasa untuk user non-teknis.
+7. Pengujian: conformance suite, vertical slice dua agent, rollback, beban
+   konteks/token, kriteria gagal.
+8. Katalog aktivasi: pilihan tools per kategori dari file 22 dan riset
+   pendampingnya, dengan harga dan batas yang diverifikasi ulang saat
+   aktivasi.
+
+## Cara menguji bahan ini dari chat baru
+
+Lampirkan `REVIEW.md` terbaru dan beri link repo. Minta penguji membaca
+sampai habis, membedakan fakta/asumsi/pendapat, menilai pemahaman, celah,
+matriks platform, skor tingkat 1–2, dan putusan eksplisit: cukup baik untuk
+lanjut menyusun blueprint, atau masih perlu revisi dulu beserta daftar
+revisinya. Prompt lengkap ada di file 16.
+
+
+---
+
+<!-- ===== docs/design/16-paket-uji-agent-luar.md ===== -->
 
 # Jalora — Paket Uji untuk Agent/Model Lain
 
@@ -480,7 +592,7 @@ diputuskan; temuan detail ditutup dalam blueprint mengikuti kontrak yang ada.
 
 ---
 
-<!-- ===== diskusi-01-masalah-dan-janji-hasil.md ===== -->
+<!-- ===== docs/design/diskusi-01-masalah-dan-janji-hasil.md ===== -->
 
 # Diskusi 01 — Masalah dan Janji Hasil
 
@@ -890,7 +1002,7 @@ eksplisit. Lanjut ke nomor 2: definisi dan batas framework.
 
 ---
 
-<!-- ===== diskusi-02-definisi-dan-batas-framework.md ===== -->
+<!-- ===== docs/design/diskusi-02-definisi-dan-batas-framework.md ===== -->
 
 # Diskusi 02 — Definisi dan Batas Framework
 
@@ -1174,7 +1286,7 @@ jelas, usulannya belum matang.
 
 ---
 
-<!-- ===== diskusi-03-lima-pilar-konsep.md ===== -->
+<!-- ===== docs/design/diskusi-03-lima-pilar-konsep.md ===== -->
 
 # Diskusi 03 — Lima Pilar Konsep
 
@@ -1463,7 +1575,7 @@ gerbang aktivasi yang eksplisit.
 
 ---
 
-<!-- ===== diskusi-04-perjalanan-user.md ===== -->
+<!-- ===== docs/design/diskusi-04-perjalanan-user.md ===== -->
 
 # Diskusi 04 — Perjalanan User
 
@@ -1697,7 +1809,7 @@ yang menjadi haknya.
 
 ---
 
-<!-- ===== diskusi-05-tingkat-1-repo.md ===== -->
+<!-- ===== docs/design/diskusi-05-tingkat-1-repo.md ===== -->
 
 # Diskusi 05 — Tingkat 1: Repo yang Menjelaskan Dirinya
 
@@ -1885,7 +1997,7 @@ dinyatakan bahan uji konsep, bukan tingkat 1 yang tercapai.
 
 ---
 
-<!-- ===== diskusi-06-tingkat-2-install.md ===== -->
+<!-- ===== docs/design/diskusi-06-tingkat-2-install.md ===== -->
 
 # Diskusi 06 — Tingkat 2: Install, Aktivasi, dan Cara Kerja Menempel
 
@@ -2215,7 +2327,7 @@ kriteria stabilnya jelas dan operasional; tidak ada lagi lompatan dari
 
 ---
 
-<!-- ===== diskusi-07-onboarding-wajib.md ===== -->
+<!-- ===== docs/design/diskusi-07-onboarding-wajib.md ===== -->
 
 # Diskusi 07 — Onboarding Wajib dan Gerbang Aktivasi
 
@@ -2477,7 +2589,7 @@ yang diklaim aktif sebelum gerbangnya lulus.
 
 ---
 
-<!-- ===== diskusi-08-siklus-knowledge-belajar.md ===== -->
+<!-- ===== docs/design/diskusi-08-siklus-knowledge-belajar.md ===== -->
 
 # Diskusi 08 — Siklus Knowledge dan Belajar
 
@@ -2681,7 +2793,7 @@ terukur terutama lewat transfer tanpa trial-error ulang.
 
 ---
 
-<!-- ===== diskusi-09-propagasi-papan-pengumuman.md ===== -->
+<!-- ===== docs/design/diskusi-09-propagasi-papan-pengumuman.md ===== -->
 
 # Diskusi 09 — Propagasi dan Papan Pengumuman
 
@@ -2879,7 +2991,7 @@ platform penerima.
 
 ---
 
-<!-- ===== diskusi-10-kewenangan-keamanan.md ===== -->
+<!-- ===== docs/design/diskusi-10-kewenangan-keamanan.md ===== -->
 
 # Diskusi 10 — Kewenangan dan Keamanan
 
@@ -3132,7 +3244,7 @@ klaim keamanan yang melebihi mekanisme yang terbukti.
 
 ---
 
-<!-- ===== diskusi-11-tingkat-3-kontrak.md ===== -->
+<!-- ===== docs/design/diskusi-11-tingkat-3-kontrak.md ===== -->
 
 # Diskusi 11 — Tingkat 3: Kontrak Hidup, Backend Pilihan User, dan Gerbang Aktivasi
 
@@ -3529,7 +3641,7 @@ yang mencegah server dibangun sebelum fondasinya terbukti.
 
 ---
 
-<!-- ===== diskusi-12-pembuktian-dogfood.md ===== -->
+<!-- ===== docs/design/diskusi-12-pembuktian-dogfood.md ===== -->
 
 # Diskusi 12 — Pembuktian di Kita Dulu
 
@@ -3784,7 +3896,7 @@ untuk gagal terlihat bila janji Jalora belum terbukti.
 
 ---
 
-<!-- ===== diskusi-13-open-source-publikasi.md ===== -->
+<!-- ===== docs/design/diskusi-13-open-source-publikasi.md ===== -->
 
 # Diskusi 13 — Open Source dan Publikasi
 
@@ -3982,7 +4094,7 @@ yang mendahului bukti.
 
 ---
 
-<!-- ===== diskusi-14-roadmap-build.md ===== -->
+<!-- ===== docs/design/diskusi-14-roadmap-build.md ===== -->
 
 # Diskusi 14 — Roadmap Jalora: Blueprint Dulu, Build Kemudian
 
@@ -4227,7 +4339,7 @@ untuk mencegah build dimulai sebelum Dio bilang build.
 
 ---
 
-<!-- ===== diskusi-15-garis-besar-sintesis.md ===== -->
+<!-- ===== docs/design/diskusi-15-garis-besar-sintesis.md ===== -->
 
 # Diskusi 15 — Sintesis Garis Besar Jalora
 
@@ -4510,7 +4622,7 @@ harus sesuai blueprint yang matang itu.
 
 ---
 
-<!-- ===== 17-tanggapan-audit-chatgpt.md ===== -->
+<!-- ===== docs/design/17-tanggapan-audit-chatgpt.md ===== -->
 
 # 17 — Tanggapan atas Audit ChatGPT
 
@@ -4687,7 +4799,7 @@ atas semua sanggahan serta konteks yang sebelumnya belum terlampir.
 
 ---
 
-<!-- ===== 18-tanggapan-audit-gemini.md ===== -->
+<!-- ===== docs/design/18-tanggapan-audit-gemini.md ===== -->
 
 # 18 — Tanggapan atas Audit Gemini
 
@@ -4820,7 +4932,7 @@ dan kedua penguji diminta cek ulang dengan jawaban atas semua sanggahan.
 
 ---
 
-<!-- ===== 19-sanggahan-dio-arah-hub-tools.md ===== -->
+<!-- ===== docs/design/19-sanggahan-dio-arah-hub-tools.md ===== -->
 
 # 19 — Sanggahan Dio: Arah Hub dan Tools Penghubung
 
@@ -4895,7 +5007,7 @@ diaktifkan, tetapi sampai benar-benar terkoneksi.
 
 ---
 
-<!-- ===== 20-riset-matriks-kapabilitas-platform.md ===== -->
+<!-- ===== docs/design/20-riset-matriks-kapabilitas-platform.md ===== -->
 
 # 20 — Riset Matriks Kapabilitas Platform
 
@@ -5084,10 +5196,257 @@ tangan, bukan karena dokumentasi vendor menyebut fiturnya ada.
 5. Hasil uji ini masuk blueprint sebagai tabel adapter dan label, sebelum
    blueprint diuji ulang antar-AI dan sebelum build apa pun.
 
+## Koreksi audit revisi ChatGPT (1 Jan 2027)
+
+- Baris Muse berstatus **provisional/unverified** sampai capability
+  matrix-nya diuji tangan pada vertical slice; label terhubung penuh belum
+  dipakai sebagai status sekarang.
+- Custom MCP ChatGPT menurut audit terbatas Business dan Enterprise/Edu di
+  web; jangan jadikan jalur default akun personal. Scheduled Tasks tidak
+  otomatis membaca file Project. Baris ChatGPT web dan desktop dipisah.
+- Label default Gemini web untuk instalasi di Indonesia adalah **snapshot
+  terkelola/manual**; custom MCP hanya bila syarat wilayah, akun, bahasa,
+  History, dan akses terbukti terpenuhi. Skill tersedia lintas chat dan
+  diterapkan ketika relevan, bukan jaminan termuat di setiap prompt.
+- Sumber OpenClaw diganti/dilengkapi dokumentasi resmi docs.openclaw.ai saat
+  adapter dibangun; workspace OpenClaw adalah working directory, bukan
+  otomatis sandbox keamanan.
+- Setiap sel matriks final menyimpan bukti: sumber resmi, tanggal
+  verifikasi, akun/paket/wilayah, cara uji, hasil, dan label jaminan.
+
 
 ---
 
-<!-- ===== 00-index-diskusi-framework.md ===== -->
+<!-- ===== docs/design/21-tanggapan-audit-gemini-revisi.md ===== -->
+
+# 21 — Tanggapan Audit Gemini atas Revisi
+
+Tanggal: 1 Januari 2027 · Laporan mentah:
+`audit/audit-gemini-revisi-2027-01-01.txt`.
+
+## Apakah Gemini benar-benar memeriksa revisi?
+
+Ya, setidaknya lampiran revisinya. Pemahamannya memuat backend pilihan
+user, gerbang aktivasi lima verifikasi, label per instalasi, mode
+operasional, kelas keamanan, dan file 20 matriks kapabilitas; tabelnya
+menilai 12 sanggahan lama satu per satu dengan rujukan bagian dokumen.
+Tidak ada bukti ia membuka repo GitHub secara terpisah, tetapi itu tidak
+material karena lampiran gabungan adalah isi repo yang sama.
+
+## Penilaian validitas
+
+Audit ini valid dan berguna. Skor naik dari tingkat 1 6,5 menjadi 7,0 dan
+tingkat 2 3,5 menjadi 4,0. Enam sanggahan dinilai tertutup, lima tertutup
+sebagian, dan satu belum tertutup: kontrak mesin aktual. Itu penilaian yang
+jujur — revisi menutup arah dan batasnya, belum membuktikan mekanismenya.
+
+Tiga celah baru yang diajukan juga valid sebagai pekerjaan blueprint:
+
+1. **Sinkronisasi dan split-brain multi-backend.** Kombinasi backend tanpa
+   satu jalur tulis otoritatif per workspace, idempotency key, dan
+   pemeriksaan versi/CAS bisa saling menimpa. Blueprint harus menetapkan
+   authoritative write-path, read-replica/index, dan conflict_state.
+2. **Tier backend minimum.** Notion/Drive/native tidak punya primitif audit
+   append-only dan rollback atomik yang sama dengan Git/Postgres. Blueprint
+   harus menetapkan tier backend dengan capability downgrade dan sidecar
+   yang terdokumentasi, bukan menjanjikan portabilitas penuh yang seragam.
+3. **Batas tingkat 2 vs 3 harus fungsional.** Supabase + gateway MCP secara
+   arsitektur sudah service hub. Batasnya perlu didefinisikan dari fitur:
+   tingkat 2 konektor baca/tulis satu hub; tingkat 3 auth/revocation
+   multi-principal terpusat, inbox live push/webhook, dan layanan terkelola.
+
+Catatan matriksnya juga diterima: konektor yang ada tidak otomatis memenuhi
+operasi hub Jalora, dan label aman default Gemini web adalah snapshot
+terkelola/manual sampai write-back terverifikasi tangan.
+
+## Kesimpulan tahap
+
+Dokumen revisi cukup matang untuk menyusun draf blueprint Fase 0 berbasis
+asumsi yang dikunci untuk diuji vertical slice, belum cukup untuk blueprint
+final beku. Tiga hal wajib sebelum blueprint: capability matrix Muse
+terverifikasi tangan + reference backend tunggal vertical slice; draf schema
+mesin inti dengan contoh valid/invalid; threat model dan enforcement
+boundary per tier backend termasuk scanner non-Git dan aturan
+konflik/idempotency.
+
+Menunggu audit revisi ChatGPT sebelum keputusan tahap berikutnya.
+
+
+---
+
+<!-- ===== docs/design/22-katalog-tools-aktivasi-jalora.md ===== -->
+
+# 22 — Katalog Tools Aktivasi Jalora
+
+Tanggal riset: 1 Januari 2027 · Status: riset bahan blueprint, bukan build,
+bukan signup. Harga dicek dari sumber resmi pada tanggal riset; angka yang
+tidak terverifikasi ditandai di file kategori dan wajib dicek ulang saat
+aktivasi karena harga dan fitur berubah cepat.
+
+Katalog ini adalah peta pilihan aktivasi Jalora. Setiap kategori fitur punya
+kandidat pembanding, rekomendasi utama, opsi, yang di-skip, model
+gratis/freemium/berbayar, dan untuk siapa. User tetap memilih; pilihan yang
+dipilih wajib di-setup sampai terkoneksi terverifikasi lewat gerbang aktivasi
+sebelum fiturnya dinyatakan aktif.
+
+## File kategori
+
+- `riset-tools/22a-backend-hub-memory.md` — backend hub, storage,
+  memory/knowledge engine (17 kandidat, ±13,5 ribu kata).
+- `riset-tools/22b-gateway-mcp-konektor-docs.md` — gateway MCP, konektor
+  SaaS, peta dokumentasi resmi, registry (17 kandidat).
+- `riset-tools/22c-distribusi-skill-policy-adapter.md` — distribusi, install,
+  skill, policy, adapter platform.
+- `riset-tools/22d-keamanan-eval-sync.md` — secret scanner, policy/
+  enforcement, eval/observability, sandbox, sync/backup (19 kandidat).
+
+## Rekomendasi utama per kategori
+
+### Backend hub dan memory
+
+- Record kanonis Tier A: **GitHub** default (Free $0, Team $4/user/bln),
+  **GitLab self-managed** untuk kedaulatan, **Neon** referensi Postgres SaaS
+  utama (branch, instant restore, pgvector, RLS, usage-based), **Supabase**
+  opsi bundel (Pro $25/bln), Postgres self-host jalur kedaulatan.
+- Permukaan manusia Tier B: Notion/Anytype/AFFiNE selalu dengan sidecar
+  snapshot ke Tier A. Obsidian + Git menjadi Tier A dan rekomendasi utama
+  solo/local-first.
+- Arsip COLD: **Cloudflare R2** utama (10 GB-month gratis, egress gratis,
+  kunci immutable wajib karena versioning S3 tidak diimplementasikan).
+- Memory engine di atas record, bukan penggantinya: **EverOS self-host**
+  utama (Markdown kanonis + git, Apache-2.0), **Cognee** co-utama bersyarat
+  untuk graf relasi, Graphiti/Mem0/Letta opsi khusus. Hasil distilasi
+  otomatis berstatus kandidat sampai lulus validasi.
+- Skip sebagai hub kanonis: Cloudflare D1, Zep Cloud individu, OpenMemory
+  lokal lama.
+
+### Gateway MCP, konektor, peta docs
+
+- Gateway teknis/self-host: **MCPHub** (Apache-2.0 gratis, Enterprise $499
+  sekali bayar). AnythingMCP Community AGPL gratis sampai 3 user, Cloud
+  mulai €19/bln, tetapi fitur memory-nya tumpang tindih peran hub.
+- Konektor SaaS: **Composio** (gratis 100 ribu tool call/bln, Pro $29/bln;
+  kredensial tinggal di vendor dan dinyatakan eksplisit). Pipedream Connect
+  mulai $99/bln tahunan + $2/user. Zapier MCP gratis per call hanya sampai
+  5 Jan 2027.
+- Peta docs resmi: **llms.txt** selalu dicek dulu + **Context7** untuk
+  library spesifik versi (gratis 1.000 call/bln, Pro $10/seat).
+- Registry: **MCP Registry resmi** dulu; Smithery kini hanya direktori
+  penemuan setelah hosting-nya dimatikan 31 Okt 2026.
+
+### Distribusi, skill, policy, adapter
+
+- Format skill: **agentskills.io** utama (SKILL.md + progressive disclosure
+  memetakan HOT/WARM/COLD, Apache-2.0).
+- Manifest/lockfile/policy: **Microsoft APM** utama (lock SHA-256, policy
+  hanya bisa diperketat, compile ke banyak harness, Apache-2.0; policy-nya
+  install-time, bukan sandbox runtime).
+- Artefak kanonis: **GitHub Releases**; satu registry bahasa saja (npm bila
+  JS/TS, PyPI+uv bila Python); skills.sh kanal kedua berlabel jujur.
+- Adapter per permukaan dari kontrak yang sama: Claude plugin, ChatGPT
+  plugin skill+MCP, Gemini Skill SKILL.md, OpenClaw ClawHub, Hermes Skills
+  Hub tap. Homebrew tap dan MCPB opsi lanjutan.
+
+### Keamanan, eval, sync
+
+- Secret scanner: **Gitleaks** utama ($0, MIT) sebagai gerbang deterministik;
+  GitHub Secret Protection lapisan host; TruffleHog opsi audit.
+- Policy: **Cedar** utama otorisasi workspace/mandat, OPA untuk policy
+  kompleks. Policy bukan enforcement; enforcement dari ACL OS, RLS, izin
+  native, tool allowlist, atau sandbox.
+- Eval/observability: **Langfuse** utama (Hobby/self-host $0, Core $29);
+  instalasi dasar default tanpa observability eksternal.
+- Sandbox: **E2B** utama hosted. Sync/backup: Syncthing, rclone, B2/R2;
+  sync bukan backup dan bukan mekanisme konsistensi knowledge.
+- Paket minimum instalasi dasar ditargetkan $0.
+
+## Jalur aktivasi yang direkomendasikan
+
+1. **Default non-teknis:** GitHub record kanonis + permukaan manusia
+   Notion/Obsidian + R2 arsip + Composio/Zapier/Make konektor.
+2. **Agent-heavy/database:** Neon atau Supabase + R2 + Git + MCPHub.
+3. **Kedaulatan self-host:** GitLab CE/Postgres + EverOS/Cognee + MCPHub.
+4. **Solo local-first:** Obsidian + Git + Gitleaks + Langfuse self-host bila
+   perlu.
+5. **Semua jalur:** llms.txt + Context7 untuk peta docs, agentskills.io +
+   APM untuk distribusi/policy, gerbang aktivasi verifikasi yang sama, dan
+   label jujur per instalasi.
+
+Detail kandidat, harga, batas, dan tabel pembanding ada di empat file
+kategori. Katalog ini masuk bahan blueprint; pilihan final per kategori
+dikunci di blueprint, bukan di riset ini.
+
+
+---
+
+<!-- ===== docs/design/23-sintesis-audit-revisi-chatgpt-gemini.md ===== -->
+
+# 23 — Sintesis Audit Revisi ChatGPT dan Gemini
+
+Tanggal: 1 Januari 2027 · Laporan mentah:
+`audit/audit-chatgpt-revisi-2027-01-01.txt` dan
+`audit/audit-gemini-revisi-2027-01-01.txt`. Tanggapan Gemini: file 21.
+Katalog tools aktivasi: file 22.
+
+## Skor dan putusan bersama
+
+- Gemini: tingkat 1 6,5 → 7,0; tingkat 2 3,5 → 4,0.
+- ChatGPT: tingkat 1 6 → 7; tingkat 2 3 → 4,5.
+- Keduanya: revisi menutup sanggahan arah yang paling mendasar pada tingkat
+  desain; dokumen cukup matang untuk mulai menyusun blueprint, belum cukup
+  untuk mengesahkan blueprint final atau memulai build. Tidak perlu putaran
+  diskusi konsep lagi.
+
+## Temuan yang bertemu
+
+1. Kontrak logis kanonis belum menjamin kesetaraan perilaku backend.
+   Blueprint wajib backend capability profile/tier: atomicity, concurrency,
+   idempotency, version history, permission granularity, recovery; fitur
+   yang tidak didukung backend dinonaktifkan atau turun label. Satu jalur
+   tulis otoritatif per workspace.
+2. Koneksi tidak menjamin agent membaca hub pada setiap tugas. Blueprint
+   wajib mekanisme bootstrap per platform: HOT yang benar-benar selalu
+   termuat, kondisi pemanggilan hub, refresh, dan perilaku saat tool gagal
+   atau tidak dipanggil. Skill tersedia ≠ skill termuat ≠ data terbaru
+   terbaca.
+3. Kontrak mesin aktual belum ada: schema definitif, contoh valid/invalid,
+   migrasi/kompatibilitas, conformance test.
+4. Capability matrix harus berbasis uji tangan per instalasi/akun/paket/
+   wilayah, dengan bukti per sel. Label default Gemini web di Indonesia:
+   snapshot terkelola/manual. Custom MCP ChatGPT terbatas paket
+   Business/Enterprise/Edu menurut audit; Scheduled Tasks tidak otomatis
+   membaca file Project. Baris Muse provisional/unverified sampai diuji.
+5. Threat model harus menjadi kontrol spesifik: scanner terpilih dan
+   teruji, pemisahan secret detection dari klasifikasi PII, model
+   kredensial per agent, scope/revoke gateway, batas audit append-only.
+
+## Temuan ChatGPT yang langsung diperbaiki
+
+ChatGPT membuka repo publik dan menemukan README root masih membawa model
+lama tingkat 2 "install tanpa akun/server", sehingga tingkat 1 belum lulus
+di pintu masuknya. README sudah disinkronkan dengan desain revisi dan
+ter-push 1 Jan 2027. REVIEW.md gabungan di repo sudah versi revisi
+(5.232 baris lokal); angka 1.934 baris yang dilihat ChatGPT adalah versi
+sebelum push revisi terakhir atau cache.
+
+## Tiga paket pekerjaan blueprint
+
+1. Backend contract dan capability profile, dengan satu backend referensi
+   untuk vertical slice.
+2. Capability matrix berbasis pengujian nyata, Muse dulu lalu ChatGPT dan
+   Gemini, termasuk bootstrap HOT dan pemanggilan hub.
+3. Threat model dan jalur kredensial yang bisa diuji.
+
+Blueprint harus menghasilkan artefak yang bisa diperiksa: arsitektur,
+kontrak mesin, backend, adapter, keamanan, UX onboarding, dan pengujian
+conformance/vertical slice. Bukan rangkuman ulang dokumen diskusi.
+
+Build tetap menunggu izin eksplisit Dio.
+
+
+---
+
+<!-- ===== docs/design/00-index-diskusi-framework.md ===== -->
 
 # Index Diskusi Framework Jalora
 
@@ -5230,3 +5589,2867 @@ bukti ujinya ada.
 
 - `20-riset-matriks-kapabilitas-platform.md` — riset matriks kapabilitas
   platform fokus web AI UI dan label jujur per instalasi.
+
+
+---
+
+<!-- ===== docs/research/tools/22a-backend-hub-memory.md ===== -->
+
+# 22a — Riset Tools Aktivasi Jalora: Backend Hub, Storage, Memory/Knowledge Engine
+
+Tanggal riset: 1 Januari 2027 · Status: riset dokumen bahan blueprint,
+bukan build, bukan signup, bukan uji akun nyata.
+
+## Maksud dan cara membaca
+
+Jalora adalah framework open-source composition layer: backend hub adalah
+pilihan user, kontrak logisnya kanonis, dan fitur hanya dinyatakan aktif
+setelah gerbang aktivasi tools lulus verifikasi baca/tulis/versi/izin/
+konflik. Dokumen ini memetakan kandidat backend hub, storage, dan memory/
+knowledge engine agar peta pilihan aktivasi Jalora punya rekomendasi nyata
+per kategori fitur — bukan daftar nama tanpa penilaian.
+
+Tier backend dinilai per instalasi dan per plan, bukan per merek:
+**A** = audit append-only terverifikasi, rollback, ACL/RLS ditegakkan
+storage, versioning penuh setara Git/Postgres. **B** = parsial, butuh
+sidecar snapshot ke Tier A untuk audit/rollback tepercaya. **C** =
+snapshot/manual. Harga adalah harga daftar USD dari sumber resmi per
+1 Jan 2027; yang tidak terverifikasi ditandai apa adanya dan tidak boleh
+dijanjikan sebelum cek tangan.
+
+## Putusan ringkas
+
+- **Record kanonis Tier A:** GitHub (default) atau GitLab self-managed
+  (kedaulatan), dan/atau Postgres — Neon sebagai referensi SaaS, Supabase
+  opsi bundel, Postgres self-host jalur kedaulatan.
+- **Permukaan manusia Tier B:** Notion, Obsidian (+Git menjadi A), Anytype,
+  AFFiNE — selalu dengan sidecar snapshot ke Tier A.
+- **COLD/arsip:** Cloudflare R2 utama; Google Drive opsi arsip.
+- **Memory engine:** EverOS self-host utama (Markdown+git, Case→Skill),
+  Cognee co-utama bersyarat (graf), Graphiti opsi temporal, Mem0 opsi
+  per-end-user, Letta opsi khusus harness agen. Memory engine adalah
+  lapisan indeks/distilasi di atas record kanonis, bukan penggantinya.
+- **Skip sebagai hub kanonis:** Cloudflare D1 (cache/index edge saja),
+  Zep Cloud untuk individu, OpenMemory lokal lama.
+
+Detail per kandidat ada di tiga bagian berikut; tabel pembanding dan
+rekomendasi jalur aktivasi di akhir dokumen.
+
+---
+
+# Riset Tools Aktivasi Jalora — Bagian A: Git & Docs
+
+Tanggal riset: 1 Januari 2027 · Kelompok A: GitHub, GitLab, Notion,
+Google Drive, Obsidian, Anytype, AFFiNE.
+
+Konteks: Jalora adalah framework open-source *composition layer* —
+backend hub pilihan user, kontrak logis kanonis, gerbang aktivasi tools
+terkoneksi terverifikasi, label jujur per instalasi, HOT/WARM/COLD, tiga
+kelas keamanan (install-time policy / runtime hard enforcement /
+prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
+
+## Metode & kejujuran sumber
+
+- Harga dan fitur diambil dari halaman pricing/docs resmi vendor yang
+  terbaca per akhir Desember 2026–1 Jan 2027. URL resmi dicantumkan per
+  kandidat.
+- Angka yang hanya terbaca dari ringkasan pihak ketiga atas halaman
+  resmi, atau yang bertentangan antar-sumber, ditandai **belum
+  terverifikasi** dan tidak boleh dipakai sebagai janji aktivasi sebelum
+  dicek ulang di halaman resmi / saat setup.
+- Tier backend dinilai dari primitif: audit append-only, rollback,
+  RLS/ACL granular, versioning.
+  - **A** = penuh setara Git/Postgres: riwayat append-only yang bisa
+    diverifikasi, rollback atomik/revert, ACL ditegakkan storage.
+  - **B** = parsial: version history / ACL / audit sebagian; butuh
+    *sidecar* (mis. snapshot ekspor berkala ke Git) untuk audit dan
+    rollback yang bisa dipercaya.
+  - **C** = snapshot/manual: tidak ada audit/rollback/ACL yang
+    ditegakkan sistem; label jujurnya ekspor-snapshot.
+- Tier adalah label **per instalasi + per plan**, bukan per merek.
+  Contoh: Obsidian saja = C, Obsidian+Git = A. Notion Free ≠ Notion
+  Enterprise. Doctor Jalora wajib menampilkan tier hasil uji gerbang
+  aktivasi, bukan tier brosur.
+
+## Ringkasan matriks
+
+| Kandidat | Fungsi utama di Jalora | Koneksi agent | Tier | OSS/self-host | Harga mulai | Rekomendasi |
+|---|---|---|---|---|---|---|
+| GitHub | System of record kanonis (repo hub), audit, propagasi | Git native, REST/GraphQL API, MCP resmi | **A** (audit streaming Enterprise) | SaaS; Enterprise Server self-host berbayar | $0; Team $4/user/bln | **Utama** |
+| GitLab | System of record kanonis alternatif, self-host penuh | Git native, REST/GraphQL API, MCP bawaan | **A** (audit events Premium+) | CE open-source self-host gratis; SaaS | $0; Premium $29/user/bln tahunan | **Utama (self-host)** |
+| Notion | Permukaan manusia: WARM peta, database task/knowledge | API resmi, MCP resmi hosted | **B** (sidecar wajib utk audit) | SaaS proprietary saja | $0; Plus $10/seat/bln tahunan | **Utama sbg permukaan, bukan record tunggal** |
+| Google Drive | Arsip file COLD, dokumen kolaboratif Workspace | Drive API, MCP resmi GA Nov 2026 | **B−** (sidecar utk rollback) | SaaS proprietary saja | 15 GB $0; One Basic $1.99/bln | **Opsi** |
+| Obsidian | Vault lokal Markdown HOT/WARM/COLD solo | File lokal native, CLI resmi, MCP via plugin komunitas | **C → A bila +Git** | App closed-source gratis; data file terbuka | App $0; Sync $4/user/bln tahunan | **Utama (solo/local-first, +Git)** |
+| Anytype | Workspace objek local-first E2E, privasi | Local API + MCP resmi, headless CLI | **B** | Source-available; self-host sync network | $0; Plus $4/bln tahunan | **Opsi** |
+| AFFiNE | Workspace docs+whiteboard local-first, self-host | MCP resmi (read default; write belum terverifikasi GA) | **B** | Lisensi campuran; self-host ≤10 seat gratis | $0; Pro $6.75/bln tahunan | **Opsi** |
+
+---
+
+## 1. GitHub
+
+- **Fungsi dalam Jalora:** kandidat terkuat *system of record* kanonis.
+  Repo hub menyimpan kontrak logis, HOT tipis (bootstrap), WARM
+  (peta/skill), COLD (knowledge detail), paket propagasi, dan jejak
+  audit sebagai commit. Branch/PR menjadi mekanisme promosi knowledge
+  dengan persetujuan berjenjang; tag/release menjadi versi paket yang
+  disuntikkan ke workspace/agent lain dengan rollback.
+- **Fitur dipakai:** repo private/public, branch protection/rulesets,
+  required reviews + CODEOWNERS, pull request, Issues/Projects untuk
+  antrean promosi, Actions untuk doctor/eval/secret-scan deterministik,
+  webhooks, audit log (Enterprise), GitHub Apps dengan izin per-repo.
+- **Koneksi agent:** Git native (jalur paling jujur dan portabel),
+  REST/GraphQL API, dan MCP server resmi GitHub (hosted maupun lokal
+  open-source; toolset bisa dibatasi read-only). Token/App harus
+  least-privilege per repo — MCP tidak boleh lebih luas dari mandat.
+- **Tier: A.** Commit history append-only secara kriptografis (hash
+  chain), revert/rollback jelas, ACL per repo/org ditegakkan server,
+  branch protection = runtime hard enforcement untuk jalur tulis.
+  Catatan jujur: audit log API/streaming dan SSO/SCIM adalah fitur
+  Enterprise; di Free/Team, audit yang tersedia adalah riwayat commit
+  + PR, bukan audit log organisasi penuh. RLS setara baris tidak ada —
+  granularitasnya repo/path via CODEOWNERS, jadi workspace pribadi
+  sebaiknya repo terpisah, bukan folder dalam repo bersama.
+- **Batas penting:** Free tidak punya branch protection penuh untuk
+  repo private (itu Team); Actions minutes dan Packages storage
+  terbatas per plan; force-push oleh admin bisa menulis ulang sejarah
+  bila rulesets tidak mengunci — gerbang aktivasi wajib menguji
+  penolakan force-push dan push langsung ke branch terlindungi.
+- **OSS/self-host vs SaaS:** platform proprietary SaaS; self-host hanya
+  GitHub Enterprise Server (berbayar). Data tetap portabel karena Git:
+  clone adalah jalan keluar penuh — ini nilai anti-lock-in terbesar.
+- **Harga (resmi, https://github.com/pricing):** Free $0; Team
+  $4/user/bulan; Enterprise $21/user/bulan. Actions: 2.000 / 3.000 /
+  50.000 menit per bulan; Packages: 500 MB / 2 GB / 50 GB. Harga
+  personal Pro: belum terverifikasi dari halaman pricing utama.
+- **Rekomendasi: UTAMA** untuk hampir semua user, terutama tim dan
+  user yang sudah di ekosistem GitHub. Label instalasi: "Tier A,
+  runtime hard enforcement pada branch terlindungi; audit organisasi
+  penuh hanya Enterprise."
+
+## 2. GitLab
+
+- **Fungsi dalam Jalora:** system of record kanonis setara GitHub,
+  dengan keunggulan self-host open-source: user yang menolak SaaS
+  tetap dapat Tier A di server sendiri. Group/subgroup memetakan
+  workspace; merge request = promosi; CI/CD = doctor/eval/scanner.
+- **Fitur dipakai:** repo + protected branches, merge request approvals
+  dan CODEOWNERS, CI/CD pipelines, issue boards, audit events
+  (Premium+), audit event streaming (Ultimate), MCP server bawaan
+  dengan governance per-tool (beta, Premium/Ultimate) dan audit event
+  per tool-call MCP sejak 19.6.
+- **Koneksi agent:** Git native, REST/GraphQL API, MCP bawaan di
+  endpoint instance (`/api/v4/mcp`) untuk GitLab.com, Self-Managed,
+  dan Dedicated; ada mode read-only. Agent bertindak sebagai pemilik
+  token — token scoping adalah batas keamanannya.
+- **Tier: A.** Primitif Git sama dengan GitHub; self-managed memberi
+  kontrol storage/Postgres sendiri. Catatan jujur: audit events
+  lengkap dan streaming adalah Premium/Ultimate; di CE/Free, audit
+  yang ditegakkan adalah riwayat Git + log instance yang user kelola
+  sendiri. MCP tool governance masih beta — jangan dijanjikan sebagai
+  hard enforcement sampai lulus uji negatif per instalasi.
+- **Batas penting:** GitLab.com Free dibatasi 5 user per top-level
+  group privat, 400 compute minutes/bulan, 10 GiB storage per project.
+  Premium mahal dibanding GitHub Team dan hanya billing tahunan.
+  Self-host berarti user mengoperasikan upgrade, backup, runner —
+  beban operasional nyata untuk non-teknis.
+- **OSS/self-host vs SaaS:** Community Edition open-source (MIT)
+  self-host gratis tanpa batas user; Premium/Ultimate berbayar dengan
+  harga sama SaaS maupun self-managed; Dedicated single-tenant via
+  sales.
+- **Harga (resmi: about.gitlab.com/pricing):** Free $0; Premium
+  $29/user/bulan ditagih tahunan (10.000 compute minutes, 500 GiB per
+  project di GitLab.com); Ultimate harga custom/contact sales
+  (50.000 menit). Harga Ultimate tidak dipublikasikan — belum
+  terverifikasi, jangan diestimasi.
+- **Rekomendasi: UTAMA untuk self-host / kedaulatan data** dan tim yang
+  sudah GitLab; **opsi** untuk user SaaS umum karena Premium jauh lebih
+  mahal dari GitHub Team untuk kebutuhan hub yang sama.
+
+## 3. Notion
+
+- **Fungsi dalam Jalora:** permukaan manusia terbaik di kelompok ini —
+  WARM berupa peta knowledge, database task/learning/keputusan,
+  papan pengumuman propagasi, dan tempat user non-teknis membaca/
+  mengoreksi. Bukan system of record tunggal untuk audit.
+- **Fitur dipakai:** pages/blocks, databases + relations, teamspaces,
+  permissions per page/teamspace, page history + restore, comments,
+  automations, API + webhooks, MCP resmi hosted
+  (`mcp.notion.com/mcp`, OAuth; token unattended untuk
+  Business/Enterprise).
+- **Koneksi agent:** REST API resmi dan MCP resmi hosted — keduanya
+  matang. Rate limit per koneksi 180 req/menit (plan bawah) dan
+  600 req/menit (Business/Enterprise) menurut docs resmi
+  (developers.notion.com/reference/request-limits); query data source
+  ±3 req/detik. Izin MCP mewarisi izin user yang login — hati-hati:
+  berbagi page induk mengekspos seluruh subpage di bawahnya.
+- **Tier: B (sidecar wajib).** Page history terbatas per plan
+  (7/30/90 hari, Enterprise custom) dan restore bersifat
+  menimpa seluruh page (bukan rollback atomik per perubahan, dan
+  menghapus komentar sesudahnya); audit log hanya Enterprise; tidak
+  ada append-only yang bisa diverifikasi agent. Agar jujur Tier B,
+  Jalora wajib menjalankan sidecar: snapshot ekspor berkala
+  (Markdown/JSON) ke repo Git Tier A sebagai jejak audit dan rollback.
+  Tanpa sidecar, labelnya turun mendekati C untuk klaim audit.
+- **Batas penting:** SaaS saja, tidak bisa self-host; Free dibatasi
+  storage file 512 MB, upload 5 MB, history 7 hari — dan batas blok
+  workspace Free yang dilaporkan berlaku sejak Sep 2026 (5.000 blok
+  solo / 1.000 blok multi-member, termasuk blok dari API/MCP) perlu
+  diverifikasi ulang saat aktivasi karena dampaknya besar untuk hub.
+  Ekspor tidak sempurna untuk database kompleks — uji ekspor adalah
+  bagian gerbang aktivasi, bukan asumsi.
+- **OSS/self-host vs SaaS:** proprietary SaaS sepenuhnya.
+- **Harga (resmi: notion.com/pricing):** Free $0; Plus
+  $10/seat/bulan ditagih tahunan ($12 bulanan); Business
+  $20/seat/bulan tahunan ($24 bulanan, termasuk Notion AI/Agent dan
+  SAML SSO); Enterprise custom (SCIM, audit log, DLP/SIEM).
+- **Rekomendasi: UTAMA sebagai permukaan manusia/WARM** untuk tim dan
+  non-teknis, **dengan syarat** record kanonis tetap di Git (Tier A)
+  atau sidecar snapshot aktif. Skip sebagai satu-satunya backend bila
+  user menuntut audit tahan manipulasi.
+
+## 4. Google Drive
+
+- **Fungsi dalam Jalora:** arsip file COLD (dokumen, PDF, aset),
+  dokumen kolaboratif Docs/Sheets/Slides, dan shared drive per
+  workspace untuk user yang sudah hidup di Google Workspace.
+- **Fitur dipakai:** file/folder + shared drives, permissions per file
+  (owner/writer/reader), revision history, comments, Drive Labels,
+  Vault untuk retensi (plan atas), changes API + push notifications.
+- **Koneksi agent:** Drive API resmi dan MCP server resmi Google Drive
+  yang GA 24 Nov 2026 (search/read/create/copy/update/share/trash,
+  list revisions, metadata/permissions; OAuth 2.0, butuh Google Cloud
+  project). Ini menaikkan Drive dari "folder sync" menjadi backend
+  yang bisa diaktivasi terverifikasi.
+- **Tier: B− (sidecar untuk rollback).** Revisi per file ada dan bisa
+  diunduh/diekspor, tetapi revisi lama dihapus otomatis kecuali
+  ditandai `keepForever`; revisi Docs/Sheets bisa tergabung sehingga
+  API tidak menampilkan semua perubahan; tidak ada rollback atomik
+  multi-file dan tidak ada append-only audit yang bisa dipegang agent
+  (audit admin adalah fitur Workspace admin, bukan primitif hub).
+  ACL per file/shared-drive adalah runtime enforcement yang nyata,
+  tetapi granularitas workspace harus dipaksakan lewat struktur
+  shared drive terpisah.
+- **Batas penting:** storage gratis 15 GB berbagi Drive+Gmail+Photos;
+  format native Google (Docs/Sheets) bukan file terbuka — ekspor
+  mengubah fidelitas; kuota API dan batas upload harian berlaku
+  (angka persis per project: belum terverifikasi untuk dikutip di
+  sini). Ketergantungan penuh pada akun Google dan kebijakan
+  platform.
+- **OSS/self-host vs SaaS:** proprietary SaaS sepenuhnya, tidak ada
+  self-host.
+- **Harga (resmi: one.google.com dan workspace.google.com/pricing):**
+  akun Google gratis 15 GB; Google One Basic $1.99/bulan (100 GB),
+  Standard $2.99/bulan (200 GB), Google AI Plus $4.99/bulan (400 GB),
+  Google AI Pro $19.99/bulan (5 TB). Workspace per user/bulan ditagih
+  tahunan: Starter $7 (30 GB pooled), Standard $14 (2 TB pooled),
+  Plus $22 (5 TB pooled), Enterprise custom; harga flexible bulanan
+  lebih tinggi (angka persisnya belum terverifikasi dari halaman resmi
+  yang terbaca). Harga bisa berbeda per negara.
+- **Rekomendasi: OPSI** — tepat untuk user yang sudah membayar
+  Workspace dan butuh arsip file/COLD; bukan pilihan utama record
+  kanonis. Label: "Tier B−, rollback per file terbatas, sidecar Git
+  untuk audit."
+
+## 5. Obsidian
+
+- **Fungsi dalam Jalora:** vault lokal Markdown — format paling dekat
+  dengan kontrak logis kanonis Jalora (file teks terbuka, frontmatter,
+  wikilink). HOT/WARM/COLD menjadi folder/file nyata yang bisa dibaca
+  agent mana pun tanpa API.
+- **Fitur dipakai:** vault folder lokal, Markdown + properties,
+  Bases/canvas, plugin API, URI scheme, CLI resmi (butuh app
+  berjalan), Sync (E2E, version history, shared vault) dan Publish
+  sebagai add-on berbayar terpisah.
+- **Koneksi agent:** native lewat file — agent dengan akses filesystem
+  membaca/menulis vault langsung, Obsidian mendeteksi perubahan
+  eksternal. Tidak ada MCP resmi; MCP tersedia lewat plugin komunitas
+  (mis. Local REST API) — itu berarti kelas keamanannya bergantung
+  plugin yang tidak tersandbox, wajib dilabeli apa adanya. Jalur
+  teraman: agent menulis file + Git sebagai jalur tulis otoritatif.
+- **Tier: C sendirian → A dengan Git → B− dengan Sync saja.**
+  Obsidian sendiri tidak menegakkan ACL/audit/rollback (file lokal
+  bisa diubah siapa pun yang punya akses disk). Vault di dalam repo
+  Git mewarisi seluruh primitif Tier A. Sync memberi version history
+  1 bulan (Standard) / 12 bulan (Plus) tetapi bukan audit append-only
+  dan bukan ACL granular.
+- **Batas penting:** app closed-source (data terbuka, kode tidak);
+  kolaborasi real-time bukan kekuatan utamanya; shared vault menuntut
+  tiap kolaborator berlangganan Sync; plugin komunitas berjalan tanpa
+  sandbox dengan akses OS penuh — risiko install-time policy yang
+  harus dinyatakan.
+- **OSS/self-host vs SaaS:** bukan open-source; app gratis untuk semua
+  keperluan termasuk komersial, tanpa akun. "Self-host" dalam arti
+  data lokal penuh; Sync/Publish adalah SaaS add-on opsional, dan
+  sync pihak ketiga (Git, Syncthing, cloud folder) bebas dipakai.
+- **Harga (resmi: obsidian.md/pricing):** app $0; Sync Standard
+  $4/user/bulan tahunan ($5 bulanan; 1 vault, 1 GB, file maks 5 MB,
+  history 1 bulan); Sync Plus $8/user/bulan tahunan ($10 bulanan;
+  10 vault, 10 GB bisa naik 100 GB, file maks 200 MB, history
+  12 bulan); Publish $8/site/bulan tahunan ($10 bulanan); lisensi
+  Commercial opsional $50/user/tahun (tidak wajib untuk kerja).
+- **Rekomendasi: UTAMA untuk solo/local-first** dengan resep wajib
+  "vault + Git" agar labelnya Tier A. Untuk tim non-teknis yang butuh
+  kolaborasi web, Notion lebih jujur sebagai permukaan.
+
+## 6. Anytype
+
+- **Fungsi dalam Jalora:** workspace objek local-first terenkripsi
+  end-to-end — knowledge sebagai Objects/Types/Properties dengan
+  graph dan database views; cocok untuk user privasi-first yang
+  menolak SaaS plaintext.
+- **Fitur dipakai:** spaces/channels, objects + relations, sets/
+  collections, sync P2P/LAN, backup terenkripsi di network Anytype
+  atau self-host, ekspor Markdown/Any-Block/PDF/HTML (desktop),
+  Local API, MCP resmi, headless CLI (`anytype serve`).
+- **Koneksi agent:** Local API resmi di desktop (localhost, API key
+  via pairing challenge; API v2 masih pre-release per docs resmi
+  developers.anytype.io — pakai v1 untuk kontrak stabil), MCP resmi
+  yang membungkus Local API, dan anytype-cli untuk headless/server.
+  Konsekuensi: agent butuh app desktop berjalan atau instance
+  headless yang user operasikan — bukan koneksi cloud murni.
+- **Tier: B.** E2E dan kepemilikan kunci adalah kekuatan keamanan
+  nyata, dan ada version history objek (detail retensi/rollback per
+  objek: belum terverifikasi dari docs resmi yang terbaca). Tetapi
+  audit append-only, RLS/ACL granular per objek untuk agent, dan
+  rollback atomik multi-objek belum terverifikasi sebagai primitif
+  yang ditegakkan — jangan diklaim. Sidecar ekspor berkala ke Git
+  tetap disarankan untuk jejak audit.
+- **Batas penting:** tidak ada web UI (desktop/mobile saja); kunci
+  pemulihan 12 kata adalah tanggung jawab user — hilang kunci =
+  hilang data, tidak ada reset password; lisensi source-available
+  (Any Source Available License), bukan open-source OSI — tidak boleh
+  membangun layanan komersial pesaing; ekspor tidak mencakup chats
+  dan member space.
+- **OSS/self-host vs SaaS:** source-available; sync network bisa
+  self-host (Docker Compose/Ansible/Puppet) tanpa membership, atau
+  local-only/P2P. Membership berbayar pada dasarnya membeli storage
+  remote + shared channels, bukan fitur editor.
+- **Harga (resmi: https://AnyType.io/pricing):** Free $0 (100 MB
+  storage remote, 10 shared channels, private channels tak terbatas);
+  Plus $4/bulan, Pro $8/bulan, Ultra $16/bulan pada billing tahunan
+  (−20%; storage 1/10/100 GB, shared channels tak terbatas). Harga
+  bulanan non-tahunan dan harga Anytype for Business: belum
+  terverifikasi dari halaman resmi yang terbaca.
+- **Rekomendasi: OPSI** untuk user privasi/local-first yang nyaman
+  desktop-only dan memegang kunci sendiri. Bukan utama sampai audit/
+  rollback agent terverifikasi tangan dan API v2 stabil.
+
+## 7. AFFiNE
+
+- **Fungsi dalam Jalora:** workspace local-first docs + whiteboard
+  (Edgeless) + database dalam satu canvas; kandidat permukaan manusia
+  yang bisa self-host, alternatif Notion untuk tim yang mau data di
+  server sendiri.
+- **Fitur dipakai:** local workspaces tak terbatas, cloud/self-hosted
+  sync real-time, version history (Cloud Time Machine), admin roles
+  (Team), MCP server bawaan per workspace dengan kredensial revocable
+  ter-scope workspace.
+- **Koneksi agent:** MCP resmi tersedia di AFFiNE Cloud dan self-host
+  dengan AI aktif; default-nya read-only (`doc_search`,
+  `read_document`). Status write tools: laporan yang terbaca menyebut
+  rollout bertahap/canary — **belum terverifikasi GA**, jadi gerbang
+  aktivasi tidak boleh menjanjikan write-back agent lewat MCP resmi
+  sebelum uji tangan. MCP pihak ketiga ada tetapi memakai sesi akun
+  user (cookie/password) — kelas keamanannya lebih lemah dan harus
+  dilabeli begitu. API publik stabil: belum terverifikasi.
+- **Tier: B.** Self-host menjalankan stack sendiri (server + Postgres
+  + Redis + blob storage) sehingga data dan backup di tangan user,
+  dan version history cloud 7 hari (Free) / 30 hari (Pro). Tetapi
+  audit append-only, rollback atomik, dan ACL granular setara RLS
+  belum terverifikasi sebagai primitif hub; seat self-host gratis
+  dibatasi 10 per workspace. Sidecar ekspor ke Git tetap jalur audit
+  yang jujur.
+- **Batas penting:** masih 0.x (belum 1.0) — API/fitur bisa berubah;
+  lisensi campuran dan berubah per rilis/komponen (halaman pricing
+  resmi per 1 Jan 2027: BlockSuite MIT, client/frontend MPL-2.0,
+  server CE AGPL-3.0-only atau lisensi komersial; Team/Enterprise
+  tunduk syarat komersial, image Pro proprietary). Klaim "open
+  source" harus selalu disertai rincian ini. AI adalah add-on
+  terpisah (harga add-on: belum terverifikasi dari teks resmi yang
+  terbaca).
+- **OSS/self-host vs SaaS:** campuran open-source/source-available
+  seperti di atas; SaaS Cloud dan self-host Docker Compose.
+  Self-host gratis ≤10 seat/workspace; di atas itu Self-Hosted Team.
+- **Harga (resmi: https://affine.pro/pricing):** Free $0 (local tak
+  terbatas; Cloud 10 GB, file maks 10 MB, maks 3 member/workspace,
+  history 7 hari, maks 3 device); Pro $6.75/bulan ditagih tahunan
+  (100 GB, file maks 100 MB, maks 10 member, history 30 hari); Team
+  $10/seat/bulan tahunan ($12 bulanan); Self-Hosted Free $0 ≤10 seat,
+  Self-Hosted Team $10/seat/bulan tahunan; Believer $499.99 sekali
+  bayar (Pro personal seumur hidup + 1 TB cloud).
+- **Rekomendasi: OPSI** untuk tim yang mau permukaan mirip Notion tapi
+  self-host dan menerima risiko 0.x + lisensi campuran. Bukan utama
+  sampai MCP write GA dan audit terverifikasi.
+
+---
+
+## Pola aktivasi yang direkomendasikan
+
+1. **Record kanonis Tier A dulu:** GitHub (default) atau GitLab
+   self-managed (kedaulatan data). Semua kontrak, HOT/WARM/COLD,
+   paket propagasi, dan jejak audit hidup di repo.
+2. **Permukaan manusia di atasnya:** Notion (tim/non-teknis) atau
+   Obsidian+Git (solo/local-first) atau AFFiNE/Anytype (opsi
+   self-host/privasi). Permukaan Tier B wajib sidecar snapshot ke
+   repo Tier A.
+3. **Arsip COLD:** Google Drive/shared drive bila user sudah di
+   Workspace; file besar tidak masuk repo Git.
+4. **Gerbang aktivasi per instalasi (uji tangan, bukan brosur):**
+   koneksi baca terverifikasi; tulis terverifikasi di area uji;
+   penolakan teknis terbukti (push ke branch terlindungi ditolak,
+   token read-only benar-benar tidak bisa menulis, ACL workspace
+   pribadi menolak agent workspace lain); rollback satu perubahan
+   uji berhasil; ekspor terbuka berhasil dan bisa dibaca tanpa
+   vendor; label tier + kelas keamanan dicatat dari hasil uji.
+5. **Label jujur contoh:** "GitHub Team — Tier A, hard enforcement
+   branch, audit organisasi terbatas"; "Notion Plus + sidecar Git —
+   Tier B"; "Obsidian saja — Tier C snapshot"; "AFFiNE self-host —
+   Tier B, MCP read-only terverifikasi, write belum aktif".
+
+## Yang belum terverifikasi (wajib cek sebelum janji aktivasi)
+
+- GitHub personal Pro dan rincian audit log per plan di luar
+  Enterprise.
+- Harga GitLab Ultimate (custom) dan status GA MCP tool governance.
+- Batas blok workspace Free Notion dan dampaknya ke API/MCP; retensi
+  page history persis per plan saat aktivasi.
+- Harga flexible bulanan Workspace dan kuota API Drive per project.
+- Retensi/rollback version history objek Anytype; harga bulanan
+  non-tahunan dan Business Anytype; stabilitas API v2.
+- Status GA write tools MCP resmi AFFiNE; harga add-on AFFiNE AI;
+  lisensi per komponen pada rilis yang akan dipasang.
+- Semua harga di atas adalah USD list price halaman resmi per
+  akhir Des 2026; pajak, harga regional, dan promo bisa berbeda.
+
+
+---
+
+# Riset Tools Aktivasi Jalora — Bagian B: Database & Storage
+
+**Kandidat:** Supabase, Neon, Postgres self-host, Cloudflare R2, Cloudflare D1  
+**Tanggal acuan:** 1 Januari 2027  
+**Jenis:** riset dokumen dari sumber resmi pricing/docs; bukan build, bukan signup, bukan uji akun nyata.  
+**Konteks Jalora:** framework open-source sebagai *composition layer*; backend hub adalah pilihan user; kontrak logis kanonis tidak berubah per vendor; fitur hanya boleh dinyatakan aktif setelah gerbang aktivasi terkoneksi terverifikasi lulus; label jujur per instalasi; pemisahan HOT/WARM/COLD; tiga kelas keamanan (install-time policy, runtime hard enforcement, prompt-only advisory), dengan audit sebagai lapis bukti di atasnya.
+
+> Harga di bawah adalah harga daftar USD dari halaman resmi yang terambil pada riset ini, sebelum pajak, dan bisa berubah. Angka yang tidak berhasil diverifikasi dari sumber resmi ditulis **belum terverifikasi**, bukan ditebak.
+
+---
+
+## 1. Ringkasan keputusan
+
+| Kandidat | Peran terbaik di Jalora | Rekomendasi | Untuk siapa |
+|---|---|---|---|
+| **Neon** | Backend hub Postgres utama: data kanonis WARM, audit, pgvector, branch checkpoint agent, instant restore | **Utama (referensi SaaS)** | User non-teknis–menengah dan agent-heavy yang butuh branch/rollback murah tanpa server selalu menyala |
+| **Supabase** | Backend hub Postgres bundel: Auth + Storage + Realtime + Edge Functions + RLS + pgvector dalam satu project | **Opsi utama / alternatif setara** | User yang ingin paket backend lengkap dan familiar; tim yang sudah memakai Supabase |
+| **Postgres self-host** | Backend hub berdaulat: kontrak kanonis sama, kontrol penuh atas role, WAL/PITR, backup, lokasi data | **Opsi utama (jalur kedaulatan)** | User teknis, organisasi dengan syarat residensi/privasi, atau yang menolak SaaS |
+| **Cloudflare R2** | COLD storage: arsip knowledge, snapshot ekspor, lampiran besar, backup objek, anchor audit eksternal | **Utama sebagai pelengkap, bukan database hub** | Hampir semua instalasi SaaS/self-host yang butuh arsip murah tanpa biaya egress |
+| **Cloudflare D1** | Database SQLite edge untuk cache/index turunan, state Worker, atau hub kecil single-user berbasis Workers | **Skip sebagai hub kanonis utama; opsi niche** | User yang sudah full Cloudflare Workers dan menerima batas SQLite/single-threaded |
+
+**Kombinasi referensi yang disarankan untuk resep aktivasi pertama:**
+
+1. **Neon Launch** (atau Supabase Pro bila user memilih bundelnya) untuk WARM + audit + vector.
+2. **R2** untuk COLD: snapshot ekspor berkala, arsip episode mentah, file besar, dan salinan anchor hash audit.
+3. HOT tetap tipis di sisi agent/platform (file instruksi/ringkasan terpilih), bukan ditarik mentah dari database setiap prompt.
+4. Postgres self-host memakai skema dan adapter yang sama sebagai jalan keluar anti-lock-in; ekspor harus diuji, bukan hanya dijanjikan.
+
+Alasan Neon didahulukan sebagai referensi SaaS bukan karena Supabase kurang mampu, melainkan ekonomi rollback-nya untuk hub agent: branching copy-on-write dan instant restore termasuk sejak Free (jendela pendek) dan murah di Launch, compute scale-to-zero, dan tidak ada minimum bulanan. Supabase unggul di kelengkapan bundel, tetapi PITR-nya add-on mahal dan Free-nya pause tanpa backup — dua hal yang langsung menyentuh janji audit/rollback Jalora.
+
+---
+
+## 2. Cara menilai: tier backend A/B/C dan label jujur
+
+Tier berikut adalah **usulan operasional riset ini** untuk memetakan primitif yang diminta (audit append-only, rollback, RLS, versioning). Tier melekat pada **instalasi yang terverifikasi**, bukan pada merek vendor. Instalasi vendor yang sama bisa turun tier bila kredensialnya salah.
+
+### Tier A — runtime hard enforcement penuh untuk hub
+
+Semua harus terbukti lewat uji negatif, bukan sekadar ada di dokumentasi:
+
+- **RLS/ACL baris** aktif dan teruji: role agent workspace A ditolak membaca/menulis baris workspace B; role aplikasi bukan superuser dan tidak punya `BYPASSRLS`.
+- **Audit append-only ter-enforce**: role agent hanya `INSERT`+`SELECT` pada tabel audit; `UPDATE`/`DELETE`/`TRUNCATE` ditolak database; pemilik tabel terpisah dari role agent; hash-chain per event; anchor hash berkala disimpan di luar database (mis. R2 dengan bucket lock) agar penulisan ulang lokal terdeteksi.
+- **Rollback nyata**: PITR/instant restore/branch dari titik sebelum perubahan, dengan jendela retensi yang dinyatakan; restore pernah diuji ke branch/project salinan, bukan hanya tombolnya ada.
+- **Versioning knowledge**: setiap promosi/suntikan menyimpan versi, provenance, dan versi sebelumnya dapat diambil kembali (di tabel versi dan/atau objek COLD), bukan overwrite senyap.
+- **Kredensial terpisah**: kredensial baca, tulis terbatas, migrasi, dan admin tidak dicampur; secret tidak masuk repo/prompt.
+- **Ekspor terbuka teruji**: dump SQL + objek dapat dipulihkan ke Postgres lain.
+
+### Tier B — enforcement sebagian
+
+Salah satu primitif lemah, contoh: RLS ada tetapi rollback hanya backup harian; atau PITR ada tetapi audit masih bisa diubah role yang sama; atau free tier tanpa backup/PITR memadai; atau versioning hanya di level aplikasi. Label wajib menyebut kekurangan persisnya, mis. `Tier B — RLS ok, rollback harian, audit belum tahan manipulasi`.
+
+### Tier C — advisory / single-user only
+
+Tidak ada RLS/ACL baris yang ter-enforce, atau satu kredensial admin dipakai agent untuk semua hal, atau audit dapat ditulis ulang oleh agent yang diaudit, atau tidak ada rollback selain salinan manual. Boleh untuk hub pribadi single-user dengan label jujur; **tidak boleh** dijual sebagai isolasi multi-user/tim.
+
+### Pemetaan HOT/WARM/COLD untuk kelompok B
+
+- **HOT:** ringkasan identitas, mandat, peta workspace, dan penanda knowledge terpilih. Hidup di file instruksi/agent atau cache kecil; database hanya sumbernya, bukan muatan prompt mentah.
+- **WARM:** data kanonis yang sering ditanya agent: workspace, knowledge terkurasi + versi, provenance, grant, episode terdistilasi, embedding pgvector, audit event. Ini wilayah Postgres (Neon/Supabase/self-host). D1 hanya layak di sini untuk varian Workers kecil.
+- **COLD:** arsip mentah, snapshot ekspor, lampiran/file besar, backup, anchor audit. Ini wilayah R2 (atau object storage pilihan user). COLD tidak boleh jadi satu-satunya salinan audit tanpa hash dan retensi yang jelas.
+
+### Gerbang aktivasi minimum untuk semua kandidat
+
+Doctor Jalora tidak boleh menyatakan backend aktif sebelum membuktikan, dengan akun user sendiri:
+
+1. Koneksi baca dan tulis terbatas berhasil dari jalur agent yang akan dipakai (SQL/API/MCP/native), dengan versi server/ekstensi tercatat.
+2. Skema kanonis + migrasi terpasang; `pgvector` terpasang bila fitur vector dinyatakan aktif.
+3. Uji RLS negatif lulus (lintas workspace ditolak) dan uji append-only negatif lulus (`UPDATE`/`DELETE` audit ditolak).
+4. Branch/snapshot/checkpoint dibuat, perubahan uji dilakukan, rollback/restore ke salinan berhasil, lalu salinan dibersihkan sesuai persetujuan.
+5. Ekspor (dump + objek) dihasilkan dan checksum-nya tercatat; rencana impor ke Postgres lain terdokumentasi.
+6. Batas biaya/kuota, retensi backup, region, dan pemilik akun dicatat; label tier A/B/C + kelas keamanan ditulis apa adanya.
+
+MCP saja tidak cukup sebagai bukti aktivasi: MCP adalah jalur kontrol agent, sedangkan enforcement harus dibuktikan di database/storage di bawahnya.
+
+---
+
+## 3. Supabase
+
+### Fungsi dalam Jalora
+
+Backend hub bundel berbasis Postgres: WARM kanonis, audit, pgvector, Auth user, Storage file, Realtime, dan Edge Functions dalam satu project. Cocok sebagai resep “satu akun, langsung jadi” untuk user yang tidak mau merakit auth/storage sendiri.
+
+### Fitur yang dipakai
+
+- **Postgres + RLS:** halaman resmi Supabase menyatakan koneksi psql/klien standar, ekstensi native, dan Row Level Security; RLS diikat ke identitas Auth (mis. `auth.uid()`) untuk policy per user/workspace. Ini fondasi runtime hard enforcement Jalora bila role dan policy benar.
+- **pgvector:** embedding disimpan di database yang sama dengan data kanonis; index HNSW/IVFFlat tersedia menurut dokumentasi Supabase. Filter RLS + index ANN harus diuji recall-nya (kandidat index dapat terfilter keluar), bukan diasumsikan sempurna.
+- **Branching:** branch database terisolasi untuk dev/preview dan uji migrasi agent; pada halaman resmi tercantum sebagai usage-based di Pro, bukan fitur Free.
+- **Backup/PITR:** Pro backup harian retensi 7 hari; PITR add-on berbayar dengan granularitas detik. Free tidak punya backup otomatis menurut ringkasan pricing resmi.
+- **Storage/Auth/Realtime/Edge Functions:** mengurangi komponen aktivasi terpisah; Storage dapat menampung file WARM/COLD kecil, tetapi untuk arsip besar R2 biasanya lebih murah dan tanpa egress.
+- **Versioning objek:** versioning knowledge tetap tanggung jawab skema Jalora (tabel versi + objek arsip). Versioning bucket Storage Supabase: **belum terverifikasi** dalam riset ini; jangan diklaim.
+
+### Cara koneksi agent
+
+- **SQL langsung** (connection string/pooler) untuk adapter kanonis — jalur paling portabel.
+- **REST/Data API (PostgREST) dan GraphQL** untuk akses berbasis RLS dari aplikasi/agent; kunci publishable/anon hanya aman bila RLS benar, kunci secret/service-role mem-bypass RLS dan tidak boleh dipegang agent biasa.
+- **MCP resmi Supabase** (hosted, OAuth) untuk pengelolaan project, SQL, migrasi, logs, dan branching; wajib dibatasi satu project + read-only untuk mode baca, dan persetujuan manual untuk tulis. MCP adalah permukaan kontrol berisiko prompt-injection dari isi data; bukan pengganti RLS.
+- **CLI** untuk migrasi dan stack lokal.
+
+### Tier backend
+
+- **Tier A mungkin** pada Pro + PITR add-on + RLS/role benar + audit append-only ter-enforce + anchor eksternal + uji restore/ekspor lulus.
+- **Tier B** pada Pro tanpa PITR (rollback sebatas backup harian/branch) atau audit belum terpisah role-nya.
+- **Tier C/B− untuk hub serius** pada Free: pause setelah 1 minggu tidak aktif dan tanpa backup otomatis membuat janji rollback/audit lemah; layak untuk trial, bukan hub produksi. Label harus menyebut itu.
+
+### Batas penting
+
+- Free project pause; kuota database/file/egress kecil.
+- Compute selalu menyala per project berbayar; project/branch tambahan menambah biaya compute.
+- PITR mahal relatif terhadap skala hub pribadi/tim kecil.
+- Kesalahan klasik: tabel publik tanpa RLS terbuka bagi pemegang kunci publik; service-role bocor = RLS tidak berarti. Doctor wajib memindai tabel tanpa RLS dan policy permisif.
+- Branching dan PITR tidak tercakup spend cap menurut dokumentasi billing yang terambil — risiko tagihan harus dicatat saat aktivasi.
+
+### OSS/self-host vs SaaS
+
+Supabase memposisikan diri sebagai platform Postgres open-source dan menyediakan stack self-host; SaaS-nya yang terkelola. Paritas fitur self-host terhadap SaaS (branching, backup terkelola, PITR, Management API) **belum terverifikasi** dalam riset ini dan tidak boleh diasumsikan setara. Jalan keluar yang aman tetap dump Postgres + ekspor objek, diuji berkala.
+
+### Harga (resmi, per 1 Jan 2027)
+
+- **Free: $0/bulan** — 500 MB database, 1 GB file storage, 5 GB egress, 50.000 MAU; project pause setelah 1 minggu tidak aktif; tanpa backup otomatis.
+- **Pro: mulai $25/bulan per organisasi** — termasuk kredit compute $10/bulan (cukup satu Micro ±$10/bulan), 8 GB disk per project lalu $0,125/GB, 100 GB file storage lalu $0,0213/GB, 250 GB egress lalu $0,09/GB, 100.000 MAU lalu $0,00325/MAU, backup harian retensi 7 hari.
+- **Team: mulai $599/bulan** — kuota inti seperti Pro, backup 14 hari dan fitur compliance/akses tim.
+- **PITR add-on:** ±$100/bulan untuk retensi 7 hari, ±$200 untuk 14 hari, ±$400 untuk 28 hari.
+- **Branching:** usage-based; angka per branch-hour pada ringkasan billing yang terambil adalah $0,01344/branch-jam untuk compute Micro — verifikasi ulang di halaman billing saat aktivasi karena komponen compute branch dapat berubah.
+- **Enterprise:** custom.
+
+Sumber resmi: https://supabase.com/llms-full.txt ; https://supabase.com/solutions/hosted-postgres ; https://supabase.com/docs/guides/platform/backups ; https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery ; https://supabase.com/docs/guides/platform/compute-and-disk ; https://supabase.com/docs/guides/platform/manage-your-usage/compute
+
+### Penilaian
+
+**Opsi utama.** Terbaik untuk user yang menginginkan Auth/Storage/Realtime menyatu dan sudah familiar. Untuk hub Jalora murni, biaya mencapai Tier A (Pro + PITR) adalah kelemahan utamanya dibanding Neon.
+
+---
+
+## 4. Neon
+
+### Fungsi dalam Jalora
+
+Backend hub Postgres serverless: WARM kanonis, audit, pgvector, branch sebagai checkpoint agent, instant restore sebagai rollback, dan banyak project/branch untuk workspace atau eksperimen agent. Sejak menjadi bagian Databricks, Neon juga menawarkan auth, object storage, functions, Data API, dan realtime di sekitar Postgres; untuk Jalora, intinya tetap Postgres kanonis agar tidak terkunci.
+
+### Fitur yang dipakai
+
+- **Postgres penuh + RLS:** role dan row-level security Postgres tersedia; Data API/Auth dapat menerbitkan JWT untuk policy RLS. Adapter Jalora tetap harus membuktikan policy dengan role agent nyata.
+- **pgvector:** ekstensi yang didukung resmi, dipasang per database (`CREATE EXTENSION vector`); embedding dan data kanonis satu query, satu transaksi, satu backup.
+- **Branching copy-on-write:** branch terisolasi dari state sekarang atau masa lalu, siap sangat cepat menurut dokumentasi Neon, tanpa membebani parent. Ini primitif paling pas untuk pola agent: branch → uji migrasi/promosi → merge/buang; juga checkpoint sebelum suntikan knowledge.
+- **Instant restore/PITR:** restore ke titik dalam jendela history; Free sampai 6 jam, Launch sampai 7 hari, Scale sampai 30 hari menurut halaman plans/guides resmi. Restore menyimpan state sebelumnya sebagai backup branch sehingga restore sendiri dapat dibatalkan.
+- **Scale-to-zero + autoscaling:** compute idle suspend dan tidak menagih CU-hour; cocok untuk hub yang dipakai sporadis dari banyak agent.
+- **Snapshot manual:** Free 1 snapshot; berbayar sampai 100 snapshot manual menurut halaman plans.
+- **Object storage/functions/auth bawaan:** dapat dipakai, tetapi untuk COLD Jalora R2 lebih portabel sebagai object storage S3; jangan jadikan fitur bundel Neon syarat kontrak kanonis.
+
+### Cara koneksi agent
+
+- **SQL langsung** dengan driver Postgres/ORM/psql dan connection pooling — jalur kanonis.
+- **API Neon** untuk membuat project/branch, restore, dan mengelola compute dari resep aktivasi/doctor.
+- **MCP resmi Neon** (hosted, OAuth atau API key) untuk membuat branch, menjalankan query, inspeksi skema, dan menyiapkan migrasi di branch sementara. Dokumentasi Neon sendiri memposisikannya untuk development/IDE, bukan produksi; untuk Jalora MCP hanya jalur setup/uji dengan read-only atau persetujuan eksplisit, bukan kredensial runtime hub.
+- **Data API (PostgREST-compatible)** untuk akses HTTPS berbasis RLS bila agent tidak bisa memegang koneksi SQL.
+
+### Tier backend
+
+- **Tier A mungkin** pada Launch/Scale dengan history window dinyatakan, RLS/role benar, audit append-only ter-enforce, anchor eksternal, dan uji branch/restore/ekspor lulus.
+- **Tier B** pada Free untuk hub produksi: branch dan restore 6 jam ada, tetapi storage/compute/egress terbatas dan jendela rollback pendek; sangat baik untuk trial dan hub pribadi kecil dengan label jujur.
+- Turun ke **Tier C** bila agent memakai satu kredensial owner untuk semua workspace, apa pun plan-nya.
+
+### Batas penting
+
+- Biaya berbayar murni usage-based: tidak ada minimum, tetapi compute yang tidak scale-to-zero, branch compute, history, dan egress dapat menumpuk. Spending limit/notifikasi wajib diatur saat aktivasi.
+- Storage tetap ditagih saat compute suspend.
+- Ekstensi hanya yang didukung Neon; ekstensi Postgres sembarang tidak bisa dipasang seperti self-host.
+- Restore database tidak otomatis me-rollback file object storage menurut dokumentasi Neon; Jalora harus memversioning objek secara eksplisit dan mencatat pasangan versi DB↔objek.
+- Ketergantungan SaaS dan arah produk pasca-akuisisi Databricks adalah risiko vendor; mitigasinya ekspor Postgres teruji dan kontrak kanonis tidak memakai fitur proprietary sebagai syarat.
+
+### OSS/self-host vs SaaS
+
+Neon yang dipakai user adalah SaaS terkelola. Status dan kelayakan self-host stack Neon secara utuh untuk instalasi Jalora **belum terverifikasi** dalam riset ini; jangan menjanjikan self-host Neon. Jalan keluar anti-lock-in adalah Postgres standar: dump/restore ke Supabase/self-host.
+
+### Harga (resmi, per 1 Jan 2027)
+
+- **Free: $0/bulan, tanpa kartu menurut halaman resmi** — 100 project; per project 100 CU-hours/bulan, 1 GB storage Postgres (total akun 20 GB), 10 branch, 5 GB egress, autoscaling sampai 2 CU, scale-to-zero setelah 5 menit dan tidak bisa dimatikan, instant restore sampai 6 jam, 1 snapshot manual.
+- **Launch: usage-based, tanpa minimum bulanan** — compute $0,106/CU-hour, storage $0,35/GB-bulan, 10 branch/project termasuk lalu $1,50/branch-bulan, egress 500 GB/project termasuk lalu $0,09/GB, instant restore history $0,20/GB-bulan, snapshot $0,09/GB-bulan, autoscaling sampai 16 CU, restore sampai 7 hari.
+- **Scale: usage-based, tanpa minimum bulanan** — compute $0,222/CU-hour, storage $0,35/GB-bulan, 25 branch/project termasuk lalu $1,50/branch-bulan, egress sama seperti Launch, history $0,20/GB-bulan, sampai 1.000 project, fixed size sampai 56 CU, restore sampai 30 hari, fitur SLA/HIPAA/private networking/IP allowlist menurut plan.
+- Object storage Neon pada halaman plans: Free 5 GB/project; berbayar $0,023/GB-bulan. Untuk COLD Jalora angka ini kalah portabel/murah dibanding R2, jadi tidak dijadikan referensi.
+
+Contoh skala hub kecil (ilustrasi hitung dari tarif resmi, bukan kutipan vendor): compute 0,25 CU aktif 300 jam/bulan di Launch = 75 CU-hours × $0,106 = $7,95, ditambah storage/history. Hub sporadis yang sering scale-to-zero bisa jauh di bawah itu; hub selalu-aktif bisa di atasnya.
+
+Sumber resmi: https://neon.com/docs/introduction/plans ; https://neon.com/docs/postgres/overview ; https://neon.com/guides/neon-vs-cloudflare-d1 ; https://neon.com/guides/neon-launch-plan-vs-cloudflare-d1-workers-paid ; https://neon.com/use-cases/ai-agents ; https://neon.com/blog/were-lowering-egress-prices
+
+### Penilaian
+
+**Utama sebagai referensi SaaS.** Branch + instant restore + scale-to-zero adalah kombinasi primitif rollback/checkpoint terbaik untuk agent di kelompok ini, dan Free-nya cukup nyata untuk gerbang aktivasi pertama tanpa kartu. Supabase tetap alternatif setara bila bundel Auth/Storage/Realtime lebih penting bagi user.
+
+---
+
+## 5. Postgres self-host
+
+### Fungsi dalam Jalora
+
+Backend hub berdaulat dengan kontrak kanonis yang sama: WARM, audit, pgvector, RLS, dan kontrol penuh atas lokasi, backup, dan role. Ini bukti anti-lock-in Jalora: resep SaaS harus bisa dipindahkan ke sini, dan sebaliknya.
+
+### Fitur yang dipakai
+
+- **RLS + role/grant:** enforcement baris dan append-only dibangun dari primitif Postgres sendiri: role terpisah untuk agent, migrasi, pemilik tabel audit, dan backup; `FORCE ROW LEVEL SECURITY` untuk tabel sensitif; larangan `BYPASSRLS`/superuser bagi role runtime.
+- **pgvector:** dipasang sebagai ekstensi; versi dan index (HNSW/IVFFlat) dikontrol sendiri. Kompatibilitas versi pgvector dengan versi Postgres harus dicatat doctor.
+- **PITR WAL:** continuous archiving base backup + arsip WAL memungkinkan restore ke titik waktu sejak base backup, menurut dokumentasi Postgres. Ini rollback Tier A bila arsip WAL di luar mesin yang sama, terenkripsi, dan restore diuji.
+- **Branching:** tidak ada branch copy-on-write bawaan setara Neon. Penggantinya: restore PITR ke instance salinan, template database, atau snapshot filesystem/volume. Lebih lambat dan lebih manual; label harus jujur.
+- **Versioning:** tabel versi Jalora + backup objek COLD; tidak ada versioning ajaib dari Postgres.
+- **Audit:** tabel append-only + hash-chain + anchor eksternal; ekstensi audit tambahan opsional dan harus diverifikasi per instalasi, bukan diasumsikan.
+
+### Cara koneksi agent
+
+- **SQL langsung** lewat jaringan privat/VPN/SSH tunnel/pooler; tidak ada API/MCP bawaan Postgres. MCP Postgres pihak ketiga boleh dipakai sebagai alat bantu agent, tetapi kredensial dan izinnya harus dibatasi seperti role SQL biasa dan tidak menjadi syarat kontrak.
+- Adapter Jalora berbicara SQL kanonis; migrasi dijalankan role migrasi terpisah, bukan role runtime agent.
+
+### Tier backend
+
+- **Tier A mungkin dan paling terkendali** bila: RLS teruji, audit append-only ter-enforce, WAL archiving + PITR teruji ke mesin lain, backup terenkripsi di luar host, patching dan monitoring berjalan, ekspor teruji.
+- **Tier B** bila backup hanya dump berkala atau PITR belum pernah diuji restore.
+- **Tier C** bila satu user admin dipakai agent, database terekspos publik tanpa TLS/allowlist, atau backup berada di disk yang sama. Self-host yang ceroboh lebih buruk daripada SaaS yang benar.
+
+### Batas penting
+
+- Beban operasional nyata: upgrade mayor, patch keamanan, tuning, disk penuh, sertifikat, pooler, monitoring, dan uji restore adalah tanggung jawab user.
+- Branch checkpoint agent tidak seinstan Neon; resep aktivasi harus menyediakan prosedur salinan uji yang realistis.
+- Biaya bukan nol: server/VPS, storage backup, bandwidth, dan waktu operator. Angka spesifik **belum terverifikasi** karena bergantung penyedia infrastruktur pilihan user; Jalora tidak boleh mengklaim self-host “gratis” tanpa menyebut biaya host dan operasi.
+- Ketersediaan bergantung desain user; satu node tanpa standby adalah single point of failure.
+
+### OSS/self-host vs SaaS
+
+Postgres adalah open-source di bawah PostgreSQL License yang permisif (BSD-like, OSI-certified) menurut halaman resmi PostgreSQL; tidak ada biaya lisensi database. pgvector adalah ekstensi open-source terpisah; lisensi/versi persisnya dicatat saat instalasi.
+
+### Harga
+
+- **Lisensi Postgres: $0.** Biaya total = infrastruktur + backup storage + operasi pilihan user (**belum terverifikasi** sebagai angka tunggal).
+- Perbandingan jujur untuk onboarding: SaaS memindahkan biaya operasi ke tagihan usage; self-host memindahkannya ke waktu dan risiko user.
+
+Sumber resmi: https://www.postgresql.org/about/press/presskit19/ ; https://www.postgresql.org/docs/9.2/continuous-archiving.html (konsep WAL/PITR; versi lama, prinsipnya sama — doctor wajib merujuk dokumentasi versi yang terpasang) ; https://wiki.postgresql.org/wiki/FAQ
+
+### Penilaian
+
+**Opsi utama jalur kedaulatan.** Wajib didukung sebagai target ekspor dan pilihan user teknis/organisasi, tetapi bukan default untuk user non-teknis. Resep aktivasi self-host harus menyertakan checklist backup/PITR/patching, bukan hanya `docker compose up`.
+
+---
+
+## 6. Cloudflare R2
+
+### Fungsi dalam Jalora
+
+COLD storage dan arsip: snapshot ekspor hub, episode mentah, lampiran/file besar, backup dump Postgres, dan anchor hash audit di luar database. R2 **bukan** database hub dan tidak menggantikan RLS/audit transaksional Postgres.
+
+### Fitur yang dipakai
+
+- **Object storage S3-compatible:** SDK/alat S3 dapat diarahkan ke endpoint R2; portabilitas ekspor baik.
+- **Egress gratis ke internet** untuk semua storage class menurut dokumentasi resmi — penting untuk restore/ekspor besar tanpa biaya keluar.
+- **Bucket locks:** aturan retensi per prefix mencegah penghapusan/penimpaan objek selama periode tertentu atau tanpa batas, termasuk objek yang sudah ada; pelanggaran menghasilkan error `ObjectLockedByBucketPolicy`. Ini primitif append-only COLD yang berguna untuk anchor audit dan snapshot.
+- **Lifecycle rules:** transisi/expire objek untuk retensi COLD berjenjang.
+- **Infrequent Access:** storage lebih murah dengan biaya retrieval dan minimum durasi; cocok untuk arsip yang jarang disentuh, bukan snapshot yang sering dipulihkan.
+- **Versioning objek S3:** **tidak diimplementasikan** pada S3 API R2 menurut halaman kompatibilitas resmi (`GetBucketVersioning` termasuk operasi yang belum diimplementasikan; begitu pula bucket policy, ACL, tagging, replication, dan Object Lock S3). Karena itu versioning Jalora harus eksplisit di nama kunci/metadata: `workspace/.../versi/<hash>` yang tidak pernah ditimpa, dilindungi bucket lock, dan diindeks di Postgres.
+
+### Cara koneksi agent
+
+- **S3 API** dengan token terbatas per bucket (read-only untuk agent pembaca; write-only/prefix terbatas untuk penulis snapshot bila memungkinkan).
+- **Workers API binding** bila agent/runtime berjalan di Cloudflare Workers.
+- **API Cloudflare/Wrangler** untuk membuat bucket, lifecycle, dan bucket lock saat aktivasi.
+- MCP Cloudflare dapat membantu pengelolaan, tetapi token S3 terbatas + uji tulis/baca/hapus-ditolak adalah bukti aktivasinya. Ketersediaan dan cakupan MCP R2 spesifik: **belum terverifikasi** dalam riset ini.
+
+### Tier backend
+
+R2 sendiri tidak punya tier hub; ia menaikkan/menurunkan tier instalasi gabungan:
+
+- Mendukung **Tier A** sebagai COLD/anchor bila bucket lock aktif pada prefix audit/snapshot, kunci objek immutable berbasis hash, token agent tidak bisa menghapus, dan restore snapshot teruji.
+- **Tier B** bila hanya bucket biasa tanpa lock dan token yang sama bisa menimpa/menghapus arsip.
+- Peringatan jujur: bucket lock R2 dapat diubah/dihapus lewat API oleh pemilik akun yang berwenang menurut dokumentasi resmi, jadi ini bukan WORM mutlak melawan admin akun. Audit tetap butuh hash-chain dan, untuk ancaman admin, anchor di akun/layanan terpisah.
+
+### Batas penting
+
+- Tidak ada query relasional, RLS baris, transaksi multi-objek, atau pgvector; indeks dan izin granular hidup di Postgres/aplikasi.
+- Konsistensi dan batas operasi per kunci harus dihormati resep snapshot; satu kunci panas bukan pola audit (tulis event sebagai objek baru per batch/periode).
+- Free tier hanya Standard storage; Infrequent Access ditagih sejak byte pertama dan punya minimum durasi.
+- Harga Standard naik pada 2027 (lihat di bawah); onboarding harus menampilkan tarif yang berlaku untuk tanggal signup user.
+
+### OSS/self-host vs SaaS
+
+SaaS proprietary Cloudflare; tidak ada self-host R2. Mitigasi lock-in: API S3 dan kunci objek portabel sehingga arsip dapat disalin ke object storage lain; egress gratis membuat jalan keluar itu murah. Uji salin keluar tetap wajib.
+
+### Harga (resmi, per 1 Jan 2027)
+
+- **Free tier bulanan:** 10 GB-month Standard storage, 1 juta Class A operations (tulis/list), 10 juta Class B operations (baca). Egress gratis.
+- **Standard:** $0,0185/GB-bulan untuk subscription pay-as-you-go baru mulai 1 Jan 2027; subscription lama tetap $0,015/GB-bulan sampai 15 Mar 2027 lalu naik ke $0,0185. Class A $4,50/juta request; Class B $0,36/juta request.
+- **Infrequent Access:** $0,01/GB-bulan, Class A $9,00/juta, Class B $0,90/juta, retrieval $0,01/GB, minimum durasi 30 hari menurut ringkasan pricing resmi; tidak termasuk free tier.
+- **Egress ke internet: gratis** untuk kedua class.
+
+Sumber resmi: https://developers.cloudflare.com/r2/pricing/ ; https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/ ; https://developers.cloudflare.com/r2/data-access/s3-api/api/ ; https://developers.cloudflare.com/r2/buckets/bucket-locks/
+
+### Penilaian
+
+**Utama sebagai pelengkap COLD.** Resep referensi Jalora sebaiknya mengaktifkan R2 (atau object storage S3 pilihan user) sejak awal untuk snapshot dan anchor audit, dengan kunci immutable + bucket lock. Jangan pernah memposisikannya sebagai pengganti database hub.
+
+---
+
+## 7. Cloudflare D1
+
+### Fungsi dalam Jalora
+
+Database SQLite serverless yang terikat ke Cloudflare Workers: cocok untuk state edge, cache/index turunan, antrean kecil, atau hub single-user yang seluruh runtime-nya Workers. Bukan kandidat hub kanonis multi-agent/multi-workspace utama.
+
+### Fitur yang dipakai
+
+- **SQLite SQL semantics** dengan binding Worker (`env.DB`) dan HTTP API untuk pengelolaan/query dari luar Workers.
+- **Time Travel/PITR:** restore ke menit mana pun dalam 7 hari (Free) atau 30 hari (Workers Paid); bookmark otomatis; restore menimpa database di tempat dan membatalkan query berjalan; bookmark sebelumnya dapat dipakai membatalkan restore. Tidak ada clone/fork database dari Time Travel menurut dokumentasi resmi.
+- **Banyak database kecil:** pola per-user/per-tenant; batas ukuran per database memaksa sharding sejak desain.
+- **Read replication:** tersedia menurut dokumentasi/pricing yang terambil; detail konsistensi untuk resep Jalora **belum terverifikasi** dalam riset ini.
+- **Tidak ada RLS/role Postgres, tidak ada pgvector/ekstensi Postgres.** Isolasi workspace harus dibangun di lapisan Worker/aplikasi dan token API; itu lebih lemah daripada RLS database untuk klaim multi-user.
+- **Transaksi:** pola batch D1; `BEGIN`/`COMMIT` interaktif ala Postgres tidak tersedia menurut perbandingan resmi Neon dan semantik D1. Adapter kanonis Postgres tidak dapat dipindah mentah ke D1.
+
+### Cara koneksi agent
+
+- **Native Workers binding** — jalur utama dan tercepat, tetapi mengikat runtime ke Cloudflare.
+- **HTTP/REST API Cloudflare** dengan API token untuk query/pengelolaan dari agent luar; token harus dibatasi dan tidak menjadi kredensial admin akun.
+- **Wrangler/CLI** untuk migrasi, Time Travel bookmark/restore, dan ekspor.
+- MCP Cloudflare untuk pengelolaan D1: **belum terverifikasi** cakupannya dalam riset ini; jangan dijanjikan sebelum diuji.
+
+### Tier backend
+
+- **Tier B maksimum sebagai hub kecil single-user/Workers-native** bila Time Travel aktif, ekspor ke R2 berkala, audit hash-chain + anchor eksternal, dan isolasi aplikasi teruji. Rollback-nya nyata, tetapi RLS dan append-only tidak ter-enforce di level database sekuat Postgres.
+- **Tier C untuk klaim multi-user/tim** bila satu token/database bersama dipakai banyak workspace tanpa enforcement baris di database.
+- Tidak direkomendasikan mencapai label Tier A hub kanonis dalam resep Jalora saat ini.
+
+### Batas penting
+
+- Maksimum 10 GB per database di Workers Paid (500 MB Free) dan batas itu tidak dapat dinaikkan menurut dokumentasi resmi; total storage akun 1 TB Paid / 5 GB Free pada halaman limits yang terambil.
+- Setiap database single-threaded, memproses query satu per satu; throughput tulis hub yang ramai akan mentok.
+- Batas query per invocation Worker (50 Free / 1.000 Paid), durasi query maksimum 30 detik, baris/nilai maksimum 2 MB, parameter terikat maksimum 100 menurut halaman limits resmi.
+- Free tier harian keras: melewati batas rows read/write membuat query gagal sampai reset 00:00 UTC.
+- Tidak ada branching; salinan uji berarti ekspor-impor database baru.
+- Dialek SQLite membuat skema kanonis Postgres (RLS, pgvector, tipe, fungsi) tidak portabel tanpa adapter terpisah yang harus dirawat dan diuji sendiri.
+
+### OSS/self-host vs SaaS
+
+SaaS proprietary Cloudflare; SQLite sebagai format/engine bersifat terbuka, tetapi layanan D1, Time Travel, dan binding Workers tidak dapat di-self-host setara. Ekspor SQL ke SQLite lokal adalah jalan keluar data, bukan jalan keluar runtime.
+
+### Harga (resmi, per 1 Jan 2027)
+
+- **Workers Free: $0** — D1: 5 juta rows read/hari, 100.000 rows written/hari, 5 GB storage total, 10 database, Time Travel 7 hari.
+- **Workers Paid: minimum $5/bulan per akun** — D1 termasuk 25 miliar rows read/bulan lalu $0,001/juta rows, 50 juta rows written/bulan lalu $1,00/juta rows, 5 GB storage termasuk lalu $0,75/GB-bulan, 100.000 database termasuk lalu $0,10/database-bulan, Time Travel 30 hari. Biaya Workers di luar D1 mengikuti plan Workers.
+- Egress/transfer data D1 tidak ditagih menurut halaman pricing resmi.
+
+Catatan inkonsistensi sumber resmi yang terambil: halaman limits menyebut 50.000 database per akun Workers Paid, sedangkan halaman pricing menyebut 100.000 database termasuk. Angka batas database maksimum Paid karena itu **belum terverifikasi** final dan harus dicek ulang di dashboard/docs saat aktivasi; perbedaan ini tidak mengubah rekomendasi.
+
+Sumber resmi: https://developers.cloudflare.com/d1/platform/pricing ; https://developers.cloudflare.com/d1/reference/time-travel/ ; https://developers.cloudflare.com:2096/d1/platform/limits/ ; https://developers.cloudflare.com/d1/reference/faq/index.md
+
+### Penilaian
+
+**Skip sebagai hub kanonis utama; opsi niche.** Layak sebagai cache/index turunan di edge atau hub pribadi Workers-native dengan label Tier B/C jujur. Memaksakan D1 sebagai backend referensi akan melemahkan RLS, pgvector, branching, dan portabilitas kontrak Jalora.
+
+---
+
+## 8. Perbandingan primitif
+
+| Primitif Jalora | Neon | Supabase | Postgres self-host | R2 | D1 |
+|---|---|---|---|---|---|
+| RLS/ACL baris ter-enforce | Ya, Postgres | Ya, Postgres + Auth | Ya, Postgres | Tidak (token bucket/prefix) | Tidak |
+| Audit append-only | Skema + revoke + anchor eksternal | Skema + revoke + anchor eksternal | Skema + revoke + anchor eksternal | Bucket lock untuk objek arsip | Aplikasi + anchor eksternal |
+| Rollback | Instant restore + branch | Backup harian; PITR add-on | PITR WAL bila dibangun | Snapshot objek immutable | Time Travel in-place |
+| Branch checkpoint agent | Copy-on-write, termasuk Free | Usage-based di plan berbayar | Manual via restore/salinan | Tidak relevan | Tidak ada |
+| pgvector | Ya | Ya | Ya, pasang sendiri | Tidak | Tidak |
+| Versioning knowledge | Tabel versi + objek | Tabel versi + objek | Tabel versi + objek | Kunci immutable + lock; S3 versioning tidak ada | Tabel versi aplikasi |
+| Koneksi agent | SQL, API, MCP, Data API | SQL, REST, MCP, CLI | SQL | S3 API, Workers binding | Workers binding, HTTP API, CLI |
+| Self-host | Belum terverifikasi | Stack OSS ada; paritas belum terverifikasi | Ya, penuh | Tidak | Tidak |
+| Biaya masuk | $0; Launch usage tanpa minimum | $0 trial; Pro $25/bln | Lisensi $0 + infra/operasi | Free tier; lalu usage | $0; Paid min. $5/bln |
+| Biaya Tier A | Launch usage + history | Pro + PITR ±$125/bln ke atas | Infra + operasi + backup | Pelengkap murah | Tidak direkomendasikan Tier A |
+
+---
+
+## 9. Rekomendasi aktivasi dan urutan resep
+
+1. **Resep referensi SaaS: Neon + R2.** Onboarding menawarkan Neon Free untuk aktivasi/uji, lalu Launch saat hub menjadi produksi. R2 diaktifkan untuk snapshot mingguan/harian, arsip COLD, dan anchor hash audit dengan bucket lock.
+2. **Resep alternatif bundel: Supabase + R2.** Untuk user yang memilih Auth/Storage/Realtime Supabase. Doctor wajib memperingatkan Free pause/tanpa backup dan harga PITR sebelum label Tier A diberikan.
+3. **Resep kedaulatan: Postgres self-host + object storage S3 pilihan user (R2 boleh).** Sertakan checklist WAL/PITR, backup luar host, patching, dan uji restore; tanpa itu label maksimum Tier B.
+4. **D1 hanya sebagai modul turunan:** cache/index edge, state Worker, atau hub pribadi Workers-native berlabel Tier B/C. Bukan target kontrak kanonis.
+5. **Semua resep memakai skema kanonis Postgres yang sama** (Neon/Supabase/self-host) agar perpindahan backend adalah migrasi teruji, bukan penulisan ulang. Fitur proprietary (branch Neon, Auth Supabase, bucket lock R2) hidup di adapter/resep, bukan di kontrak inti.
+
+### Label contoh yang jujur
+
+- `Hub: Neon Launch + R2 lock — Tier A, runtime hard enforcement, rollback 7 hari, audit append-only + anchor R2, ekspor teruji 2027-01-01.`
+- `Hub: Supabase Free — Tier B− trial, RLS aktif, tanpa backup otomatis, project dapat pause, audit belum tahan manipulasi.`
+- `Hub: D1 Workers Paid — Tier B single-user, Time Travel 30 hari, tanpa RLS database, bukan untuk isolasi tim.`
+
+### Yang belum terverifikasi dan wajib dicek saat build resep
+
+- Paritas self-host Supabase terhadap SaaS (branching, PITR, backup terkelola, Management API).
+- Kelayakan self-host Neon secara utuh.
+- Versioning bucket Supabase Storage.
+- Cakupan MCP resmi Cloudflare untuk R2/D1 dan batas izin tokennya.
+- Batas maksimum jumlah database D1 Workers Paid (50.000 vs 100.000 pada halaman resmi yang terambil).
+- Read replication D1: konsistensi, lag, dan perilaku saat restore.
+- Tarif branch Supabase per komponen compute pada saat aktivasi user.
+- Biaya infrastruktur self-host per penyedia; tidak ada angka tunggal yang jujur.
+
+Riset ini tidak membuat akun, tidak menguji kredensial, dan tidak membuktikan instalasi mana pun. Semua label tier di atas adalah **potensi maksimum bersyarat**; label final hanya boleh diberikan doctor setelah gerbang aktivasi dan uji negatif lulus pada akun user sendiri.
+
+
+---
+
+# Jalora — Riset Tools Aktivasi Kelompok C: Memory Engine
+
+**Tanggal riset:** 1 Januari 2027
+**Kandidat:** Cognee, Mem0/OpenMemory, Letta, Zep/Graphiti, EverMind/EverOS
+**Metode:** sumber resmi vendor (pricing/docs/GitHub resmi) yang diakses/dicrawl sekitar 31 Des 2026–1 Jan 2027. Angka harga adalah angka terpublikasi saat itu; harga dapat berubah. Klaim yang tidak ditemukan di sumber resmi ditandai **belum terverifikasi**. Ini riset dokumen — bukan build, bukan signup, bukan uji instalasi. Semua rekomendasi aktivasi di bawah masih wajib melewati gerbang verifikasi Jalora sebelum dinyatakan aktif.
+
+## Konteks Jalora (kerangka penilaian)
+
+Jalora adalah framework open-source *composition layer*: backend hub adalah pilihan user, kontrak logisnya kanonis (tidak bergantung vendor), tools terkoneksi hanya aktif setelah terverifikasi, label kemampuan jujur per instalasi, memori berlapis HOT/WARM/COLD, tiga kelas keamanan, dan siklus belajar *capture → distill → validate → publish → reuse → decay*.
+
+Konsekuensi untuk kelompok C:
+
+1. **Memory engine bukan sumber kebenaran tunggal secara default.** Kontrak kanonis Jalora (episode, fakta, lesson/skill, provenance, scope, kelas keamanan, status validasi) harus bisa diekspor dan dipindah. Engine yang menyimpan memori dalam format terbaca/terversioning lebih aman daripada yang opak.
+2. **HOT** = konteks sesi/agen aktif (cepat, boleh efemeral). **WARM** = memori kerja terkurasi (profil, keputusan, lesson tervalidasi). **COLD** = arsip episode mentah/provenance (jarang dibaca, wajib bisa diaudit dan di-rollback).
+3. **Tiga kelas keamanan** (operasionalisasi di dokumen ini): Kelas-1 publik/umum, Kelas-2 internal workspace/project, Kelas-3 sensitif (data pribadi, kredensial — kredensial tidak pernah masuk memori; data sensitif lain hanya di backend yang dikontrol user dengan akses ter-scope dan audit). Engine SaaS opak tidak boleh menerima Kelas-3 kecuali user secara eksplisit menerima label degradasi.
+4. **Siklus belajar** butuh lebih dari retrieval: capture episode → distill jadi lesson/skill → validate (gerbang manusia/otomatis) → publish ke scope yang tepat → reuse lintas agen → decay/forget yang terkendali dan teraudit. Engine yang hanya mengekstrak fakta otomatis tanpa gerbang validasi harus dibungkus Jalora; hasil ekstraksi otomatis berstatus *kandidat*, bukan *tervalidasi*.
+
+### Definisi tier backend (penilaian Jalora, bukan klaim vendor)
+
+Tier dinilai dari primitif: **audit append-only, rollback, RLS/akses ter-scope yang ditegakkan backend, dan versioning**.
+
+- **Tier A** — versioning native yang bisa diinspeksi user (mis. git/temporal validity + provenance), rollback praktis, scope akses bisa ditegakkan, audit trail dapat direkonstruksi. Layak jadi penyimpan WARM/COLD kanonis dengan pembungkus tipis Jalora.
+- **Tier B** — sebagian primitif ada (izin dataset/scope, audit log berbayar, atau versioning), tetapi audit append-only/rollback/RLS belum lengkap atau belum terverifikasi; Jalora wajib menambah log kanonis eksternal, gateway auth, dan uji rollback sendiri.
+- **Tier C** — SaaS opak atau tanpa versioning/rollback/audit yang bisa diinspeksi pada tier harga yang dipakai; hanya layak sebagai cache/retrieval turunan (HOT/WARM turunan), bukan sumber kebenaran. Label instalasi wajib menyebut degradasi ini.
+
+Satu produk bisa beda tier per mode instalasi (self-host vs cloud, free vs enterprise). Label Jalora harus per instalasi, bukan per merek.
+
+---
+
+## 1. Cognee
+
+### Fungsi dalam Jalora
+Mesin memori berbasis *knowledge graph + vector search*: dokumen, kode, dan percakapan diubah menjadi graf entitas-relasi yang bisa di-query agen. Dalam Jalora, Cognee paling cocok sebagai **lapisan WARM/COLD berbasis graf untuk pengetahuan project/dokumen/kode** — terutama bila hubungan antar-entitas (siapa, proyek apa, keputusan apa, bergantung pada apa) lebih penting daripada sekadar fakta percakapan. Operasi intinya empat: `remember`, `recall`, `improve`, `forget`; `remember` tanpa sesi menjalankan pipeline add + cognify + improve, dan ada session memory sebagai cache cepat yang sinkron ke graf di latar belakang — pemetaan alami ke HOT (session) → WARM/COLD (graf).
+
+### Fitur yang dipakai Jalora
+- Empat operasi memori + session memory (HOT) dan graf permanen (WARM/COLD).
+- Dataset sebagai unit scope; izin dataset per user (read/write/delete/share terpisah menurut docs resmi) — fondasi pemetaan workspace/project Jalora.
+- Ontology (auto-ontology di Premium) untuk menyelaraskan skema entitas dengan kontrak kanonis Jalora — dipakai hati-hati: ontology hasil belajar mesin tetap kandidat sampai divalidasi.
+- Konektor sumber data (Slack, Notion, Linear, Google/Microsoft) di Cloud — hanya diaktifkan per sumber setelah verifikasi scope, karena konektor memperluas permukaan data Kelas-2/3.
+- `improve` sebagai bahan distill; `forget` per dataset untuk decay/penghapusan ter-scope.
+
+### Cara koneksi agent
+- **SDK Python** (`pip install cognee`), **REST API**, **CLI**, dan **MCP server** (`cognee-mcp`, 13 tools termasuk `remember`/`recall`/`forget`/`improve`/dataset tools; transport stdio, SSE, Streamable HTTP).
+- MCP dua mode: *Standalone* (database sendiri; default SQLite + LanceDB + embedded graph store) dan *API Mode* (beberapa instance MCP berbagi satu graf terpusat). Sejak cognee-mcp 1.0.0, transport HTTP/SSE menolak caller tak terautentikasi dan tiap tool call berjalan sebagai user Cognee pemanggil dengan izin datasetnya sendiri — ini penting untuk gerbang Jalora.
+- Hosted MCP Cloud tersedia (OAuth) untuk klien MCP remote; plugin/integrasi untuk agen coding (Claude Code, Codex, dll.) dan framework agen.
+- Catatan gerbang: mode stdio tidak terautentikasi (hanya proses peluncur yang bisa memanggil; berjalan sebagai default user) — Jalora harus melabeli instalasi stdio sebagai single-user lokal, bukan multi-tenant.
+
+### Tier backend
+- **Self-host (OSS): Tier B.** Ada autentikasi user dan izin dataset, backend bisa Postgres tunggal (rekomendasi Cognee 1.0) sehingga Jalora bisa menambah audit append-only dan backup/rollback di level database. Namun audit append-only native, versioning memori per perubahan, dan rollback semantik (mengembalikan graf ke keadaan kemarin) **belum terverifikasi** di sumber resmi yang dibaca. Jalora wajib menyimpan log episode kanonis di luar Cognee dan menguji restore.
+- **Cognee Cloud: Tier C sebagai sumber kebenaran; Tier B sebagai retrieval terkelola** pada Business (SSO, granular permission, EU residency). Rollback/audit yang bisa diinspeksi user belum terverifikasi; jangan jadikan satu-satunya salinan COLD.
+
+### Batas penting & kematangan
+- Proyek aktif dan besar (repo sejak 2023, Apache-2.0, rilis sering; versi 1.x sepanjang 2026). Kemampuan berubah cepat — pin versi dan uji ulang saat upgrade.
+- Ekstraksi graf bergantung LLM: biaya dan kualitas mengikuti model yang dipilih; self-host tetap membayar infrastruktur + model.
+- Runtime Enterprise/BYOC bersifat proprietary (bukan bagian Apache-2.0) — label lisensi per instalasi harus membedakan core OSS vs runtime enterprise.
+- Benchmark vendor adalah klaim vendor; Jalora tidak boleh mengutipnya sebagai jaminan. Uji dengan korpus user sendiri saat aktivasi.
+
+### OSS/self-host vs SaaS & harga (sumber resmi)
+- **OSS self-host: gratis** (Apache-2.0); user membayar infra + model. GitHub: https://github.com/topoteretes/cognee
+- **Cognee Cloud Standard: $0/bulan**, termasuk $10 usage gratis untuk memulai, lalu **$0.10 per 1M token** diproses; unlimited users dan API calls; tanpa kartu. Docs billing resmi juga menyebut workspace pertama gratis dan **workspace tambahan $5/bulan**.
+- **Premium: $99/bulan** + $0.10/1M token (auto-ontology, Ontology Editor, priority support).
+- **Business: $499/bulan**, termasuk $250 usage/bulan lalu $0.10/1M token; EU data residency, SSO/directory sync, granular permission, 20 workspace.
+- **Enterprise/BYOC: harga tidak terpublikasi** (kontak vendor).
+- Sumber: https://www.cognee.ai/pricing dan https://docs.cognee.ai/cognee-cloud/functionality/account-and-billing ; MCP: https://docs.cognee.ai/cognee-mcp/mcp-overview
+
+### Rekomendasi
+**Opsi utama bersyarat (co-utama untuk pengetahuan graf).** Untuk user yang hub-nya berat dokumen/kode/relasi dan mau self-host, Cognee adalah kandidat WARM/COLD graf terkuat yang murah. Syarat Jalora: log kanonis eksternal + uji restore/rollback + pin versi. Untuk user non-teknis, Cloud Standard gratis layak sebagai retrieval turunan berlabel Tier C, bukan arsip tunggal.
+
+---
+
+## 2. Mem0 / OpenMemory
+
+### Fungsi dalam Jalora
+Lapisan memori aplikasi: percakapan dikirim, fakta diekstrak dan di-scope per user/agent/app/run, lalu dicari kembali secara semantik. Dalam Jalora, Mem0 cocok sebagai **memori fakta per-user/per-agen (WARM ringan)** untuk aplikasi yang dibangun user — bukan sebagai graf pengetahuan dan bukan arsip kanonis. Pemetaan HOT/WARM: sesi/run = HOT, fakta ter-scope = WARM; COLD tetap di log Jalora.
+
+**OpenMemory harus diluruskan:** OpenMemory lama (server MCP lokal self-host untuk coding agent) sudah **dihentikan dan dihapus dari repo Mem0 pada 2026**; nama OpenMemory kini dipakai untuk jalur coding-agent berbasis Mem0 Platform (hosted MCP + plugin editor). Jalora **tidak boleh** merekomendasikan tutorial OpenMemory lama; aktivasi yang benar hari ini adalah Mem0 OSS (library/server self-host) atau Mem0 Platform + hosted MCP. Status penghapusan ini konsisten di banyak penelusuran docs/repo akhir 2026; halaman resmi yang masih hidup adalah jalur Platform/MCP di bawah.
+
+### Fitur yang dipakai Jalora
+- Ekstraksi fakta otomatis + pencarian semantik dengan filter scope (user/agent/app/run) dan metadata.
+- CRUD memori per ID, bulk delete per scope, daftar entitas, dan event operasi (`list_events`, `get_event_status`) via MCP — berguna untuk verifikasi gerbang aktivasi.
+- Plugin editor dengan capture lifecycle otomatis — hanya diaktifkan dengan persetujuan eksplisit karena capture otomatis memperluas data yang masuk memori; hasil capture berstatus kandidat.
+- Fitur Platform berbayar/Custom: graph memory (entity linking), user profiles, Dream (konsolidasi memori), audit logs, SSO, on-prem. Perhatikan: graph/Dream/audit **tidak** ada di Free dan tidak setara di OSS — label instalasi wajib menyebutnya.
+
+### Cara koneksi agent
+- **SDK Python/Node** (`pip install mem0ai`), **REST API**, dan **hosted MCP server** resmi di `https://mcp.mem0.ai/mcp` (auth API key bearer / sign-in klien; memori tinggal di akun Mem0, bukan di mesin user).
+- **Self-host OSS:** library `Memory()` atau server Docker (REST + dashboard, Postgres+pgvector, API key per user). MCP resmi bersifat hosted; server self-host tidak menyediakan MCP resmi yang setara — **belum terverifikasi** ada jalur MCP lokal resmi yang terpelihara per 1 Jan 2027. Jalora yang butuh MCP lokal harus membungkus REST OSS sendiri dan melabelinya sebagai adapter Jalora, bukan fitur Mem0.
+- Plugin coding-agent (Claude Code/Cursor/Codex/dll.) berjalan di atas Platform.
+
+### Tier backend
+- **OSS self-host: Tier B−.** Data di infrastruktur user (Postgres/pgvector), scope dan API key ada; tetapi audit append-only, versioning per memori, dan rollback semantik **belum terverifikasi** sebagai primitif native. `update_memory` menimpa teks — tanpa log eksternal Jalora, riwayat hilang. Wajib log kanonis + backup database teruji.
+- **Platform Free: Tier C** (opak, tanpa audit log). **Platform Custom: Tier B operasional** (audit logs, SSO, on-prem tersedia), tetap bukan sumber kebenaran tunggal tanpa ekspor terverifikasi.
+
+### Batas penting & kematangan
+- Proyek matang dan sangat populer (Apache-2.0, puluhan ribu star, rilis SDK 2.x pada 2026), tetapi arah produk bergeser ke Platform: fitur pembeda (graph, Dream, decay, profil) terkonsentrasi di Custom berbayar tak terpublikasi harganya. Risiko Jalora: rekomendasi yang bergantung fitur Custom tidak bisa dianggarkan user.
+- Harga berubah besar pada akhir Okt 2026 (plan Starter/Pro lama tidak lagi dijual ke akun baru; FAQ di halaman pricing masih menyebut angka lama $19/$249 — **jangan kutip FAQ itu sebagai harga berlaku**; yang berlaku adalah Free + Custom di badan halaman dan docs pricing FAQ resmi).
+- Ekstraksi otomatis bisa menyimpan fakta salah/berlebihan; gerbang validasi Jalora wajib sebelum fakta naik kelas menjadi lesson.
+- Insiden keamanan pihak ketiga pernah dilaporkan pada akhir 2026 di sumber non-resmi; **belum terverifikasi dari sumber resmi dalam riset ini** — jangan jadikan dasar keputusan, tetapi alasan tambahan untuk tidak menaruh Kelas-3 di SaaS mana pun tanpa label eksplisit.
+
+### OSS/self-host vs SaaS & harga (sumber resmi)
+- **OSS self-host: gratis** (Apache-2.0); user membayar infra, vector DB, dan model. GitHub: https://github.com/mem0ai/mem0
+- **Platform Free: $0** — unlimited end users; 30 hari pertama 10.000 adds + 1.000 retrievals/bulan dengan model call ditanggung Mem0; dengan LLM key sendiri (BYOK) naik ke **50.000 adds + 10.000 retrievals/bulan** gratis dari Mem0 (model dibayar ke provider user). Di atas limit: usage-based billing dengan cap bulanan yang diatur user; tarif overage per unit **belum terverifikasi** dari halaman resmi yang dibaca.
+- **Platform Custom: harga tidak terpublikasi** (kontak sales) — graph memory, user profiles, Dream, advanced analytics, SSO, audit logs, SLA, on-prem.
+- Sumber: https://mem0.ai/pricing , https://docs.mem0.ai/platform/pricing , MCP: https://docs.mem0.ai/platform/mem0-mcp
+
+### Rekomendasi
+**Opsi (bukan utama).** Untuk developer yang membangun aplikasi dengan memori per-end-user dan ingin jalan tercepat (SDK + Free BYOK besar), Mem0 layak diaktifkan sebagai WARM turunan. **Skip** sebagai arsip kanonis/COLD dan skip narasi OpenMemory lokal. Untuk user yang butuh graph/audit, harga Custom yang opak membuat Cognee/Graphiti self-host lebih bisa dianggarkan.
+
+---
+
+## 3. Letta
+
+### Fungsi dalam Jalora
+Letta (dari tim MemGPT) kini adalah **harness agen stateful** (Letta Code), bukan layanan memori tempel. Memorinya, **MemFS**, adalah filesystem Markdown ber-git milik tiap agen: agen membaca, menulis, dan menata ulang memorinya sendiri; subagen latar (*dreaming*/memory doctor) mengonsolidasi pelajaran. Dalam Jalora, Letta bukan engine yang dipasang di belakang agen lain, melainkan **pilihan runtime agen** yang memorinya kebetulan sangat selaras dengan kontrak Jalora: file Markdown terinspeksi, skills di dalam memori, riwayat commit. Pemetaan: file root MemFS yang selalu masuk konteks = HOT; direktori referensi/skills = WARM; riwayat git + transkrip percakapan = COLD.
+
+### Fitur yang dipakai Jalora
+- MemFS: setiap edit memori di-commit ke repo git agen → version history, resolusi konflik, batas jelas antara tersimpan vs belum; bisa sinkron ke GitHub user.
+- Skills agen di `$MEMORY_DIR/skills`, ter-versions bersama memori — selaras publish/reuse Jalora.
+- Dreaming/memory doctor di git worktree (distill latar tanpa memblokir agen utama) — bahan siklus belajar, tetap butuh gerbang validasi Jalora sebelum lesson dianggap final.
+- Shared memory antar-agen cloud (file git bersama) untuk scope tim terbatas.
+
+### Cara koneksi agent
+- **Native harness:** CLI (`npm install -g @letta-ai/letta-code`), web/desktop app, channel pesan, dan **TypeScript Agent SDK** untuk menanam agen Letta ke aplikasi; **Letta API** (REST) untuk agen stateful.
+- Bukan MCP memory server untuk agen pihak ketiga: agen lain tidak "memasang" MemFS lewat MCP secara native — **belum terverifikasi** ada jalur MCP resmi untuk membaca/menulis MemFS dari harness lain. Integrasi Jalora yang realistis: (a) user memakai Letta sebagai salah satu agen di hub dan Jalora membaca/menulis repo MemFS-nya sebagai file/git (kontrak file), atau (b) Jalora memanggil Letta API/SDK sebagai runtime. Keduanya adapter Jalora, harus dilabeli begitu.
+- Pencarian semantik/vector **tidak** bawaan MemFS (file/keyword search; mod pencarian opsional menambah keyword + semantik/hybrid via QMD). Retrieval skala besar bukan kekuatan Letta.
+
+### Tier backend
+- **MemFS lokal/git user: Tier A− untuk satu agen/tim kecil.** Versioning dan rollback adalah primitif git sungguhan; audit = riwayat commit yang bisa diinspeksi; provenance file jelas. Kekurangannya: RLS multi-tenant per baris tidak ada — batas akses adalah batas repo/agen; untuk hub multi-user/multi-project, Jalora harus memisah repo per scope dan menegakkan izin di gateway. Maka untuk hub multi-tenant: **Tier B**.
+- **Letta Cloud: Tier B.** Memori di-host Letta, tetap git-backed; kontrol rollback/ekspor bergantung fitur cloud dan belum diuji di riset ini.
+
+### Batas penting & kematangan
+- Pivot produk nyata: server API V1 lama diarsipkan (repo `letta-ai/letta` mengarah ke `letta-ai/letta-code`; V1 tidak untuk produksi). Materi lama tentang core/archival/recall memory bisa menyesatkan — Jalora wajib merujuk docs MemFS saat ini.
+- Mengadopsi Letta berarti mengadopsi harness-nya; tidak cocok untuk user yang sudah punya stack agen sendiri dan hanya butuh memori.
+- Batas ukuran repo memori cloud kecil (lihat harga) — MemFS untuk memori terkurasi, bukan korpus dokumen besar.
+- Rilis sangat sering; pin versi.
+
+### OSS/self-host vs SaaS & harga
+- **OSS: gratis** (Apache-2.0, `letta-ai/letta-code`); jalan lokal penuh tanpa akun Letta, user membayar model sendiri. GitHub: https://github.com/letta-ai/letta-code
+- **Letta Cloud:** angka berikut beredar konsisten dari halaman pricing docs Letta yang dibaca penelusur pada Nov–Des 2026 — **Free $0** (maks 3 agen stateful, 5 MiB/repo memori, BYOK), **Pro $20/bulan** (termasuk kredit $20/bulan, maks 20 agen, 50 MiB/repo), **Teams Pro $20/seat/bulan**, **Enterprise custom**. **Namun saat riset ini membuka https://docs.letta.com/pricing pada 1 Jan 2027, halaman ter-redirect ke Quickstart dan angka harga tidak tampil** — jadi harga cloud Letta berstatus **belum terverifikasi langsung** dan wajib dicek ulang di gerbang aktivasi sebelum dikutip ke user. Biaya model/sandbox di atas kredit adalah usage tambahan (angka rinci belum terverifikasi langsung).
+- Sumber: https://docs.letta.com/concepts/memfs , https://docs.letta.com/self-hosting , pricing (redirect saat diakses): https://docs.letta.com/pricing
+
+### Rekomendasi
+**Opsi khusus (bukan engine default).** Untuk user yang memang memilih Letta sebagai agen utamanya, MemFS adalah penyimpan WARM/COLD terkurasi terbaik di kelompok ini (git-native) dan Jalora cukup menyelaraskan kontrak file + gerbang validasi. **Skip** sebagai memory engine generik untuk agen lain dan skip untuk korpus besar/multi-tenant end-user.
+
+---
+
+## 4. Zep / Graphiti
+
+### Fungsi dalam Jalora
+Dua hal yang harus dibedakan tegas:
+- **Graphiti** = framework OSS (Apache-2.0) untuk membangun **temporal context graph**: entitas, fakta (edge) dengan jendela validitas, dan episode mentah sebagai provenance. Fakta yang tergantikan di-invalidasi, bukan dihapus — agen bisa menjawab "apa yang benar sekarang" dan "apa yang benar dulu".
+- **Zep** = layanan terkelola (Cloud/BYOC enterprise) di atas ide yang sama, dengan user/thread, context assembly, MCP server terkelola, dan governance.
+
+Dalam Jalora, Graphiti adalah kandidat **COLD/WARM temporal**: lapisan fakta yang berubah terhadap waktu (preferensi, status project, keputusan yang digantikan) dengan provenance ke episode. Ini primitif yang paling dekat dengan audit semantik: perubahan fakta tercatat sebagai invalidasi berwaktu, bukan penimpaan diam-diam.
+
+### Fitur yang dipakai Jalora
+- Episode → ekstraksi entitas/fakta → invalidasi fakta lama (`valid_at`/`invalid_at`/`expired_at`) + provenance ke episode sumber: bahan capture dan audit Jalora.
+- Hybrid retrieval (semantic + BM25 + graph traversal) dan ontology terpreskripsi/dipelajari.
+- `group_id` sebagai scope graf (wajib eksplisit di versi 1.0 menurut catatan rilis akhir 2026) — petakan ke workspace/project Jalora, jangan pakai group bersama untuk kelas keamanan berbeda.
+- Zep Cloud: Context MCP Server, webhooks/custom extraction/analytics (Flex Plus ke atas), audit logs + SSO/SCIM + SOC 2/HIPAA (Enterprise).
+
+### Cara koneksi agent
+- **Graphiti: SDK Python** (`pip install graphiti-core`) di atas graph DB pilihan user (Neo4j, FalkorDB, Amazon Neptune, embedded Relate; Kuzu deprecated). Repo menyertakan **reference MCP server** dan reference REST server.
+- **Peringatan resmi yang menentukan label:** reference MCP/REST server Graphiti **tanpa autentikasi, tanpa otorisasi, tanpa proteksi prompt-injection**, dan PR untuk menambahkannya dinyatakan out of scope oleh proyek. Jalora tidak boleh mengekspos server referensi ini ke jaringan; wajib gateway auth sendiri atau hanya stdio lokal single-user, dan label instalasi harus menyebutnya.
+- **Zep Cloud: SDK Python/TypeScript/Go + Context MCP Server** (seat per plan: Free 1, Flex 5, Flex Plus 15, Enterprise custom).
+
+### Tier backend
+- **Graphiti self-host + gateway Jalora: Tier A− temporal / Tier B keseluruhan.** Versioning fakta dan provenance native kuat; rollback berarti query per waktu + restore graph DB (bukan tombol undo semantik — belum terverifikasi ada rollback satu-klik). RLS tidak native: `group_id` adalah scope logis, penegakannya tanggung jawab Jalora. Tanpa gateway, instalasi turun ke **Tier C** dari sisi keamanan meski grafnya bagus.
+- **Zep Cloud Flex/Flex Plus: Tier C–B** (API logs 1–7 hari, tanpa audit logs). **Enterprise: Tier B** (audit/API logs 1 tahun, SSO/SCIM, BYOC/BYOK), tetap opak untuk rollback.
+
+### Batas penting & kematangan
+- Graphiti matang dan aktif (Apache-2.0, puluhan ribu star, mencapai 1.0 pada Des 2026 dengan breaking change — pin versi dan baca migrasi). Zep Community Edition lama sudah deprecated; jangan rekomendasikan.
+- Biaya jalan Graphiti = graph DB + panggilan LLM ekstraksi per episode (beberapa call per episode) — episode panjang/tool output besar mahal di kedua jalur (kredit Zep per byte; LLM di self-host).
+- Harga Zep melonjak dari Free ke Flex $125 — tidak ada tier self-serve murah di tengah; untuk individu/tim kecil ini penentu.
+- Konteks hasil rakitan Zep bisa memuat teks user/dokumen: docs Zep sendiri memperingatkan agar tidak menaruhnya di system/developer message (risiko injeksi) — Jalora wajib meneruskannya sebagai data, bukan instruksi. Aturan sama berlaku untuk semua engine di kelompok ini.
+
+### OSS/self-host vs SaaS & harga (sumber resmi)
+- **Graphiti OSS: gratis** (Apache-2.0); user membayar graph DB, hosting, LLM. GitHub: https://github.com/getzep/graphiti
+- **Zep Free: $0** — 10.000 kredit/bulan (tanpa rollover), 2 project, 1 seat Context MCP, rate limit variabel. Kredit: **1 kredit per episode ≤350 byte, +1 per tambahan 350 byte**; retrieval/storage/user tidak dimeter.
+- **Flex: $125/bulan** — 50.000 kredit, overage **$25/10.000 kredit**, 600 rpm, 5 project, 5 seat MCP, API logs 1 hari.
+- **Flex Plus: $375/bulan** — 200.000 kredit, overage **$75/40.000 kredit**, 1.000 rpm, 10 project, 15 seat MCP, webhooks/custom extraction/analytics, API logs 7 hari.
+- **Enterprise: custom** — BYOC/BYOK, SSO/SCIM, SOC 2 Type II, HIPAA BAA, audit logs, SLA.
+- Sumber: https://www.getzep.com/pricing/
+
+### Rekomendasi
+**Opsi kuat untuk kebutuhan temporal; skip Zep Cloud untuk individu.** Graphiti self-host direkomendasikan bila hub user memang butuh "fakta berubah terhadap waktu + provenance" (CRM, status, preferensi jangka panjang) dan user sanggup menjalankan graph DB + gateway Jalora. Zep Cloud hanya untuk tim/perusahaan yang memang menganggarkan ≥$125/bulan dan butuh governance terkelola.
+
+---
+
+## 5. EverMind / EverOS
+
+### Fungsi dalam Jalora
+EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **file Markdown nyata** di disk user (`~/.everos/`), dengan indeks turunan SQLite + LanceDB yang bisa dibangun ulang dari file. Struktur bawaannya memisahkan profil user (`user.md`), episode harian, **skills agen (`SKILL.md`)**, dan knowledge/wiki bersama, ter-scope per `user_id`/`app_id`/`project_id`. Mekanisme pembedanya: trajectory tugas dicatat sebagai **Case**, pola sukses berulang didistilasi offline menjadi **Skill** yang bisa dipakai ulang lintas agen. Ini pemetaan paling langsung ke siklus Jalora: capture (episode/Case) → distill (distillation) → publish (SKILL.md) → reuse (lintas agen) — dengan catatan gerbang *validate* dan *decay* tetap milik Jalora, karena promosi otomatis EverOS tidak boleh melewati validasi user.
+
+### Fitur yang dipakai Jalora
+- Markdown kanonis terbaca/diedit manusia, bisa di-versioning Git, indeks rebuildable (`everos cascade rebuild`) — ekspor dan audit mudah.
+- Tipe memori Profile/Episodic/Skill (+ knowledge/wiki), ingest multimodal (dokumen, PDF, gambar, audio, Office, URL menurut docs resmi).
+- Hybrid retrieval (vector + keyword/BM25 + filter skalar).
+- MCP tools termasuk `add_memory`, `search_memory`, `get_profile`, `list_memories`, `delete_session`/`delete_memories`, `record_trajectory`, `recall_agent_experience` — cukup untuk gerbang round-trip dan decay ter-scope.
+- Penolakan menulis secret (API key/token/password) dan perlakuan recall sebagai data, bukan instruksi, menurut docs MCP resmi — selaras kelas keamanan Jalora, tetap diverifikasi saat aktivasi.
+
+### Cara koneksi agent
+- **HTTP API v2** yang sama untuk Cloud dan self-host (`/api/v2/memory/add`, `/search`, dll.; Bearer auth di Cloud), **Python SDK** (cloud: `everos-cloud`), dan **MCP server** tiga jalur: connector cloud OAuth (`https://everos-mcp.evermind.ai/mcp`, pilih Memory Space saat consent), server lokal `uvx everos-mcp` (API key untuk Cloud; tanpa key untuk deployment self-host non-evermind.ai), dan MCP bawaan server lokal (Streamable HTTP di `127.0.0.1:8000/mcp` pada versi terbaru menurut README).
+- Plugin/skill untuk agen coding (Claude Code plugin, OpenClaw/Hermes/Codex kompatibel menurut docs/README resmi).
+- Identitas/scope MCP adalah konfigurasi server (`EVEROS_USER_ID`, `EVEROS_APP_ID`/`EVEROS_PROJECT_ID`), bukan argumen tool — bagus untuk mencegah agen mengarang scope, tetapi Jalora harus mengatur satu konfigurasi per scope/kelas keamanan.
+
+### Tier backend
+- **Self-host + Git + gateway Jalora: Tier A−.** Sumber kebenaran Markdown bisa di-commit, di-diff, di-rollback dengan git; indeks turunan bisa dibuang dan dibangun ulang; scope per user/app/project jelas. Kekurangan native: server lokal bind `127.0.0.1` dan **mempercayai caller lokal (tanpa autentikasi)** menurut docs resmi — RLS/audit append-only bukan primitif bawaan. Tanpa gateway + commit otomatis Jalora, instalasi adalah **Tier B** (single-user lokal tepercaya). Dengan keduanya, naik A− untuk hub pribadi/tim kecil; multi-tenant end-user tetap B.
+- **EverOS Cloud: Tier C sebagai sumber kebenaran** (Memory Space terkelola, opak untuk rollback/audit yang terverifikasi), layak sebagai sinkronisasi/retrieval turunan.
+
+### Batas penting & kematangan
+- Paling muda di kelompok ini: repo berasal dari akhir Okt 2025 (nama EverMemOS), rilis cepat sepanjang 2026 (1.x), API v1 cloud sudah dipensiunkan Nov 2026 dan diganti v2 — tanda iterasi cepat sekaligus risiko breaking change. Pin versi, uji migrasi, dan jangan jadikan satu-satunya salinan tanpa backup Markdown+git (yang memang mudah karena formatnya file).
+- Butuh model ekstraksi/embedding/rerank (quickstart resmi mengarah ke provider seperti OpenRouter; endpoint OpenAI-compatible lokal didukung menurut docs) — biaya dan privasi mengikuti pilihan model; untuk Kelas-3, model lokal atau provider yang disetujui user wajib.
+- Satuan kuota Cloud **MCU tidak didefinisikan** di halaman pricing yang dibaca — **belum terverifikasi** arti/konversinya; Jalora tidak boleh menjanjikan kapasitas Cloud dalam satuan episode/token.
+- Benchmark (#1 LoCoMo/LongMemEval di README) adalah klaim vendor dengan metodologi mereka; perlakukan sebagai klaim, uji sendiri.
+- Promo "3× usage 6 bulan" untuk Pro tampil di pricing resmi saat riset; syarat rinci belum terverifikasi — jangan jadikan dasar anggaran.
+
+### OSS/self-host vs SaaS & harga (sumber resmi)
+- **Self-host OSS: gratis** (Apache-2.0), unlimited Memory Spaces/MCU di infra sendiri; user membayar model/infra. GitHub: https://github.com/EverMind-AI/EverOS
+- **Cloud Free: $0/bulan** — 3 Memory Spaces, 50.000 MCU/bulan, 100.000 Retrieval API Calls/bulan, hard limit tanpa top-up, tanpa kartu.
+- **Cloud Pro: $24.99/bulan** — 8 Memory Spaces, 250.000 MCU/bulan, 500.000 Retrieval API Calls/bulan, top-up packs (harga top-up belum terverifikasi), priority email support.
+- **Enterprise: custom** — kuota custom, private deployment.
+- Sumber: https://evermind.ai/everos-pricing , https://evermind.ai/everos , docs MCP: https://docs.evermind.ai/cloud/mcp
+
+### Rekomendasi
+**Rekomendasi utama Jalora (self-host) untuk hub pribadi/tim kecil lintas agen.** Alasan: format kanonis Markdown+git selaras kontrak Jalora, Case→Skill selaras siklus belajar, MCP/API/SDK lengkap, gratis self-host dan Cloud murah untuk turunan. Syarat keras: Jalora menambah commit git otomatis, gateway auth bila diekspos keluar localhost, gerbang validasi sebelum Skill hasil distilasi dipublish, dan pin versi karena proyek muda. Untuk perusahaan yang butuh governance/SLA hari ini, EverOS belum menggantikan Zep Enterprise/Cognee Business.
+
+---
+
+## Perbandingan ringkas
+
+| Kandidat | Peran terbaik di Jalora | Koneksi agen | Tier (mode terbaik / cloud) | OSS | Harga masuk resmi | Putusan |
+|---|---|---|---|---|---|---|
+| **EverOS** | Memori lintas agen + Case→Skill, Markdown kanonis | API v2, SDK, MCP (cloud/lokal), plugin | A− self-host+git+gateway (B apa adanya) / C cloud | Apache-2.0 | Self-host $0; Cloud Free $0; Pro $24.99/bln | **Utama** (pribadi/tim kecil) |
+| **Cognee** | Graf pengetahuan dokumen/kode/relasi | SDK Python, REST, CLI, MCP | B self-host / C–B cloud | Apache-2.0 core | OSS $0; Cloud $0 + $0.10/1M token; Premium $99; Business $499 | **Co-utama bersyarat** (graf) |
+| **Graphiti/Zep** | Fakta temporal + provenance | SDK Python, reference MCP/REST (tanpa auth); Zep SDK+MCP | A− temporal/B utuh self-host+gateway / C–B cloud | Graphiti Apache-2.0 | Graphiti $0; Zep Free 10k kredit; Flex $125/bln; Flex Plus $375 | **Opsi kuat** (temporal); skip Zep utk individu |
+| **Mem0** | Fakta per-user aplikasi, jalan tercepat | SDK, REST, hosted MCP, plugin | B− OSS / C Free, B Custom | Apache-2.0 | OSS $0; Free BYOK 50k adds/10k retr.; Custom tak terpublikasi | **Opsi**; skip sbg arsip & skip OpenMemory lama |
+| **Letta** | Runtime agen stateful, MemFS git | Native harness, Agent SDK TS, API | A− MemFS git (1 agen) / B cloud | Apache-2.0 | OSS $0; Cloud belum terverifikasi langsung (indikasi Free $0, Pro $20, Teams $20/seat) | **Opsi khusus** bila user pakai Letta; skip sbg engine generik |
+
+## Rekomendasi aktivasi Jalora (urutan)
+
+1. **Default yang ditawarkan pertama: EverOS self-host** untuk user pribadi/tim kecil yang agennya beragam (coding agent + chat) — dengan paket Jalora: folder Markdown di-git, commit otomatis per perubahan tervalidasi, satu scope per project, gateway bila perlu akses non-localhost, dan label jujur "Tier B apa adanya; A− dengan git+gateway Jalora".
+2. **Tambahkan Cognee self-host** bila korpus user berat dokumen/kode dan pertanyaan relasional gagal dijawab pencarian file/vektor — sebagai lapisan graf WARM/COLD kedua, bukan pengganti log kanonis. Cloud Cognee hanya turunan berlabel.
+3. **Tambahkan Graphiti** hanya bila kebutuhan temporal terbukti (fakta sering berubah dan riwayatnya ditanyakan) dan user sanggup graph DB + gateway; jangan ekspos reference server apa adanya.
+4. **Mem0** untuk user developer aplikasi end-user; **Letta** hanya mengikuti pilihan runtime user. Keduanya bukan default hub.
+5. **Tidak ada engine yang diaktifkan untuk Kelas-3 di SaaS** tanpa persetujuan eksplisit + label degradasi; kredensial tidak pernah masuk memori engine mana pun.
+
+### Gerbang verifikasi minimum sebelum label "aktif" (semua kandidat)
+- Round-trip nyata: tulis episode uji ber-scope → baca kembali dari agen/klien kedua → hapus/decay → buktikan hilang dari retrieval.
+- Uji isolasi scope: scope A tidak bisa membaca/menulis scope B (termasuk lewat MCP dan API langsung).
+- Uji ekspor + restore/rollback: ekspor format kanonis, rusak/hapus salinan uji, pulihkan, buktikan isi sama.
+- Uji secret: kirim pola mirip API key pada data uji; pastikan ditolak atau tersaring dan tidak ter-recall.
+- Catat versi persis, mode instalasi, tier, batas harga/kuota, dan tanggal verifikasi pada label instalasi; harga/kuota dicek ulang dari halaman resmi saat aktivasi (khusus Letta Cloud dan overage Mem0/top-up EverOS yang belum terverifikasi di riset ini).
+
+## Sumber resmi utama
+- Cognee: https://www.cognee.ai/pricing · https://docs.cognee.ai/cognee-cloud/functionality/account-and-billing · https://docs.cognee.ai/cognee-mcp/mcp-overview · https://github.com/topoteretes/cognee
+- Mem0: https://mem0.ai/pricing · https://docs.mem0.ai/platform/pricing · https://docs.mem0.ai/platform/mem0-mcp · https://github.com/mem0ai/mem0
+- Letta: https://docs.letta.com/concepts/memfs · https://docs.letta.com/self-hosting · https://docs.letta.com/pricing (redirect ke Quickstart saat diakses 1 Jan 2027; harga belum terverifikasi langsung) · https://github.com/letta-ai/letta-code
+- Zep/Graphiti: https://www.getzep.com/pricing/ · https://github.com/getzep/graphiti
+- EverOS: https://evermind.ai/everos-pricing · https://evermind.ai/everos · https://docs.evermind.ai/cloud/mcp · https://github.com/EverMind-AI/EverOS
+
+*Catatan kejujuran label: tier A/B/C, pemetaan HOT/WARM/COLD, dan putusan utama/opsi/skip adalah penilaian Jalora dari primitif yang terdokumentasi, bukan klaim vendor. Tidak ada instalasi yang dijalankan dalam riset ini; semua kemampuan operasional (isolasi, rollback, penolakan secret) berstatus belum teruji sampai gerbang verifikasi di atas dijalankan per instalasi.*
+
+
+---
+
+# Tabel Pembanding Akhir
+
+| Kandidat | Kategori | Tier | Koneksi agent | Model | Harga mulai (1 Jan 2027) | Rekomendasi |
+|---|---|---|---|---|---|---|
+| GitHub | Git/record | A (audit org: Enterprise) | API, MCP resmi, Git | SaaS | Free $0; Team $4/user/bln | **Utama default** |
+| GitLab | Git/record | A (audit: Premium+) | API, MCP resmi, Git | SaaS + CE self-host OSS | Free $0; Premium $29/user/bln tahunan | Utama kedaulatan self-host |
+| Notion | Docs/database manusia | B | API, MCP resmi | SaaS | Free $0; Plus $10/seat/bln tahunan | Opsi permukaan tim + sidecar |
+| Google Drive | File/arsip | B− | API, MCP resmi | SaaS | 15 GB gratis; One $1.99/bln | Opsi COLD |
+| Obsidian | Notes local-first | C → B (Sync) → A (+Git) | File lokal, plugin | App gratis; Sync berbayar | App $0; Sync $4–8/user/bln tahunan | **Utama solo + Git** |
+| Anytype | Notes/database lokal | B | Local API, MCP resmi | Source-available, desktop | Free 100 MB; Plus $4/bln tahunan | Opsi |
+| AFFiNE | Docs/database | B | API; MCP read-only terverifikasi | OSS campuran + SaaS | Free $0; Pro $6.75/bln tahunan | Opsi, write MCP verifikasi dulu |
+| Neon | Postgres serverless | A | SQL, API, MCP | SaaS | Free $0; Launch usage-based | **Utama referensi SaaS** |
+| Supabase | Postgres bundel | A (PITR mahal) | SQL, API, MCP | SaaS + OSS self-host | Free $0; Pro $25/bln | Opsi bundel |
+| Postgres self-host | Database | A bila WAL/PITR+restore teruji | SQL, MCP gateway | OSS | Lisensi $0 + biaya host | Utama kedaulatan |
+| Cloudflare R2 | Object storage | B (COLD/anchor) | S3 API | SaaS | Free 10 GB-month; lalu usage | **Utama COLD** |
+| Cloudflare D1 | SQLite edge | B/C | API/Workers | SaaS | Free $0; Workers Paid min $5/bln | Skip hub kanonis |
+| EverOS | Memory engine | B → A− (+git/gateway) | API, MCP, SDK | OSS Apache-2.0 + Cloud | Self-host $0; Cloud Free/Pro $24.99 | **Utama memory** |
+| Cognee | Knowledge graph | B | API, MCP terautentikasi | OSS + Cloud | Self-host $0; Cloud usage/Premium $99 | Co-utama bersyarat |
+| Graphiti/Zep | Temporal graph | B (wajib gateway) | MCP/REST, SDK | OSS Graphiti + Zep SaaS | Graphiti $0; Zep Free/Flex $125 | Opsi temporal |
+| Mem0 | Memory per-user | B/C SaaS opak | API, MCP hosted | OSS + SaaS | Free tier; Custom opak | Opsi aplikasi |
+| Letta | Agent harness+memory | A− MemFS satu agen | SDK/API | OSS + Cloud | Cloud belum terverifikasi langsung | Opsi khusus |
+
+# Rekomendasi Jalur Aktivasi
+
+1. **Jalur default non-teknis:** record Tier A GitHub privat + permukaan
+   Notion/Obsidian bila perlu + R2 untuk COLD. Aktivasi wajib membuktikan
+   baca/tulis, rollback revert, penolakan akses di luar scope, ekspor
+   terbuka, dan sidecar snapshot permukaan Tier B.
+2. **Jalur agent-heavy/database:** Neon (atau Supabase bila butuh bundel
+   Auth/Storage/Realtime) sebagai hub WARM + R2 COLD/anchor audit + Git
+   untuk skill/paket berversi. Uji RLS negatif, append-only audit,
+   idempotency/CAS, branch/restore, ekspor.
+3. **Jalur kedaulatan/self-host:** GitLab CE dan/atau Postgres self-host +
+   EverOS/Cognee self-host di belakang gateway Jalora. Tier A hanya
+   dinyatakan setelah WAL/PITR, backup luar host, dan uji restore lulus.
+4. **Jalur solo local-first:** Obsidian vault + Git sebagai record A;
+   memory engine opsional EverOS lokal. Label snapshot bila Git tidak
+   terpasang.
+5. **Memory engine selalu lapisan di atas record:** EverOS utama, Cognee
+   untuk graf relasi, Graphiti untuk fakta temporal. Hasil distilasi
+   otomatis berstatus kandidat sampai lulus validasi Jalora; secret scanner
+   deterministik sebelum simpan; ekspor kontrak kanonis wajib teruji.
+
+Semua jalur melewati gerbang yang sama: pilih backend dan tools → setup
+sampai terkoneksi → verifikasi baca/tulis/versi/izin/konflik → onboarding
+dan jejak → fitur aktif sebatas bukti, dengan label tier, mode operasional,
+kesegaran, dan kelas keamanan ditampilkan doctor.
+
+
+---
+
+<!-- ===== docs/research/tools/22b-gateway-mcp-konektor-docs.md ===== -->
+
+# 22b — Riset Gateway MCP, Konektor, dan Peta Dokumentasi Resmi
+
+Tanggal cek: 1 Januari 2027 · Status: riset dokumen untuk aktivasi Jalora.
+Bukan build, bukan signup, bukan keputusan pembelian.
+
+## Cara membaca riset ini
+
+Tiga kategori ini sering dicampur, padahal fungsinya beda:
+
+1. **Gateway MCP** — satu pintu yang mengagregasi banyak MCP server/tools,
+   mengatur auth, izin per user/tool, routing, log, dan rate limit.
+   Contoh: MCPHub, AnythingMCP, Composio MCP Gateway.
+2. **Konektor SaaS / integration platform** — katalog integrasi aplikasi
+   (Gmail, Notion, Slack, CRM, dsb.) dengan OAuth terkelola, yang sebagian
+   kini diekspos sebagai MCP server. Contoh: Composio, Pipedream Connect,
+   Zapier MCP, Make, n8n, Activepieces.
+3. **Tools peta dokumentasi resmi** — membantu agent membaca dokumentasi
+   platform/library yang benar dan mutakhir, bukan menjalankan aksi.
+   Contoh: Context7, llms.txt, Mintlify, DeepWiki, GitMCP. Registry MCP
+   (resmi, Smithery, Glama, mcp.so) adalah katalog penemuan server, bukan
+   gateway dan bukan konektor.
+
+Harga di bawah dicek 1 Jan 2027 dari halaman resmi vendor bila tersedia.
+Harga berubah cepat; angka yang hanya ditemukan di sumber sekunder ditandai
+apa adanya. "Belum terverifikasi" berarti tidak ditemukan di sumber resmi
+saat riset ini, bukan berarti gratis.
+
+Prinsip Jalora yang dipakai menilai: native-first, backend/tools pilihan
+user, gerbang aktivasi sampai terkoneksi terverifikasi, secret tidak masuk
+repo/knowledge, label jujur per instalasi, dan tidak ada lock-in yang
+menahan knowledge user.
+
+---
+
+## A. Gateway MCP
+
+### A1. MCPHub (samanhappy/mcphub)
+
+- **Fungsi di Jalora:** gateway MCP self-host referensi utama. Satu endpoint
+  stabil untuk banyak MCP server lokal/remote, dikelompokkan per
+  workspace/role, dengan kontrol akses dan log terpusat.
+- **Fitur dipakai:** unified gateway + alias/routing per grup/server, Smart
+  Routing (penemuan tool semantik, mengurangi beban konteks), Code Mode,
+  kredensial per user terenkripsi, visibilitas server/grup per user, log
+  aktivitas dan health monitoring, Skills over MCP, file staging.
+- **Transport/auth:** stdio, SSE, Streamable HTTP. OAuth 2.0 client dan
+  server, bearer keys, passkeys; login sosial GitHub/Google pada mode
+  database. Mode database PostgreSQL untuk produksi.
+- **Self-host/SaaS/open source:** self-host, open source Apache-2.0
+  (Community Edition). Enterprise early access adalah lisensi komersial
+  perpetual untuk RBAC management-plane dan identity federation
+  (Entra ID/Keycloak/Casdoor).
+- **Batas:** user mengoperasikan sendiri server, backup, dan kunci enkripsi
+  kredensial; kehilangan kunci enkripsi berarti kredensial personal tidak
+  bisa dipulihkan. Bukan katalog konektor SaaS — server tetap harus
+  disediakan/diinstall sendiri atau dari registry. Enterprise masih early
+  access.
+- **Harga (cek 1 Jan 2027, repo resmi):** Community gratis Apache-2.0.
+  Enterprise **USD 499 sekali bayar**, perpetual, satu organisasi, tanpa
+  batas seat/instance/tool call. Biaya infrastruktur sendiri tidak termasuk.
+- **Rekomendasi:** **utama** untuk user teknis/tim yang mau gateway milik
+  sendiri tanpa biaya per call. Untuk non-teknis, ini opsi lanjutan setelah
+  jalur SaaS terbukti kurang.
+
+Sumber: https://github.com/samanhappy/mcphub
+
+### A2. AnythingMCP
+
+- **Fungsi di Jalora:** gateway MCP yang sekaligus mengubah API/database/
+  file server perusahaan menjadi tools MCP tanpa menulis server sendiri.
+  Cocok untuk sistem internal/legacy yang tidak punya MCP server.
+- **Fitur dipakai:** konektor siap pakai (ratusan, ribuan tools), impor
+  OpenAPI/Postman/SOAP-WSDL/GraphQL/OData/SQL, bridge MCP-ke-MCP, izin
+  read/write/off per user/role/tool, rate limit per tool, audit log,
+  File Search atas SFTP/WebDAV/S3/NAS, Code Mode. Memory perusahaan dan
+  knowledge graph ada di edisi Enterprise — di Jalora itu tidak boleh
+  menggantikan hub milik user, hanya boleh jadi backend pilihan.
+- **Transport/auth:** endpoint MCP terpusat untuk klien seperti Claude,
+  ChatGPT, Copilot, Gemini. Akun/role AnythingMCP; SSO/SCIM di Enterprise
+  self-host/dedicated.
+- **Self-host/SaaS/open source:** Cloud terkelola (EU) atau self-host.
+  Community Edition open source AGPL-3.0 sampai 3 user aktif; Enterprise
+  self-host/dedicated untuk unlimited, SSO/SCIM, white-label.
+- **Batas:** AGPL-3.0 perlu diperhatikan untuk distribusi turunan; fitur
+  memory/File Search penuh terkunci Enterprise; katalog konektor dan
+  governance-nya tumpang tindih dengan peran Jalora, jadi batasnya harus
+  eksplisit: AnythingMCP adalah tools penghubung, Jalora memegang kontrak,
+  mandat, dan knowledge.
+- **Harga (cek 1 Jan 2027, halaman pricing resmi):** Cloud Starter
+  **€19/bulan** (5 konektor, 3 MCP server, 1 user), Team **€49/bulan**
+  (15 konektor, 10 server, sampai 3 user), tahunan dua bulan gratis,
+  trial 7 hari. Community self-host gratis sampai 3 user aktif.
+  Enterprise harga atas permintaan.
+- **Rekomendasi:** **opsi kuat** untuk tim dengan API/database/file internal
+  atau kebutuhan EU/self-host. Bukan default untuk user solo non-teknis
+  karena kompleksitas dan tumpang tindih fitur memory-nya.
+
+Sumber: https://anythingmcp.com/pricing dan
+https://github.com/HelpCode-ai/anythingmcp
+
+### A3. Composio (MCP Gateway + Connect + Platform)
+
+- **Fungsi di Jalora:** konektor SaaS terkelola dengan OAuth per user dan
+  katalog toolkit besar, diekspos lewat SDK, CLI, dan MCP. Jalur tercepat
+  agar agent web/desktop bisa bertindak di aplikasi user tanpa user
+  mengurus OAuth sendiri.
+- **Fitur dipakai:** sesi per user dengan penemuan tool (meta-tools, hemat
+  konteks), OAuth on-demand dengan token disimpan terenkripsi dan refresh
+  otomatis, triggers/webhook, allowlist dan approval aksi, log aksi,
+  custom MCP server, gateway per tim dengan kebijakan tool.
+- **Transport/auth:** MCP Streamable HTTP (endpoint Connect dan endpoint
+  sesi), SDK Python/TypeScript, CLI. Auth OAuth terkelola per connected
+  account; bisa bawa OAuth app sendiri.
+- **Self-host/SaaS/open source:** SaaS. SDK open source MIT, tetapi platform
+  eksekusi dan vault kredensial adalah layanan terkelola; self-host/VPC
+  hanya Enterprise. Ini titik lock-in yang harus dinyatakan: knowledge
+  tetap di hub user, tetapi kredensial aplikasi tinggal di Composio.
+- **Batas:** biaya per tool call di skala besar; aplikasi managed berbagi
+  kuota provider sampai user membawa OAuth app sendiri; riwayat insiden
+  keamanan vendor perlu dibaca user sebelum menitipkan kredensial.
+- **Harga (cek 1 Jan 2027; halaman resmi Composio dan ringkasannya):**
+  Platform Hobby **gratis** 100.000 tool call/bulan dan 50.000 trigger
+  event, 3 anggota tim. Pro **USD 29/bulan** termasuk kredit USD 29,
+  kelebihan USD 0,0003/tool call dan USD 0,003/trigger. Produk no-code
+  "for You" terpisah: Free sampai 3 member dan 10.000 call/bulan,
+  Standard USD 18/seat/bulan. Enterprise custom.
+- **Rekomendasi:** **utama untuk jalur SaaS non-teknis/developer produk**
+  yang butuh OAuth per user cepat. Untuk user yang menolak kredensial di
+  pihak ketiga, arahkan ke MCPHub/AnythingMCP self-host.
+
+Sumber: http://composio.dev/content/workato-mcp-vs-composio (halaman resmi
+Composio memuat angka Hobby/Pro yang sama dengan pricing-nya).
+
+---
+
+## B. Konektor SaaS dan automation platform
+
+### B1. Pipedream Connect
+
+- **Fungsi di Jalora:** konektor SaaS untuk produk/agent yang melayani
+  banyak end user: managed auth per external user, actions/triggers,
+  API proxy, dan remote MCP server.
+- **Fitur dipakai:** 3.000+ API, 10.000+ actions/triggers, Connect Link
+  untuk sign-in end user, MCP server remote, proxy dengan kredensial
+  terpasang tanpa token keluar.
+- **Transport/auth:** MCP Streamable HTTP, API/SDK. OAuth/API key per
+  external user dikelola Pipedream.
+- **Self-host/SaaS/open source:** SaaS saja untuk Connect/MCP; komponen
+  open source-nya source-available, bukan jalur self-host Connect.
+- **Batas:** tidak ada tier produksi gratis; biaya per external user cepat
+  membesar; hosting terpusat; produk Workflows lama dihentikan bertahap
+  (vendor fokus Connect) — jangan bangun ketergantungan di Workflows.
+- **Harga (cek 1 Jan 2027, pricing dan docs resmi):** Free hanya
+  development (maks. 10 external user). Startup **USD 99/bulan tagihan
+  tahunan atau USD 150/bulan bulanan**: produksi, 100 external user
+  termasuk lalu USD 2/user/bulan, 10.000 kredit/bulan lalu
+  USD 0,012/kredit (1 kredit per 30 detik compute per action/tool call/
+  proxy/trigger). Business custom tahunan. MCP personal untuk akun sendiri
+  gratis menurut docs vendor.
+- **Rekomendasi:** **opsi** untuk builder produk multi-user. **Skip**
+  sebagai default user solo/tim kecil karena lantai biayanya tinggi
+  dibanding Composio/Zapier/Make.
+
+Sumber: https://pipedream.com/pricing dan https://pipedream.com/docs/pricing
+
+### B2. Zapier MCP
+
+- **Fungsi di Jalora:** konektor SaaS paling dikenal non-teknis; agent
+  bertindak di 10.000+ aplikasi lewat satu MCP, memakai akun dan koneksi
+  Zapier yang sudah dimiliki user.
+- **Fitur dipakai:** actions/searches katalog Zapier sebagai tools MCP,
+  koneksi aplikasi terkelola, riwayat dan kontrol akun Zapier.
+- **Transport/auth:** MCP remote; auth akun Zapier dan connected accounts
+  di dalamnya.
+- **Self-host/SaaS/open source:** SaaS tertutup, tidak ada self-host.
+- **Batas:** biaya per task; katalog besar berarti permukaan izin besar —
+  wajib dibatasi per aplikasi/aksi saat aktivasi. Bukan gateway untuk MCP
+  server milik user.
+- **Harga (cek 1 Jan 2027, pricing resmi):** Free **USD 0**, 100 task/bulan,
+  termasuk Zapier MCP. Professional mulai **USD 19,99/bulan tagihan
+  tahunan** 750 task. Team mulai **USD 69/bulan tagihan tahunan** 2.000
+  task. Enterprise custom. Tool call MCP gratis sampai 5 Jan 2027 pukul
+  12.00 ET, sesudah itu 1 task per tool call sukses.
+- **Rekomendasi:** **opsi utama non-teknis** yang sudah/siap memakai
+  Zapier. Untuk volume tool call tinggi, bandingkan Make/Composio.
+
+Sumber: https://zapier.com/pricing
+
+### B3. Make
+
+- **Fungsi di Jalora:** automation visual yang skenarionya diekspos sebagai
+  tools MCP (Make MCP Server) dan bisa memanggil MCP server lain
+  (Make MCP Client). Cocok bila alur kerja user memang berbentuk skenario
+  multi-langkah yang perlu terlihat dan diaudit visual.
+- **Fitur dipakai:** 3.500+ aplikasi, skenario sebagai tools berstruktur
+  input/output, MCP Client di skenario/agent, Make AI Agents, log eksekusi.
+- **Transport/auth:** MCP Server/Client terkelola Make; auth akun Make dan
+  koneksi aplikasi di dalamnya.
+- **Self-host/SaaS/open source:** SaaS tertutup (cloud EU/Amerika Utara),
+  tidak ada self-host.
+- **Batas:** kredit per modul/langkah membuat biaya skenario panjang perlu
+  dihitung; bukan gateway MCP umum; agent di dalam Make tumpang tindih
+  dengan agent platform user.
+- **Harga (cek 1 Jan 2027, halaman resmi Make):** Free **USD 0**,
+  1.000 kredit/bulan, MCP Server/Client termasuk semua plan. Plan berbayar
+  10.000 kredit mulai sekitar **USD 11/bulan Core, USD 20 Pro, USD 36
+  Teams** tagihan tahunan menurut publikasi resmi Make Desember 2026;
+  halaman pricing dinamis, angka persis wajib dicek ulang saat aktivasi.
+  Enterprise custom.
+- **Rekomendasi:** **opsi** untuk user visual/operasional. Bukan default
+  gateway Jalora.
+
+Sumber: https://www.make.com/pricing dan
+https://www.make.com/blog/best-ai-agent-platforms
+
+### B4. n8n
+
+- **Fungsi di Jalora:** automation self-host yang workflow-nya diekspos
+  sebagai MCP server (MCP Server Trigger), agent-nya memanggil MCP eksternal
+  (MCP Client Tool), plus MCP server instance-level untuk mengelola n8n.
+  Jalur aktivasi untuk user teknis yang mau workflow + tools dalam kendali
+  sendiri.
+- **Fitur dipakai:** workflow visual + kode JS/Python, kredensial
+  terkelola, webhook/trigger, MCP client/server, queue mode untuk skala.
+- **Transport/auth:** MCP lewat trigger/client node dan instance MCP;
+  auth kredensial n8n dan akun aplikasi.
+- **Self-host/SaaS/open source:** Community Edition self-host gratis di
+  bawah Sustainable Use License (fair-code, bukan OSI open source; pemakaian
+  internal yang diizinkan). Cloud terkelola tersedia. Business/Enterprise
+  self-host berbayar untuk SSO, Git versioning, audit.
+- **Batas:** user mengoperasikan infrastruktur dan update; lisensi fair-code
+  membatasi pemakaian komersial tertentu — wajib dibaca sebelum dipakai
+  sebagai layanan untuk pihak lain.
+- **Harga (cek 1 Jan 2027, halaman resmi n8n):** Community **gratis**
+  self-host. Cloud Starter **USD 20/bulan tagihan tahunan** 2.500 eksekusi,
+  Pro **USD 50/bulan** 10.000 eksekusi. Business self-host mulai sekitar
+  **USD 667/bulan tagihan tahunan**. Enterprise custom.
+- **Rekomendasi:** **opsi kuat teknis/self-host** untuk otomasi dan tools
+  workflow. Untuk gateway MCP murni tanpa workflow, MCPHub lebih sempit
+  dan tepat.
+
+Sumber: https://n8n.io/vs/boomi/ dan https://blog.n8n.io/workflow-automation-tools/
+
+### B5. Activepieces
+
+- **Fungsi di Jalora:** automation open source yang integrasinya diekspos
+  sebagai MCP server per project; alternatif n8n dengan lisensi MIT pada
+  core-nya.
+- **Fitur dipakai:** flow visual, ratusan integrasi ("pieces"), AI steps/
+  agents, MCP server per project, code steps TypeScript.
+- **Transport/auth:** MCP server terkelola/self-host per project; auth akun
+  Activepieces dan koneksi aplikasi.
+- **Self-host/SaaS/open source:** core MIT open source, self-host gratis;
+  cloud terkelola tersedia. Sebagian fitur enterprise di edisi berbayar.
+- **Batas:** katalog dan kematangan di bawah Zapier/Make/n8n; harga cloud
+  berubah beberapa kali selama 2026, wajib cek ulang saat aktivasi.
+- **Harga (cek 1 Jan 2027, publikasi resmi Activepieces):** Cloud Free
+  **USD 0** 1.000 kredit/bulan, Plus **USD 20/bulan** 10.000 kredit, Team
+  **USD 200/bulan** 50.000 kredit 25 user + SSO; self-host Community
+  gratis. Angka plan lama (Plus USD 25/Business USD 150 model task) sudah
+  digantikan model kredit — verifikasi di halaman pricing saat aktivasi.
+- **Rekomendasi:** **opsi** untuk self-host MIT dan user yang menolak
+  lisensi fair-code n8n. Bukan default sebelum uji katalog integrasinya.
+
+Sumber: https://www.activepieces.com/blog/activepieces-vs-zapier-pricing-for-self-hosted-teams
+
+---
+
+## C. Tools peta dokumentasi resmi
+
+### C1. Context7
+
+- **Fungsi di Jalora:** peta dokumentasi library/framework mutakhir dan
+  spesifik versi untuk agent coding. Ini kandidat terkuat untuk "tools
+  peta docs resmi" yang pernah dibahas: agent tidak menebak API dari
+  ingatan model.
+- **Fitur dipakai:** dua tools MCP `resolve-library-id` dan `query-docs`,
+  CLI `ctx7` dengan setup terpandu dan skill, dokumentasi publik dan
+  (berbayar) repo privat.
+- **Transport/auth:** MCP Streamable HTTP remote atau stdio lokal
+  (`@upstash/context7-mcp`). API key Bearer atau OAuth untuk remote;
+  API key untuk lokal. Query dikirim ke layanan Context7 — secret dan kode
+  proprietari tidak boleh masuk query.
+- **Self-host/SaaS/open source:** MCP server dan CLI open source MIT;
+  backend indeks/parser/crawler privat dan terkelola. Self-host hanya
+  Enterprise.
+- **Batas:** kualitas indeks komunitas tidak dijamin vendor; dokumentasi
+  platform non-library (mis. kebijakan produk) di luar cakupannya.
+- **Harga (cek 1 Jan 2027; halaman plans resmi sebagaimana dikutip sumber
+  yang memeriksa halaman itu Desember 2026):** Free **USD 0** 1.000 call/
+  bulan repo publik. Pro **USD 10/seat/bulan** 2.000 call/seat, kelebihan
+  USD 5/1.000 call, repo privat berbayar per token terproses. Enterprise
+  custom.
+- **Rekomendasi:** **utama** untuk dokumentasi library/framework di semua
+  jalur aktivasi teknis.
+
+### C2. llms.txt
+
+- **Fungsi di Jalora:** konvensi file peta dokumentasi: situs menerbitkan
+  `/llms.txt` berisi ringkasan dan tautan kurasi ke halaman Markdown,
+  agar agent menemukan dokumentasi resmi tanpa mengurai HTML.
+- **Fitur dipakai:** agent membaca llms.txt platform tujuan lebih dulu,
+  mengikuti tautan `.md` yang relevan. Jalora sendiri sebaiknya
+  menerbitkan llms.txt untuk repo/docs-nya saat blueprint siap.
+- **Transport/auth:** HTTP biasa, tanpa auth untuk docs publik.
+- **Self-host/SaaS/open source:** proposal terbuka (bukan standar resmi),
+  gratis; diadopsi banyak platform docs dan lab AI untuk docs developer
+  mereka.
+- **Batas:** tidak semua situs menerbitkannya; isinya kurasi penerbit,
+  bukan jaminan kelengkapan; `llms-full.txt` bukan bagian proposal inti.
+- **Harga:** **gratis**, tidak ada layanan berbayar.
+- **Rekomendasi:** **utama sebagai konvensi** yang selalu dicek agent
+  sebelum riset docs platform, melengkapi Context7.
+
+Sumber: https://github.com/AnswerDotAI/llms-txt
+
+### C3. Mintlify
+
+- **Fungsi di Jalora:** platform dokumentasi yang otomatis menerbitkan
+  llms.txt, halaman Markdown, skill.md, dan MCP server pencarian docs.
+  Relevan dua arah: membaca docs platform yang memakai Mintlify, dan
+  opsi menerbitkan docs Jalora sendiri nanti.
+- **Fitur dipakai:** MCP server docs di semua plan, llms.txt/llms-full.txt,
+  Markdown per halaman, API playground OpenAPI, Git sync.
+- **Transport/auth:** MCP remote terkelola Mintlify; auth untuk docs
+  privat sesuai plan.
+- **Self-host/SaaS/open source:** SaaS proprietari; konten tetap Markdown/
+  MDX di Git milik user. Self-host hanya Enterprise.
+- **Batas:** untuk membaca docs orang lain tidak perlu akun; untuk
+  menerbitkan docs sendiri, plan berbayarnya mahal untuk ukuran proyek
+  open source awal.
+- **Harga (cek 1 Jan 2027, pricing resmi):** Free **USD 0** 5 editor,
+  custom domain, MCP server termasuk. Starter **USD 150/bulan tagihan
+  tahunan** (USD 180 bulanan). Pro **USD 450/bulan tagihan tahunan**
+  (USD 540 bulanan). Enterprise custom.
+- **Rekomendasi:** **opsi** penerbitan docs Jalora bila kebutuhan docs
+  publik matang; **skip** sebagai pembelian sekarang. Sebagai sumber docs
+  platform lain, selalu manfaatkan MCP/llms.txt-nya yang gratis dibaca.
+
+Sumber: https://www.mintlify.com/pricing
+
+### C4. DeepWiki
+
+- **Fungsi di Jalora:** peta arsitektur dan Q&A repo GitHub publik yang
+  digenerate otomatis, dengan MCP server gratis tanpa auth. Berguna saat
+  agent menilai prior art/adapter dari repo publik.
+- **Fitur dipakai:** wiki struktur repo, diagram, tanya jawab berdasar
+  sumber, tiga tools MCP baca.
+- **Transport/auth:** MCP Streamable HTTP remote, tanpa auth untuk repo
+  publik. Repo privat lewat produk Devin berbayar.
+- **Self-host/SaaS/open source:** SaaS Cognition; tidak ada self-host
+  publik.
+- **Batas:** hasil generate LLM bisa basi (mengikuti branch utama, bukan
+  versi ter-pin) dan harus diverifikasi ke sumber; repo privat berbayar.
+- **Harga (cek 1 Jan 2027; sumber sekunder yang memeriksa halaman vendor
+  Desember 2026):** repo publik dan MCP publik **gratis**. Repo privat
+  mengikuti plan Devin mulai **USD 20/bulan** Pro. Angka privat belum
+  terverifikasi langsung dari halaman pricing resmi saat riset ini.
+- **Rekomendasi:** **opsi** riset repo publik. Bukan sumber kebenaran
+  tunggal.
+
+### C5. GitMCP
+
+- **Fungsi di Jalora:** mengubah repo GitHub publik/GitHub Pages menjadi
+  MCP server dokumentasi per repo tanpa akun/key, membaca llms.txt,
+  dokumentasi, dan code search.
+- **Fitur dipakai:** empat tools baca per repo (fetch/search dokumentasi,
+  search kode, fetch URL generik).
+- **Transport/auth:** MCP Streamable HTTP remote, tanpa auth.
+- **Self-host/SaaS/open source:** layanan hosted gratis komunitas;
+  kode Apache-2.0 bisa self-host di Cloudflare Workers.
+- **Batas:** repo publik saja, tanpa pinning versi, operator kecil,
+  aktivitas pemeliharaan menurun sejak pertengahan 2026 menurut sumber
+  pemeriksa — risiko keberlanjutan nyata.
+- **Harga (cek 1 Jan 2027):** **gratis**, tanpa plan berbayar.
+- **Rekomendasi:** **opsi cadangan** bila Context7/DeepWiki tidak mencakup
+  repo-nya. **Skip** sebagai ketergantungan inti.
+
+---
+
+## D. Registry dan direktori MCP
+
+### D1. MCP Registry resmi
+
+- **Fungsi di Jalora:** katalog metadata resmi server MCP dan jalur
+  publikasi server Jalora nanti. Bukan gateway, bukan hosting, bukan
+  penjamin keamanan server yang terdaftar.
+- **Fitur dipakai:** penemuan server terverifikasi namespace
+  (GitHub/DNS/HTTP), metadata versi, API publik untuk sub-registry dan
+  klien.
+- **Transport/auth:** REST API; publikasi lewat CLI `mcp-publisher`
+  dengan auth GitHub atau bukti domain.
+- **Self-host/SaaS/open source:** layanan proyek MCP, masih preview;
+  metadata saja, kode tetap di registry paket asal.
+- **Batas:** preview berarti breaking change/reset mungkin; registry
+  memverifikasi namespace, bukan keamanan atau kualitas server; server
+  privat tidak didukung.
+- **Harga:** **gratis**, tidak ada biaya publikasi di dokumentasi.
+- **Rekomendasi:** **utama** untuk penemuan dan publikasi resmi.
+
+### D2. Smithery
+
+- **Fungsi di Jalora:** dulu registry + hosting/proxy MCP; sejak
+  31 Oktober 2026 hosting, proxy, API, CLI, dan akunnya dimatikan setelah
+  diakuisisi Arcade. Sekarang direktori publik non-proxied yang menunjuk
+  URL MCP resmi vendor.
+- **Fitur dipakai:** penemuan server terkurasi dan URL langsung vendor.
+- **Transport/auth:** web direktori; tidak lagi memproxy koneksi.
+- **Self-host/SaaS/open source:** SaaS direktori gratis.
+- **Batas:** jangan lagi merekomendasikan URL/CLI Smithery lama; katalog
+  menyusut dan arahnya mengikuti pemilik baru.
+- **Harga (cek 1 Jan 2027):** direktori **gratis**; plan hosting lama
+  dibatalkan dan direfund vendor.
+- **Rekomendasi:** **opsi penemuan saja**. **Skip** sebagai jalur aktivasi.
+
+### D3. Glama
+
+- **Fungsi di Jalora:** direktori/registry MCP terbesar dengan penilaian
+  lisensi, kualitas, dan pemeliharaan; juga menawarkan hosting/gateway
+  berbayar di balik login.
+- **Fitur dipakai:** pencarian dan filter server resmi/terklaim, skor
+  kualitas, API publik daftar server, klaim listing.
+- **Transport/auth:** web/API direktori; hosting berbayar terpisah.
+- **Self-host/SaaS/open source:** SaaS direktori; listing dasar gratis.
+- **Batas:** jumlah listing sangat besar termasuk server berkualitas
+  rendah; skor Glama bukan audit keamanan; harga hosting tidak tampil
+  tanpa login sehingga belum terverifikasi.
+- **Harga (cek 1 Jan 2027; sumber pemeriksa Desember 2026):** listing dan
+  pencarian **gratis**. Boost listing sekitar **USD 49/bulan per listing**
+  dan sponsored card **USD 200/bulan per kategori** untuk promosi, bukan
+  kebutuhan aktivasi. Harga hosting **belum terverifikasi**.
+- **Rekomendasi:** **opsi penemuan dan pembanding kualitas**. Bukan jalur
+  aktivasi utama.
+
+### D4. mcp.so
+
+- **Fungsi di Jalora:** direktori MCP dengan halaman setup per listing;
+  berguna menemukan server dan contoh konfigurasi klien.
+- **Fitur dipakai:** katalog server/client, halaman setup, listing
+  terverifikasi berbayar.
+- **Transport/auth:** web direktori.
+- **Self-host/SaaS/open source:** SaaS direktori.
+- **Batas:** badge "verified" adalah produk berbayar, bukan audit;
+  harga listing berubah selama 2026.
+- **Harga (cek 1 Jan 2027; sumber pemeriksa Desember 2026):** jalur review
+  gratis dilaporkan ada; listing instan sekitar **USD 69 sekali bayar**,
+  Launch Boost **USD 99**, sponsor USD 399–1.299/bulan. Untuk Jalora tidak
+  ada alasan membayar listing pada tahap ini.
+- **Rekomendasi:** **opsi penemuan saja**. **Skip** berbayar.
+
+---
+
+## Tabel pembanding
+
+| Kandidat | Kategori | Model | Harga masuk (1 Jan 2027) | Kekuatan utama | Batas utama | Rekomendasi |
+|---|---|---|---|---|---|---|
+| MCPHub | Gateway | Self-host Apache-2.0 | Gratis; Enterprise USD 499 sekali | Kontrol penuh, routing, izin, log | Operasi sendiri | **Utama teknis** |
+| AnythingMCP | Gateway + konektor internal | Cloud/self-host AGPL | Gratis s.d. 3 user; Cloud €19/bln | API/DB/file legacy jadi MCP | Tumpang tindih memory, AGPL | Opsi tim/internal |
+| Composio | Konektor SaaS + gateway | SaaS, SDK MIT | Gratis 100 rb call; Pro USD 29/bln | OAuth per user, katalog, meta-tools | Kredensial di vendor | **Utama SaaS** |
+| Pipedream Connect | Konektor SaaS multi-user | SaaS | Produksi USD 99/bln tahunan | Managed auth end user | Mahal per user | Opsi produk |
+| Zapier MCP | Konektor SaaS | SaaS | Gratis 100 task; Pro USD 19,99/bln | Katalog terbesar, dikenal non-teknis | Biaya per task | Opsi non-teknis |
+| Make | Automation + MCP | SaaS | Gratis 1.000 kredit; Core ±USD 11/bln | Skenario visual sebagai tools | Kredit per langkah | Opsi visual |
+| n8n | Automation + MCP | Self-host fair-code/cloud | Gratis self-host; Cloud USD 20/bln | Workflow + MCP dalam kendali sendiri | Lisensi fair-code, operasi | Opsi teknis |
+| Activepieces | Automation + MCP | Self-host MIT/cloud | Gratis; Plus USD 20/bln | MIT, MCP per project | Katalog lebih kecil | Opsi self-host |
+| Context7 | Peta docs library | SaaS, server MIT | Gratis 1.000 call; Pro USD 10/seat | Docs mutakhir spesifik versi | Backend privat | **Utama docs** |
+| llms.txt | Konvensi peta docs | Terbuka | Gratis | Peta resmi dari penerbit | Adopsi tidak merata | **Utama konvensi** |
+| Mintlify | Platform docs + MCP | SaaS | Gratis; Starter USD 150/bln | llms.txt + MCP docs otomatis | Mahal untuk publikasi | Opsi docs sendiri |
+| DeepWiki | Peta repo publik | SaaS | Gratis publik | Arsitektur/Q&A repo | Generate bisa basi | Opsi riset |
+| GitMCP | Peta repo publik | Hosted gratis/Apache-2.0 | Gratis | Repo apa pun tanpa key | Keberlanjutan operator | Cadangan |
+| MCP Registry resmi | Registry | Layanan proyek MCP | Gratis | Namespace terverifikasi | Preview, bukan audit | **Utama registry** |
+| Smithery | Direktori | SaaS | Gratis | URL vendor terkurasi | Hosting sudah mati | Penemuan saja |
+| Glama | Direktori | SaaS | Gratis; boost USD 49/bln | Katalog + skor kualitas | Bukan audit keamanan | Penemuan saja |
+| mcp.so | Direktori | SaaS | Gratis review; instan ±USD 69 | Halaman setup | Badge berbayar | Penemuan saja |
+
+## Rekomendasi jalur aktivasi Jalora
+
+1. **Selalu mulai native-first.** Bila platform agent user sudah punya
+   konektor/MCP resmi untuk backend hub pilihannya, pakai itu; gateway
+   tambahan hanya bila ada kebutuhan agregasi, izin, atau audit yang
+   native tidak penuhi.
+2. **User teknis/tim pemilik infrastruktur:** MCPHub self-host sebagai
+   gateway referensi. Tambahkan n8n/Activepieces hanya bila workflow
+   otomasi memang dibutuhkan; AnythingMCP bila sumbernya API/database/
+   file internal legacy.
+3. **User non-teknis/developer yang butuh cepat:** Composio sebagai
+   konektor SaaS utama, dengan pernyataan eksplisit kredensial tinggal di
+   vendor dan knowledge tetap di hub user. Zapier MCP untuk user yang
+   sudah hidup di Zapier; Make untuk user visual.
+4. **Produk multi-user:** Composio atau Pipedream Connect, dipilih dari
+   model biaya per user/call dan kebutuhan proxy/triggers.
+5. **Peta dokumentasi di semua jalur:** cek llms.txt resmi platform lebih
+   dulu, Context7 untuk library/framework, DeepWiki/GitMCP hanya untuk
+   repo publik yang tidak tercakup, dan verifikasi klaim penting ke
+   dokumentasi resmi.
+6. **Penemuan server:** MCP Registry resmi lebih dulu, Glama/Smithery/
+   mcp.so sebagai pembanding. Listing di registry mana pun tidak pernah
+   cukup untuk menyatakan server aman; gerbang aktivasi Jalora tetap
+   mewajibkan verifikasi baca/tulis/versi/izin/konflik dan secret scanner.
+7. **Yang di-skip sebagai ketergantungan inti:** Smithery hosting lama,
+   listing berbayar direktori, Mintlify berbayar untuk tahap awal, dan
+   memory bawaan gateway mana pun sebagai pengganti hub milik user.
+
+
+---
+
+<!-- ===== docs/research/tools/22c-distribusi-skill-policy-adapter.md ===== -->
+
+# 22c — Riset Tools Aktivasi Jalora: Distribusi, Install, Skill, Policy, dan Adapter Platform
+
+Tanggal cek harga dan kapabilitas: **1 Januari 2027**.
+Status: riset dokumen untuk blueprint Jalora. Bukan build, bukan signup,
+bukan submit ke marketplace mana pun.
+
+## Cara membaca file ini
+
+Jalora adalah composition layer open source Apache-2.0: kontrak logis
+kanonis milik Jalora, backend hub pilihan user, gerbang aktivasi tools
+sampai terkoneksi terverifikasi, pola HOT/WARM/COLD, dan label jujur per
+platform. Jalora bukan runtime agent, bukan package manager tandingan, dan
+bukan format skill tandingan. Karena itu kandidat di file ini dinilai dari
+satu pertanyaan: apakah ia membantu Jalora **terpasang, terdistribusi, dan
+menempel di platform asal user** tanpa Jalora membangun ulang yang sudah
+teruji di ekosistem?
+
+Harga hanya dikutip bila muncul di sumber resmi yang berhasil dibaca pada
+tanggal cek. Bila halaman resmi tidak menampilkan angka, file ini menulis
+**belum terverifikasi resmi** dan tidak mengisi angka dari ingatan atau
+sumber sekunder. Versi rilis persis yang hanya terindikasi indeks sekunder
+juga dilabeli belum terverifikasi; Jalora wajib mem-pin dan menguji versi
+persis yang dipakai sebelum mengklaim apa pun.
+
+Rekomendasi memakai tiga label: **Utama** (fondasi jalur distribusi
+Jalora), **Opsi** (kanal tambahan/opsi peta pilihan dengan label jaminan
+yang dinyatakan), **Skip** (tidak dipakai, dengan alasan).
+
+Ringkasan keputusan di depan:
+
+| Lapisan | Pilihan utama | Opsi | Skip |
+|---|---|---|---|
+| Format skill | agentskills.io (`SKILL.md`) | — | format skill buatan Jalora |
+| Manifest/lockfile/policy install | Microsoft APM | skills.sh/Vercel skills (lebih luas, governance lebih lemah) | installer custom Jalora |
+| Artefak kanonis | GitHub Releases | — | server distribusi sendiri |
+| Registry bahasa | npm bila core JS/TS; PyPI+uv bila core Python | pipx fallback; Homebrew tap tingkat 2 | dua implementasi penuh npm+PyPI sekaligus |
+| Adapter Claude | plugin + marketplace Jalora sendiri | Anthropic Directory | marketplace Claude deprecated, MCPB sebagai satu-satunya jalur |
+| Adapter ChatGPT | Plugin Directory (skill+MCP) | workspace/GitHub marketplace tim | Custom GPT (pensiun) |
+| Adapter Gemini | Gemini Skills (`SKILL.md`) | — | Gems untuk pengembangan baru |
+| Adapter agent self-hosted | ClawHub (OpenClaw), Hermes Skills Hub via GitHub tap | Skillpack.app registry privat tim | CreminiAI SkillPack (runtime), OpenClaw Template eksperimental |
+| Bundle MCP lokal | — | MCPB sebagai asset release | MCPB sebagai distribusi umum |
+
+---
+
+## 1. Microsoft APM — Agent Package Manager
+
+**Rekomendasi: Utama** — fondasi distribusi/install Jalora, bila lulus uji
+adapter pertama.
+
+- **Fungsi dalam Jalora:** manifest + lockfile + install-time policy untuk
+  skill, plugin, instruksi, prompt, agent, hook, dan MCP server Jalora.
+  Deklarasi sekali, ditulis ke format native tiap harness — mekanisme
+  "menempel di platform asal" tanpa Jalora membuat installer per platform.
+  Gerbang aktivasi tools **sebagian**: approval executable (hook/MCP),
+  policy allow/deny sumber/MCP/executable, audit CI. Itu gerbang
+  install-time, bukan runtime sandbox. APM bukan backend hub, bukan
+  memory/knowledge store, bukan HOT/WARM/COLD. Kontrak logis kanonis tetap
+  milik Jalora; APM mengantar paketnya.
+- **Format/mekanisme:** `apm.yml` (targets, dependencies.apm,
+  dependencies.mcp, versi/range semver, skill terpilih dari koleksi);
+  `apm.lock.yaml` (commit persis + SHA-256 per file ter-deploy;
+  `apm install --frozen` mereproduksi persis dan gagal bila manifest dan
+  lockfile tidak sepakat); `apm-policy.yml` (policy organisasi diwarisi
+  dari baseline enterprise, hanya bisa diperketat, mode warn/block;
+  `apm audit --ci` sebagai gate PR). Paket dari git (GitHub, GitHub
+  Enterprise, Azure DevOps, GitLab, URL git), marketplace plugin, bundle
+  zip/folder, MCP dari registry/URL/command lokal. Tanpa akun, tanpa
+  registry wajib. Secret MCP sebagai referensi `${VAR}`; MCP self-defined
+  dari paket orang lain ditahan sampai dideklarasikan/di-approve.
+  Transitive dependencies, inventory CycloneDX/SPDX, content scanning
+  hidden Unicode. Spesifikasi terbuka OpenAPM 1.0.0 dengan conformance
+  tests, dibangun di atas AGENTS.md, Agent Skills, dan MCP.
+- **Platform didukung (resmi):** GitHub Copilot, Claude Code, Grok Build,
+  Cursor, OpenCode, Codex, Gemini CLI, Windsurf, Kiro, Pi. OS macOS,
+  Linux, Windows; binary native macOS/Linux x86_64+arm64, Windows x86_64;
+  pip butuh Python 3.11+.
+- **Kematangan/versi:** repo resmi dibuat 2025-09-18, 102 releases per cek
+  ini. OpenAPM 1.0.0 dinyatakan di dokumentasi resmi; Thoughtworks
+  Technology Radar Vol. 35 (November 2026) menempatkannya di Trial menurut
+  dokumentasi APM. Versi CLI terakhir persis **belum terverifikasi
+  langsung dari halaman rilis resmi** dalam riset ini (indikasi indeks
+  rilis v1.0.2 akhir Des 2026 tidak dijadikan klaim).
+- **Batas:** dokumentasi resmi sendiri menyatakan APM mengatur apa yang
+  terinstall, harness mengatur apa yang berjalan; policy bukan sandbox.
+  Label jujur Jalora: APM ≠ isolasi runtime, ≠ jaminan skill aman —
+  lockfile mencatat apa yang tiba, bukan bahwa isinya tepercaya. Cakupan
+  harness 10, jauh lebih sempit dari Vercel skills (±78); platform di luar
+  daftar butuh fallback. Tidak menyelesaikan konsolidasi knowledge,
+  workspace governance, atau backend hub — itu pembeda Jalora.
+- **Open source/lisensi:** ya, software + OpenAPM Apache-2.0, selaras penuh
+  dengan Jalora; dokumentasi umum CC-BY-4.0 dengan scope/exclusions.
+- **Harga:** gratis/open source. Angka harga resmi **belum terverifikasi**
+  — tidak ada halaman pricing di dokumentasi resmi yang dibuka;
+  dokumentasi menyatakan tanpa akun dan tanpa registry. Jangan tulis "$0"
+  sebagai klaim vendor.
+- **Sumber resmi:** https://microsoft.github.io/apm/ ·
+  https://github.com/microsoft/apm · https://microsoft.github.io/apm/concepts/lifecycle/
+
+## 2. agentskills.io — Agent Skills specification
+
+**Rekomendasi: Utama** — format skill kanonis Jalora dan fondasi pola
+HOT/WARM/COLD.
+
+- **Fungsi dalam Jalora:** format paket skill Jalora: satu folder, satu
+  `SKILL.md`. Progressive disclosure memetakan langsung ke HOT/WARM/COLD:
+  HOT = `name` + `description` (±100 token, dimuat startup), WARM = body
+  `SKILL.md` (rekomendasi <5.000 token, <500 baris, dimuat saat aktif),
+  COLD = `scripts/`, `references/`, `assets/` (dimuat bila dibutuhkan).
+  Bukan distribusi, registry, backend, atau policy.
+- **Format/mekanisme:** `SKILL.md` = YAML frontmatter + Markdown body.
+  Wajib `name` (1–64 karakter, lowercase alfanumerik + hyphen, sama dengan
+  nama folder) dan `description` (1–1.024 karakter, apa + kapan dipakai).
+  Opsional `license`, `compatibility` (maks 500 karakter), `metadata`
+  (map string→string), `allowed-tools` (experimental). Referensi file
+  relatif satu level; validasi via library `skills-ref`.
+- **Platform didukung:** repo resmi menyatakan didukung banyak AI tools dan
+  agentic clients dengan Client Showcase resmi. Jumlah persis klien per
+  1 Jan 2027 **belum terverifikasi dari halaman showcase resmi**; angka
+  sekunder tidak dijadikan klaim. Dukungan `allowed-tools`, hooks, dan
+  lokasi discovery berbeda antar klien — label per platform wajib.
+- **Kematangan/versi:** format awalnya dari Anthropic, dirilis sebagai open
+  standard; repo resmi dibuat 2025-12-16, 0 releases/0 tags — spesifikasi
+  tidak memakai nomor versi rilis. Governance diadopsi 4 November 2026:
+  proyek akan didirikan sebagai Series of LF Projects, LLC; kontribusi
+  kode/spesifikasi Apache-2.0, dokumentasi CC-BY-4.0. Sinyal kematangan
+  sekaligus transisi kepemilikan yang dipantau.
+- **Batas:** `allowed-tools` experimental dan bervariasi antar implementasi
+  — gerbang aktivasi tools tidak boleh dijanjikan dari field ini.
+  Spesifikasi tidak mengatur penyimpanan, install/update, publikasi, atau
+  promosi knowledge antar-workspace. Metadata hanya string→string; kontrak
+  Jalora yang lebih kaya hidup di lapisan Jalora.
+- **Open source/lisensi:** ya, kode/spesifikasi Apache-2.0, dokumentasi
+  CC-BY-4.0.
+- **Harga:** gratis/open standard. Angka harga resmi **belum
+  terverifikasi** — ini standar, bukan layanan berbayar; biaya nyata ada
+  di platform agent yang menjalankan skill.
+- **Sumber resmi:** https://agentskills.io/specification ·
+  https://github.com/agentskills/agentskills · https://agentskills.io/clients
+
+## 3. Skillpack — nama bentrok, dua produk berbeda
+
+Temuan material: "Skillpack" bukan satu kandidat. Jalora wajib menyebut
+repo/domain lengkapnya setiap kali.
+
+### 3a. Skillpack (skillpack.app) — The-Vibe-Company/skillpack
+
+**Rekomendasi: Opsi** — registry skill privat/self-host untuk tim, bukan
+fondasi.
+
+- **Fungsi dalam Jalora:** opsi backend registry skill milik user/tim:
+  versi immutable, lockfile sha256, skill privat vs library organisasi,
+  secret write-only, MCP server ke hub, GitHub mirror. Mengisi celah
+  registry privat berversi yang tidak diisi APM (git-based) maupun
+  skills.sh (publik). Bukan kontrak kanonis, bukan backend hub knowledge.
+- **Format/mekanisme:** paket `SKILL.md`; create/validate → publish versi
+  immutable → `skillpack install <slug> --tools ...` → lockfile
+  `.companion/skills.lock.json` (versi + sha256); `sync --frozen`
+  verifikasi drift; `--pin`, `update --dry-run`. Akses agent via Agent
+  Auth, personal access token, atau MCP server, atas nama member yang
+  consent. Klaim resmi: tidak me-launch agent atau menjalankan script
+  paket.
+- **Platform:** install CLI hanya Claude Code, Codex, OpenCode. Self-host:
+  Next.js + API + worker + migration, PostgreSQL, S3-compatible storage;
+  config Railway; dev Node.js 20.19+/22.12+, pnpm 9, PostgreSQL 17.
+- **Kematangan/versi:** repo dibuat 2026-09-14, 6 releases, adopsi sangat
+  kecil. Versi CLI persis terakhir **belum terverifikasi dari halaman
+  rilis resmi**. Konflik label: situs menawarkan hosted gratis, README
+  repo menyatakan hosted Skillpacks retired — status hosted per 1 Jan
+  2027 **belum terverifikasi konsisten**; jangan rekomendasikan hosted-nya
+  tanpa cek ulang.
+- **Batas:** 3 agent saja; beban self-host berat untuk non-teknis; adopsi
+  kecil; nama bentrok; permukaan keamanan secret/tenant harus diaudit
+  Jalora sendiri.
+- **Open source/lisensi:** ya, MIT, self-hostable.
+- **Harga:** gratis; angka resmi **0 USD** dan FAQ "Yes. Skillpack is
+  free." di skillpack.app, dicek 1 Jan 2027. Biaya self-host belum
+  terverifikasi.
+- **Sumber resmi:** https://skillpack.app/ ·
+  https://github.com/The-Vibe-Company/skillpack
+
+### 3b. SkillPack (skillpack.sh) — CreminiAI/skillpack
+
+**Rekomendasi: Skip.**
+
+- **Fungsi dalam Jalora:** hampir tidak ada yang selaras. Ini packager +
+  runtime agent lokal (skill dibungkus jadi agent di mesin user, dipakai
+  dari Slack/Telegram). Jalora eksplisit bukan runtime.
+- **Format/mekanisme:** `npx @cremini/skillpack create` → zip berisi
+  `skillpack.json`, `job.json` opsional, `AGENTS.md`/`SOUL.md` opsional,
+  `skills/`, launcher. Butuh Node.js 22.19.0+ dan LLM API key user
+  (OpenAI/Claude).
+- **Platform:** macOS/Linux/Windows; Slack/Telegram; model via API key.
+- **Kematangan/versi:** repo dibuat 2026-03-15, 0 releases, 1 tag — tidak
+  bisa di-pin sebagai fondasi secara jujur.
+- **Batas:** runtime tandingan, tanpa manifest/lockfile/policy setara APM,
+  nama bentrok.
+- **Open source/lisensi:** ya, MIT.
+- **Harga:** angka resmi **belum terverifikasi**; biaya nyata LLM API key
+  user, di luar sumber resmi produk.
+- **Sumber resmi:** https://github.com/CreminiAI/skillpack
+
+## 4. skills.sh / Vercel skills — vercel-labs/skills
+
+**Rekomendasi: Opsi** — kanal discovery + installer alternatif terluas,
+bukan fondasi policy/kontrak.
+
+- **Fungsi dalam Jalora:** distribusi publik (direktori skills.sh,
+  `npx skills add <owner/repo>`) dan installer cadangan untuk harness di
+  luar cakupan APM. Bukan gerbang aktivasi, policy organisasi, atau
+  backend hub. APM = jalur terkunci/ter-govern; Vercel skills = jalur
+  cepat/luas. Perbedaan jaminan itu dilabeli jujur.
+- **Format/mekanisme:** skill format Agent Skills; sumber git repo, URL,
+  local path, npm package (`skills sync`). Perintah `add`, `find`,
+  `install`, `sync`, `list`, `use`, `check`, `update`, `remove`, `init`,
+  `config`. Node.js ≥22.20; project default, `-g` user-wide.
+  `skills-lock.json` v2 menyimpan computedHash SHA-256 + commit;
+  `install --frozen-lockfile` mengambil commit terkunci. Lockfile nyata,
+  tanpa policy organisasi/approval executable setara APM. Direktori
+  skills.sh leaderboard berbasis install. CLI telemetri anonim
+  default-on; `DISABLE_TELEMETRY=1`/`DO_NOT_TRACK=1` mematikan telemetri
+  dan request security-audit — trade-off yang wajib dilabeli.
+- **Platform:** OpenCode, Claude Code, Codex, Cursor, dan 74 lagi (total
+  ±78 menurut README resmi). Matriks kompatibilitas resmi menunjukkan
+  fitur tak seragam (`allowed-tools`, `context: fork`, hooks) — bukti
+  label per platform wajib.
+- **Kematangan/versi:** repo CLI dibuat 2026-01-14, 64 releases, adopsi
+  terbesar di kelompok ini. Versi terakhir persis **belum terverifikasi
+  langsung dari halaman rilis resmi**. Rilis cepat: cakupan cepat
+  bertambah, perilaku install bisa berubah cepat.
+- **Batas:** direktori publik berbasis popularitas, bukan kurasi keamanan
+  Jalora; klaim audit pihak ketiga **belum terverifikasi dari halaman
+  resmi skills.sh**. Telemetri default-on. Tanpa policy/approval/
+  governance. Direktori hosted layanan Vercel.
+- **Open source/lisensi:** CLI MIT; koleksi vercel-labs/agent-skills MIT.
+- **Harga:** CLI MIT open source, direktori publik. Angka harga resmi
+  **belum terverifikasi** — tidak ada halaman pricing resmi ditemukan per
+  1 Jan 2027.
+- **Sumber resmi:** https://github.com/vercel-labs/skills ·
+  https://github.com/vercel-labs/skills/blob/main/docs/agents.md ·
+  https://skills.sh/ · https://github.com/vercel-labs/agent-skills
+
+## 5. Claude plugins/marketplace (Anthropic)
+
+### 5a. Claude Code plugin + marketplace
+
+**Rekomendasi: Utama** untuk permukaan developer/agent lokal.
+
+- **Fungsi dalam Jalora:** emitter utama permukaan lokal; pembawa skill
+  Jalora + hooks gerbang aktivasi + MCP ke backend hub pilihan user.
+- **Format/mekanisme:** direktori plugin `.claude-plugin/plugin.json`,
+  `skills/<nama>/SKILL.md`, `agents/`, `hooks/hooks.json`, `.mcp.json`.
+  Marketplace = repo dengan `.claude-plugin/marketplace.json`; install
+  `/plugin install <nama>@<marketplace>`. Marketplace resmi
+  `claude-plugins-official` terpasang otomatis kecuali diblokir policy.
+  Jalora bisa menjalankan marketplace sendiri tanpa izin Anthropic.
+  Marketplace lama `claude-community`/`claude-code-plugins` deprecated.
+- **Platform:** Claude Code terminal, desktop Code tab, cloud session;
+  plugin directory claude.ai tersinkron ke Claude Code.
+- **Kematangan/versi:** matang dan aktif; docs marketplace diperbarui
+  14 Des 2026.
+- **Batas:** plugin pihak ketiga tidak direview Anthropic; dapat
+  menjalankan kode arbitrer dengan privilege user, hooks/MCP di luar
+  sandbox — gerbang Jalora wajib deklarasi tools, pin versi/commit,
+  review sebelum enable. Wilayah: Supported Regions Policy Anthropic,
+  Indonesia termasuk. Submit directory butuh plan berbayar.
+- **Open source/lisensi:** Claude Code proprietary; format
+  plugin/marketplace terbuka diterbitkan siapa pun; plugin Jalora bebas
+  Apache-2.0.
+- **Harga (resmi, cek 1 Jan 2027):** tidak ada biaya listing di sumber
+  resmi yang dibaca; biaya di plan: **Pro $20/bln (US)**, **Max
+  $100/bln**, **Team tahunan $20/member/bln (Standard) dan
+  $100/member/bln (Premium), min. 2 member**, Enterprise seat + usage
+  terpisah. Bervariasi per wilayah/pajak.
+- **Sumber resmi:** https://code.claude.com/docs/en/plugins/anthropic-marketplaces ·
+  https://code.claude.com/docs/en/plugins/create ·
+  https://support.claude.com/en/articles/8325606-what-is-the-pro-plan ·
+  https://support.claude.com/en/articles/11049741-what-is-the-max-plan ·
+  https://support.claude.com/en/articles/9266767-what-is-the-team-plan
+
+### 5b. Anthropic Directory (claude.ai/directory)
+
+**Rekomendasi: Opsi** setelah plugin stabil.
+
+- **Fungsi:** discovery di Claude web/desktop/mobile/Cowork + sinkron ke
+  Claude Code; listing plugin bundle atau MCP connector remote.
+- **Format:** submit repo GitHub via developer portal; akun GitHub harus
+  punya akses push; update mengikuti branch/tag.
+- **Batas:** hanya plan berbayar Pro/Max/Ultra/Team/Enterprise; Free tidak
+  bisa submit; maks. 10 submission per organisasi per 24 jam; review
+  Anthropic waktu tidak tetap. MCPB lokal deprecated, tidak diterima.
+- **Harga:** tidak ada biaya listing dinyatakan; biaya efektif plan
+  berbayar pen-submit.
+- **Sumber resmi:** https://claude.com/docs/directory/publish.md ·
+  https://claude.com/docs/plugins/submit
+
+## 6. ChatGPT plugins/apps (OpenAI)
+
+**Rekomendasi: Utama** untuk permukaan ChatGPT; **Skip Custom GPT**
+(pensiun).
+
+- **Fungsi dalam Jalora:** emitter permukaan konsumen/workspace; skill
+  Jalora + app/MCP ke hub user dalam satu paket workflow.
+- **Format/mekanisme:** plugin = bundle skills, connected apps, app
+  templates, extensions. App menghubungkan satu layanan; plugin mengemas
+  app+skill. Submit publik ZIP via portal developer, review OpenAI,
+  publish manual setelah approved. Plugin MCP: server remote HTTPS
+  publik, hanya 1 MCP server per plugin, verifikasi domain, scan tools;
+  menambah MCP ke plugin skills-only yang sudah ada tidak didukung —
+  harus masuk ZIP awal. Plugin lokal/desktop-only tidak jalan di web.
+  Workspace plugin: admin import marketplace repo GitHub (katalog JSON,
+  sinkron harian) atau upload ZIP; kebijakan Available/Installed per
+  role.
+- **Platform:** ChatGPT web/desktop/mobile + Codex, direktori universal
+  sama; fitur beda per permukaan, label "Desktop only" eksplisit.
+- **Kematangan/versi:** generasi baru menggantikan App Directory dan
+  Custom GPT. Pembuatan GPT baru berakhir 26 Okt 2026 (Enterprise
+  terdampak); migrasi UI setelah 11 Des 2026 hanya pelanggan deferred;
+  admin Enterprise migrasi via Admin plugin s.d. 28 Feb 2027.
+- **Batas:** direktori semua plan, tetapi install/pakai tergantung plan,
+  workspace, role, region, kapabilitas. Install tidak melewati otorisasi
+  provider/workspace. Personal Skills umumnya Business/Enterprise/
+  Healthcare/Edu tergantung setting — akun personal belum tentu setara
+  workspace. Wilayah supported OpenAI, Indonesia termasuk. Submit publik
+  butuh verifikasi identitas dan role Apps Management Write untuk
+  non-owner. Enterprise default Upload dan Create-MCP off.
+- **Open source/lisensi:** ChatGPT proprietary; paket plugin Jalora bisa
+  Apache-2.0, distribusi publik melewati review/kebijakan OpenAI.
+- **Harga (resmi, cek 1 Jan 2027):** **Plus $20/bln**, **Pro 100
+  $100/bln, Pro 200 $200/bln, Pro 500 $500/bln**, bulanan saja. Free $0
+  ada; angka Go tidak dikutip karena halaman resmi yang ter-fetch tidak
+  menampilkan angkanya. API terpisah.
+- **Sumber resmi:** https://help.openai.com/en/articles/20001256-plugins-in-chatgpt ·
+  https://developers.openai.com/plugins/deploy/submission ·
+  https://learn.chatgpt.com/docs/plugins ·
+  https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers
+
+## 7. Gemini Skills/Gems (Google)
+
+**Rekomendasi: Utama sebagai emitter skill; Skip Gems** untuk pengembangan
+baru.
+
+- **Fungsi dalam Jalora:** emitter permukaan Google; skill Jalora diimpor
+  `SKILL.md`, dipakai chat/task, bisa digabung, aktivasi otomatis atau
+  eksplisit `/`/`@`.
+- **Format/mekanisme:** instruksi reusable + file referensi; buat manual,
+  dengan Gemini, template, atau upload folder/ZIP berisi `SKILL.md` di
+  root (upload web saja). Google menyebut `SKILL.md` standar terbuka
+  Markdown untuk transfer lintas tool; ada halaman transfer resmi dari
+  platform lain.
+- **Platform:** Gemini mobile, Mac app, web gemini.google.com; Google
+  Workspace apps dan Gemini Enterprise. Windows app belum disebut di
+  halaman yang dibaca.
+- **Kematangan/versi:** transisi aktif Sep–Nov 2026, Gems di-phase-out;
+  migrasi Gems→skill menjadi draft nonaktif yang harus direview kreator.
+  Tanggal rinci per tipe akun tidak tampil di fetch resmi, tidak diklaim.
+- **Batas:** upload total ≤100 MB, `SKILL.md` ≤10 MB, ≤100 file, nama
+  kebab-case ≤64 karakter, description ≤1.024 karakter. **Script tidak
+  boleh akses internet/API eksternal** — skill Gemini lapisan instruksi,
+  bukan eksekutor tools; aksi eksternal lewat connected apps. Sharing
+  web saja oleh owner/editor. Keep Activity off → connected apps tidak
+  tersedia. Kelayakan Workspace/Enterprise mengikuti edisi/lisensi.
+  Indonesia termasuk daftar Google AI Plus/Pro/Ultra resmi.
+- **Open source/lisensi:** Gemini proprietary; format skill terbuka, isi
+  Jalora bisa Apache-2.0.
+- **Harga (resmi US, cek 1 Jan 2027):** **Free $0, Google AI Plus
+  $4.99/bln, AI Pro $19.99/bln, AI Ultra 5x $99.99/bln, Ultra 20x
+  $199.99/bln**. Halaman skill resmi tidak menyatakan skill personal wajib
+  plan berbayar — jangan janjikan gratis selamanya.
+- **Sumber resmi:** https://support.google.com/gemini/answer/17094296?hl=en-LV ·
+  https://support.google.com/gemini/answer/18977944?hl=en ·
+  https://gemini.google/subscriptions/
+
+## 8. OpenClaw ClawHub
+
+**Rekomendasi: Utama** untuk agent self-hosted/open (skill); **Opsi** code
+plugin; **Skip** Template eksperimental.
+
+- **Fungsi dalam Jalora:** distribusi skill ke agent self-hosted; pola
+  registry yang bisa diinterop (semver, changelog, tags, vector search,
+  audit).
+- **Format/mekanisme:** skill folder `SKILL.md` + file pendukung,
+  metadata `metadata.openclaw.requires.env/bins`. Publish/install/update
+  via `openclaw skills …` atau CLI `clawhub` (`npm i -g clawhub`);
+  install ke `<workspace>/skills`, aktif sesi berikutnya; semver per
+  publish, pin tersedia. Code/bundle plugin: katalog paket dengan
+  deklarasi kompatibilitas `openclaw.compat.pluginApi`. Template
+  whole-agent eksperimental.
+- **Platform:** OpenClaw macOS/Linux/Windows, companion iOS/Android,
+  channel Discord/iMessage/Slack/Teams/Telegram/WhatsApp. Skill
+  kompatibel AgentSkills.
+- **Kematangan/versi:** repo openclaw dibuat 24 Nov 2025, 355 releases;
+  repo clawhub dibuat 3 Jan 2026. Sangat aktif, muda, bergerak cepat —
+  breaking change mungkin.
+- **Batas:** registry terbuka, siapa pun bisa publish (syarat umur akun
+  GitHub menurut docs; angka persis beda antarhalaman, tidak diklaim).
+  Skill pihak ketiga = kode tak tepercaya; moderasi/report dan scan ada,
+  riwayat skill berbahaya di ekosistem menurut dokumentasi komunitas —
+  gerbang Jalora pin versi + verifikasi audit. Telemetri install minimal
+  saat login, bisa dimatikan. Code plugin berjalan di proses gateway,
+  risiko jauh di atas skill teks.
+- **Open source/lisensi:** MIT untuk OpenClaw dan ClawHub. Lisensi skill
+  individual tidak diklaim seragam; periksa per skill.
+- **Harga (resmi, cek 1 Jan 2027):** **gratis** — README resmi: tidak ada
+  paid tier, hosted service, atau token; biaya user model provider +
+  hardware sendiri.
+- **Sumber resmi:** https://github.com/openclaw/openclaw ·
+  https://github.com/openclaw/clawhub
+
+## 9. Hermes Skills Hub (Nous Research)
+
+**Rekomendasi: Utama** via GitHub tap Jalora.
+
+- **Fungsi dalam Jalora:** permukaan agent self-hosted kedua; distribusi
+  skill Jalora via GitHub tap/repo tanpa registry baru. Hub mengagregasi
+  banyak sumber; daftar persis per rilis perlu verifikasi ulang di docs
+  resmi saat implementasi.
+- **Format/mekanisme:** skill folder `SKILL.md` dengan frontmatter terkaya
+  untuk gerbang aktivasi: `platforms`, `metadata.hermes`
+  tags/related/requires_toolsets/requires_tools/config/blueprint,
+  `required_environment_variables`, `required_credential_files`, plus
+  `scripts/`/`references/`. Skill bisa disembunyikan bila toolset/tool
+  tidak ada, dibatasi OS, mendeklarasikan env/credential, config
+  non-secret, jadwal blueprint. Install `hermes skills install <id>`;
+  publish GitHub lalu `hermes skills tap add owner/repo`. Install hub
+  melewati security scanner dan trust level builtin/official/community.
+- **Platform:** Linux/macOS/WSL2, Windows native, Android/Termux; desktop
+  dan mobile; gateway Telegram/Discord/Slack/WhatsApp/Signal/CLI. Model
+  bebas — paling vendor-neutral.
+- **Kematangan/versi:** repo dibuat 22 Jul 2025, 84 releases. Bundled
+  skills dan official optional skills terpisah rapi.
+- **Batas:** inline shell di `SKILL.md` off by default; bila diaktifkan
+  berjalan di host tanpa approval — hanya sumber tepercaya. Secret tidak
+  diekspos ke model; gateway tidak mengumpulkan secret in-band. Biaya
+  model/hosting user.
+- **Open source/lisensi:** README berlabel MIT, deteksi lisensi GitHub
+  "Other (NOASSERTION)" — indikasi klausul tambahan; **wajib baca teks
+  LICENSE persis sebelum menyalin kode Hermes**. Skill Jalora bebas
+  Apache-2.0.
+- **Harga (resmi, cek 1 Jan 2027):** agent **gratis/open source**; Nous
+  Portal opsional, angkanya **tidak dikutip** karena halaman harga resmi
+  tidak berhasil di-fetch.
+- **Sumber resmi:** https://github.com/nousresearch/hermes-agent ·
+  https://hermesagent.com/docs/developer-guide/creating-skills
+
+## 10. npm
+
+**Rekomendasi: Utama bila core JS/TS; Skip implementasi kedua bila core
+Python.**
+
+- **Fungsi dalam Jalora:** distribusi utama core JavaScript/TypeScript:
+  `npx` tanpa instalasi persisten, install global, library Node, MCP
+  server Node.
+- **Format/mekanisme:** tarball npm, `package.json`, nama scoped
+  `@jalora/cli`, executable field `bin`. Publish CI trusted publishing
+  OIDC tanpa token berumur panjang; provenance otomatis paket publik dari
+  repo publik provider didukung.
+- **Platform:** Windows/macOS/Linux selama Node.js ada; native addon per
+  OS/arsitektur.
+- **Kematangan/versi:** registry/CLI sangat matang. Trusted publishing
+  mensyaratkan npm CLI ≥11.5.1 dan Node ≥22.14.0.
+- **Batas:** nama global bisa terpakai (scoped mengurangi risiko); scoped
+  default restricted, publik `--access public`; user butuh Node.js;
+  trusted publishing GitHub Actions hosted/GitLab shared/CircleCI cloud,
+  self-hosted belum; maks. 10 trusted publisher per paket. Provenance
+  membuktikan asal build, bukan kode aman.
+- **Open source/lisensi:** npm CLI Artistic License 2.0 dengan ketentuan
+  tambahan; registry layanan komersial GitHub/npm. Lisensi Jalora tidak
+  berubah.
+- **Harga:** **gratis paket publik**; akun tidak berbayar dapat publish
+  scoped publik, private butuh akun berbayar. Angka Pro/Teams **belum
+  terverifikasi langsung dari halaman harga resmi** dalam cek ini.
+- **Sumber resmi:** https://docs.npmjs.com/trusted-publishers/ ·
+  https://docs.npmjs.com/cli/v7/commands/npm-access/ ·
+  https://github.com/npm/cli/blob/latest/LICENSE
+
+## 11. PyPI / pipx / uv
+
+**Rekomendasi: PyPI Utama bila core Python; uv opsi utama runner; pipx
+fallback.**
+
+- **PyPI — fungsi/format:** registry core Python; wheel `.whl` dan sdist,
+  metadata `pyproject.toml`; Trusted Publishing OIDC dari CI,
+  attestation/provenance. Platform semua yang didukung Python; wheel
+  native per OS/arsitektur/versi Python. Batas file individual default
+  100 MB (organisasi 200 MB), total proyek 10 GB (organisasi 20 GB),
+  kenaikan tidak dijamin; nama global. Warehouse Apache-2.0. Harga
+  **gratis publish publik**, tanpa tarif di dokumentasi resmi yang
+  dicek. Sumber: https://docs.pypi.org/project-management/storage-limits/ ·
+  https://docs.pypi.org/publishing/publishing-to-pypi/ ·
+  https://github.com/pypi/warehouse
+- **uv/uvx — fungsi/format:** `uvx jalora` coba satu perintah,
+  `uv tool install jalora` persisten terisolasi; mengonsumsi PyPI/index.
+  Installer macOS/Linux/Windows dan via PyPI/Homebrew/WinGet/Scoop/
+  Docker/crates.io/GitHub Releases. Versi masih 0.x (changelog resmi uv
+  0.14.0, 17 Des 2026) — uji versi minimum dan terbaru di CI. `uvx` bisa
+  memakai cache, bukan selalu terbaru; environment terikat versi Python.
+  Dual-licensed Apache-2.0 atau MIT. Harga **gratis**. Sumber:
+  https://docs.astral.sh/uv/concepts/tools/ ·
+  https://docs.astral.sh/uv/getting-started/installation/
+- **pipx — fungsi/format:** `pipx install jalora` venv terisolasi +
+  entry point PATH; `pipx run` sementara; backend uv bila ada, selain itu
+  pip. macOS/Linux/Windows. Versi tercatat PyPI pipx 1.21.6 (17 Des
+  2026). Hanya CLI entry point; disk lebih besar per aplikasi. MIT,
+  **gratis**. Dokumentasikan alternatif, arahkan user baru ke uv.
+  Sumber: https://pypi.org/project/pipx/1.21.6/ ·
+  https://pipx.pypa.io/stable/reference/cli.html
+
+## 12. Homebrew
+
+**Rekomendasi: Opsi tingkat 2** — tap sendiri setelah CLI stabil; skip
+rilis pertama bila tim kecil.
+
+- **Fungsi dalam Jalora:** `brew install` macOS/Linux, upgrade terkelola,
+  integrasi PATH.
+- **Format/mekanisme:** formula Ruby di tap Git (`homebrew-jalora`,
+  `Formula/jalora.rb`); build source atau bottle; bottle via GitHub
+  Actions ke GitHub Packages atau GitHub Releases dengan attestation
+  berbeda.
+- **Platform:** Tier 1 macOS Apple Silicon Sequoia 15+; Tier 1 Linux
+  Ubuntu dukungan standar/glibc ≥2.39; Windows hanya WSL 2; Intel Mac
+  Tier 3, dukungan dihapus pada/setelah September 2027.
+- **Kematangan/versi:** sangat matang, dominan macOS; versi persis
+  terbaru tidak diverifikasi dari halaman rilis resmi, tidak dicantumkan.
+- **Batas:** tanpa Windows native; tap pihak ketiga butuh trust eksplisit
+  (percayai formula Jalora saja); formula dipelihara tiap rilis;
+  `homebrew/core` jauh lebih ketat (lisensi kompatibel DFSG — Apache-2.0
+  lolos — build source, CI macOS/Linux, popularitas/stabilitas);
+  rolling, bukan pin banyak versi lama.
+- **Open source/lisensi:** BSD-2-Clause; formula Jalora tetap Apache-2.0.
+- **Harga:** **gratis dan tetap free/open source** menurut FAQ resmi;
+  biaya Jalora CI/pemeliharaan/hosting artefak.
+- **Sumber resmi:** https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap.html ·
+  https://docs.brew.sh/Support-Tiers · https://docs.brew.sh/Installation.html ·
+  https://brew.sh/homebrew-and-workbrew-faqs/
+
+## 13. GitHub Releases
+
+**Rekomendasi: Utama** — artefak kanonis semua platform.
+
+- **Fungsi dalam Jalora:** sumber artefak tunggal: binary, tarball,
+  checksum, SBOM, tanda tangan, installer, `.mcpb`, release notes.
+  Channel lain menunjuk ke sini.
+- **Format/mekanisme:** release berbasis Git tag + asset unduhan; ZIP dan
+  tarball source otomatis; manual atau API/CI.
+- **Platform:** unduhan semua OS; asset per OS/arsitektur ditentukan
+  Jalora; tanpa runtime dipaksakan.
+- **Kematangan/versi:** fitur inti GitHub sangat matang, tanpa nomor versi
+  produk relevan.
+- **Batas:** maks. 1.000 asset per release; tiap file di bawah 2 GiB;
+  dokumentasi resmi: tanpa batas total ukuran/bandwidth. Bukan package
+  manager: tanpa resolusi dependensi, PATH, upgrade otomatis. Discovery
+  bergantung repo/dokumentasi/channel lain. Ketergantungan kebijakan
+  GitHub — artefak harus dapat direproduksi dari source + checksum.
+- **Open source/lisensi:** GitHub proprietary; repo/artefak Jalora tetap
+  Apache-2.0.
+- **Harga (resmi, cek 1 Jan 2027):** **GitHub Free $0**; Team $4 per
+  user/bln, Enterprise $21 per user/bln — Jalora publik tidak butuh plan
+  berbayar untuk Releases. Actions repo publik gratis menurut
+  dokumentasi GitHub.
+- **Sumber resmi:** https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases ·
+  https://github.com/pricing
+
+## 14. MCPB / Desktop Extensions
+
+**Rekomendasi: Opsi khusus MCP** — asset release, bukan distribusi umum
+dan bukan satu-satunya jalur.
+
+- **Fungsi dalam Jalora:** bundle satu-klik MCP server lokal Jalora untuk
+  Claude Desktop/host kompatibel, tanpa edit JSON dan tanpa setup runtime
+  manual untuk tipe server didukung host.
+- **Format/mekanisme:** `.mcpb` arsip ZIP berisi `manifest.json` wajib,
+  server, dependensi ter-bundle, ikon opsional. Manifest: nama, versi,
+  deskripsi, author, tipe server, perintah jalan, konfigurasi user,
+  kompatibilitas. Tipe Node.js, Python, binary, dan `uv` pada manifest
+  lebih baru. CLI pack/validate/sign tersedia.
+- **Platform:** implementasi referensi Claude macOS/Windows; tujuan
+  kompatibilitas lintas client MCP. Dukungan Linux per host, tidak
+  dijanjikan dari format ZIP. Binary spesifik OS/arsitektur.
+- **Kematangan/versi:** relatif baru: Desktop Extensions 26 Jun 2025
+  (spesifikasi 0.1), ekstensi `.dxt`→`.mcpb` 11 Sep 2025 (file lama tetap
+  bekerja), skema manifest 0.4 dirujuk materi resmi. Nama paket CLI resmi
+  final (`@anthropic-ai/mcpb` vs `@modelcontextprotocol/mcpb`) **perlu
+  verifikasi ulang sebelum implementasi** karena proyek berpindah ke
+  Model Context Protocol. Listing directory MCPB deprecated, tidak
+  diterima lagi — distribusi file manual/release.
+- **Batas:** hanya MCP server lokal dan host pendukung; server berjalan
+  hak user penuh tanpa sandbox manifest — keamanan filesystem/jaringan/
+  secret tanggung jawab Jalora. Bundle membesar; update/rollback
+  bergantung host. Spesifikasi berevolusi cepat; kunci versi CLI di CI
+  dan uji per host target.
+- **Open source/lisensi:** spesifikasi/CLI/referensi open source di proyek
+  MCP; lisensi transisi (kontribusi baru Apache-2.0, lama tertentu MIT,
+  docs non-spesifikasi CC-BY-4.0) — baca LICENSE repo saat adopsi.
+  Bundle Jalora tetap Apache-2.0.
+- **Harga:** **gratis** format dan CLI; tanpa biaya publish ditemukan.
+  Biaya host user terpisah.
+- **Sumber resmi:** https://github.com/modelcontextprotocol/mcpb ·
+  https://claude.com/docs/connectors/building/mcpb ·
+  https://modelcontextprotocol.info/blog/adopting-mcpb/
+
+---
+
+## Tabel pembanding
+
+| Kandidat | Peran Jalora | Rekomendasi | Lisensi | Harga resmi per 1 Jan 2027 |
+|---|---|---|---|---|
+| agentskills.io | Format skill + HOT/WARM/COLD | **Utama** | Apache-2.0 / CC-BY-4.0 docs | Gratis/open standard; angka resmi belum terverifikasi |
+| Microsoft APM | Manifest, lockfile, install-time policy, compile harness | **Utama** | Apache-2.0 | Gratis/open source; angka resmi belum terverifikasi |
+| skills.sh/Vercel skills | Discovery + installer ±78 agent | Opsi | MIT | CLI MIT; pricing direktori belum terverifikasi |
+| Skillpack.app | Registry skill privat/self-host tim | Opsi | MIT | **0 USD** resmi; self-host belum terverifikasi |
+| CreminiAI SkillPack | Runtime agent Slack/Telegram | Skip | MIT | Angka resmi belum terverifikasi; API key user |
+| Claude plugin/marketplace | Emitter lokal + marketplace Jalora | **Utama** | Format terbuka; Claude proprietary | Listing tanpa biaya dinyatakan; Pro $20, Max $100, Team $20/$100 per member/bln |
+| Anthropic Directory | Discovery claude.ai | Opsi | Proprietary directory | Plan berbayar pen-submit |
+| ChatGPT plugins/apps | Emitter ChatGPT/Codex skill+MCP | **Utama** | Paket bebas; platform proprietary | Plus $20; Pro $100/$200/$500 per bln |
+| Gemini Skills | Emitter skill instruksi | **Utama** | Format terbuka; Gemini proprietary | Free $0; Plus $4.99; Pro $19.99; Ultra $99.99/$199.99 per bln |
+| OpenClaw ClawHub | Registry skill self-hosted | **Utama** | MIT | Gratis resmi; model/hardware user |
+| Hermes Skills Hub | Tap GitHub + gerbang deklaratif | **Utama** | README MIT, LICENSE wajib dibaca | Agent gratis; Portal belum terverifikasi |
+| npm | Registry core JS/TS | Utama bila JS/TS | Artistic 2.0 (CLI) | Paket publik gratis; Pro/Teams belum terverifikasi |
+| PyPI | Registry core Python | Utama bila Python | Warehouse Apache-2.0 | Gratis publish publik |
+| uv/uvx | Runner Python | Opsi utama | Apache-2.0/MIT | Gratis |
+| pipx | Runner Python fallback | Opsi | MIT | Gratis |
+| Homebrew | Tap macOS/Linux | Opsi tingkat 2 | BSD-2-Clause | Gratis resmi |
+| GitHub Releases | Artefak kanonis | **Utama** | Layanan proprietary; artefak Apache-2.0 | Free $0; Team $4; Enterprise $21 per user/bln |
+| MCPB | Bundle MCP lokal satu-klik | Opsi khusus | Transisi Apache-2.0/MIT | Gratis format/CLI |
+
+## Rekomendasi jalur distribusi tingkat 1–2
+
+**Tingkat 1 — lihat dan pasang tanpa server wajib:**
+
+1. Repo GitHub publik Jalora sebagai pintu tingkat 1, dengan GitHub
+   Releases sebagai artefak kanonis berversi + checksum.
+2. Skill Jalora ditulis format agentskills.io; manifest APM (`apm.yml` +
+   `apm.lock.yaml`) sebagai jalur install terkunci untuk harness yang
+   didukung APM, dengan install-time policy dan approval executable.
+3. Satu registry bahasa sesuai core: npm scoped (`npx @jalora/cli`) bila
+   JS/TS, atau PyPI + `uvx jalora` bila Python. Jangan pelihara dua
+   implementasi penuh; wrapper tipis hanya bila teruji otomatis.
+4. Kanal kedua dilabeli jujur: `npx skills add` Vercel untuk harness di
+   luar APM dan discovery skills.sh, dengan peringatan telemetri dan
+   governance lebih lemah.
+
+**Tingkat 2 — menempel di platform asal, aktivasi terverifikasi:**
+
+1. Emitter per platform dari kontrak kanonis yang sama: Claude plugin +
+   marketplace Jalora sendiri; ChatGPT plugin ZIP skill+MCP (MCP masuk
+   sejak ZIP awal); Gemini Skill folder `SKILL.md` berlabel instruksi
+   saja; skill ClawHub; skill Hermes via GitHub tap dengan deklarasi
+   `requires_toolsets`/env sebagai referensi gerbang aktivasi.
+2. Homebrew tap sendiri untuk macOS/Linux setelah CLI stabil; MCPB
+   sebagai asset release bila ada MCP server lokal dan host targetnya
+   jelas. Anthropic Directory dan ChatGPT workspace marketplace sebagai
+   kanal discovery/tim setelah stabil.
+3. Skillpack.app hanya opsi registry privat tim di peta pilihan, dengan
+   peringatan kematangan, 3 agent, beban self-host, dan status hosted
+   yang konflik. CreminiAI, Custom GPT, Gems, marketplace Claude
+   deprecated, dan OpenClaw Template di-skip.
+
+**Label jujur yang mengikat semua jalur:** tidak ada kandidat yang memberi
+sandbox runtime atau jaminan keamanan skill. Gerbang aktivasi Jalora =
+policy install-time APM + persetujuan user + kemampuan harness/platform,
+dinyatakan persis begitu per instalasi. Perbedaan kemampuan nyata
+(eksekusi kode, MCP, script offline Gemini, otorisasi app ChatGPT, review
+plugin Claude) menjadi field eksplisit kontrak kanonis, bukan diasumsikan
+seragam.
+
+**Belum terverifikasi dan tidak boleh diklaim sebelum cek lanjutan:**
+versi CLI persis APM dan Vercel skills dari halaman rilis resmi; jumlah
+klien agentskills.io dari showcase resmi; pricing resmi APM/agentskills/
+skills.sh dan npm Pro/Teams; status hosted Skillpack.app; klaim audit
+keamanan skills.sh; angka Nous Portal; nama paket CLI MCPB final;
+dukungan MCPB per host Linux.
+
+
+---
+
+<!-- ===== docs/research/tools/22d-keamanan-eval-sync.md ===== -->
+
+# 22d — Riset Tools Aktivasi Jalora: Keamanan, Secret Scanner, Policy/Enforcement, Eval/Observability, Sync/Backup, Sandbox
+
+Tanggal cek harga: **1 Januari 2027**. Riset dokumen saja; tidak ada signup,
+install, atau build. Harga adalah harga publik USD sebelum pajak. Bila vendor
+tidak mempublikasikan angka, ditulis **custom/tidak dipublikasikan**, bukan
+diperkirakan. Angka yang sumber resminya berubah cepat wajib dicek ulang saat
+aktivasi user.
+
+## Prinsip penempatan di Jalora
+
+Tools di dokumen ini bukan inti framework. Jalora menyediakan kontrak,
+resep aktivasi, label jaminan, dan uji koneksi; user memilih tools-nya.
+Empat aturan yang mengikat semua rekomendasi:
+
+1. **Secret scanner deterministik adalah gerbang, bukan saran prompt.**
+   Scanner berjalan sebelum knowledge disimpan, sebelum promosi antar
+   workspace, sebelum paket diterbitkan, dan di CI repo publik. Temuan
+   memblokir atau mengarantina; LLM tidak boleh menimpa hasil scanner.
+2. **Policy bukan enforcement.** Policy engine hanya memutuskan
+   allow/deny. Enforcement nyata terjadi di titik yang tidak bisa dilewati
+   agent: ACL filesystem/OS, row-level security database, izin native
+   platform, tool allowlist harness, sandbox, atau gerbang tulis Jalora.
+   Instalasi yang hanya punya instruksi prompt dilabeli
+   `instructional/advisory`, bukan isolasi keamanan.
+3. **Observability tidak boleh menjadi kebocoran baru.** Trace, error, dan
+   analytics dapat memuat prompt, knowledge, dan secret. Default Jalora:
+   masking/redaksi sebelum kirim, sampling, retensi pendek, dan opsi
+   self-host untuk workspace sensitif.
+4. **Sync bukan backup, backup bukan sumber kebenaran.** Sync menyebarkan
+   kesalahan dan penghapusan secepat data baik. Hub Jalora membutuhkan satu
+   jalur tulis otoritatif per workspace, versi/idempotency, snapshot/backup
+   terpisah, dan uji restore.
+
+Titik pasang yang dipakai di bawah: **install** (paket framework/adapter),
+**onboarding** (pemilihan backend dan verifikasi), **tulis** (kandidat
+knowledge masuk hub), **promosi** (naik lapisan workspace/paket),
+**CI** (repo framework dan repo user), **runtime** (aksi agent berjalan).
+
+---
+
+## A. Secret scanner
+
+### A1. Gitleaks
+
+- **Fungsi dalam Jalora:** scanner utama jalur Git/file. Memindai repo,
+  riwayat Git, direktori, dan stdin dengan aturan regex/entropy dan aturan
+  kustom TOML; laporan JSON/CSV/JUnit/SARIF cocok untuk gerbang CI dan
+  receipt onboarding.
+- **Titik pasang:** install (scan paket/adapter), onboarding (scan sumber
+  yang akan dikonsolidasi), tulis/promosi untuk backend folder/Git, CI.
+  Untuk backend non-Git, Jalora mengekspor kandidat ke staging lokal lalu
+  memindainya sebelum tulis; scanner tidak dipanggil lewat prompt.
+- **Batas:** tidak memverifikasi apakah secret masih hidup; false positive
+  perlu baseline/allowlist yang ditinjau manusia. Proyek dinyatakan
+  *feature complete* dengan patch keamanan saja, dan penerusnya Betterleaks
+  perlu dipantau; jangan mengunci Jalora selamanya ke satu binary.
+- **Model:** open source MIT, lokal/self-host, tanpa akun dan tanpa SaaS.
+  GitHub Action resmi berlisensi EULA terpisah; repo organisasi memerlukan
+  license key gratis, repo personal tidak.
+- **Harga per 1 Jan 2027:** CLI **$0**, tanpa tier berbayar. Biaya nyata
+  hanya menit CI dan perawatan aturan.
+- **Rekomendasi:** **utama** untuk jalur Git/file.
+
+Sumber: repositori resmi gitleaks/gitleaks dan halaman lisensinya; ringkasan
+status feature-complete dan EULA Action dicek dari publikasi yang membaca
+sumber resmi pada Des 2026.
+
+### A2. TruffleHog
+
+- **Fungsi dalam Jalora:** scanner kedua untuk audit mendalam dan verifikasi
+  secret hidup. Detector-nya luas (vendor menyebut 800+) dan dapat
+  memverifikasi kredensial ke provider, sehingga membedakan string mati dari
+  secret aktif. Sumber pindai meliputi Git, filesystem, S3/GCS, dan Docker.
+- **Titik pasang:** onboarding/audit berkala, promosi paket, CI terjadwal,
+  dan investigasi insiden. Verifikasi live hanya dengan persetujuan user
+  karena ia menghubungi provider eksternal memakai secret yang ditemukan.
+- **Batas:** lisensi AGPL-3.0 perlu ditinjau sebelum dibundel/didistribusikan
+  sebagai bagian produk; pemakaian sebagai tool eksternal yang dipanggil
+  user jauh lebih aman. Edisi open source tanpa dashboard/monitoring
+  kontinu; Enterprise menambah integrasi SaaS, dashboard, alert, SSO/RBAC.
+- **Model:** open source AGPL-3.0 self-host; Enterprise SaaS/on-prem
+  komersial.
+- **Harga per 1 Jan 2027:** open source **$0** tanpa batas repo; Enterprise
+  **custom quote, harga tidak dipublikasikan**.
+- **Rekomendasi:** **opsi audit mendalam**, bukan scanner default bundel,
+  karena lisensi dan verifikasi live-nya butuh keputusan eksplisit.
+
+Sumber: halaman pricing dan dokumentasi Truffle Security; angka Enterprise
+sengaja tidak dikutip dari marketplace karena bukan rate card.
+
+### A3. detect-secrets (Yelp)
+
+- **Fungsi dalam Jalora:** scanner berbasis baseline untuk repo yang sudah
+  punya temuan lama: baseline mencatat temuan yang diterima, hook/CI
+  memblokir temuan baru. Berguna saat migrasi brownfield.
+- **Titik pasang:** onboarding repo lama, pre-commit, CI.
+- **Batas:** memindai file ter-track, bukan riwayat Git; rilis terakhir
+  1.5.0 (Mei 2024) sehingga format token baru bisa tertinggal. Python
+  dependency tambahan dibanding binary tunggal Gitleaks.
+- **Model:** open source Apache-2.0, lokal/self-host, tanpa SaaS.
+- **Harga per 1 Jan 2027:** **$0**, tanpa tier berbayar.
+- **Rekomendasi:** **opsi** khusus baseline brownfield; bukan utama.
+
+Sumber: repositori resmi Yelp/detect-secrets.
+
+### A4. GitHub Secret Scanning / Secret Protection
+
+- **Fungsi dalam Jalora:** lapisan pertahanan di host Git: secret scanning
+  seluruh riwayat, push protection, alert, dan notifikasi provider untuk
+  pola yang didukung. Melengkapi, bukan menggantikan, scanner lokal sebelum
+  tulis ke hub.
+- **Titik pasang:** CI/host repo framework dan repo Git user; onboarding
+  memeriksa statusnya dan mencatat label jaminan.
+- **Batas:** hanya GitHub. Repo publik gratis; repo privat organisasi
+  memerlukan GitHub Secret Protection pada Team/Enterprise; repo privat
+  personal tidak mendapatkannya di GitHub.com Free/Pro. Tidak melindungi
+  backend Notion/Supabase/Drive.
+- **Model:** SaaS GitHub, bukan open source/self-host (selain Enterprise
+  Server berlisensi).
+- **Harga per 1 Jan 2027:** repo publik **$0**; Secret Protection
+  **$19 per active committer/bulan** untuk repo privat yang memenuhi syarat.
+- **Rekomendasi:** **utama sebagai lapisan host** bila repo di GitHub;
+  jangan jadikan satu-satunya scanner.
+
+Sumber resmi: https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security
+dan https://docs.github.com/en/enterprise-server@3.19/code-security/concepts/secret-security/secret-scanning
+
+---
+
+## B. Policy dan enforcement
+
+### B1. Open Policy Agent (OPA)
+
+- **Fungsi dalam Jalora:** policy engine umum untuk keputusan yang lebih
+  kaya dari allow/deny sederhana: mandat, scope workspace, sensitivitas,
+  tingkat persetujuan, budget, dan syarat promosi dapat dievaluasi sebagai
+  policy-as-code Rego dengan decision log.
+- **Titik pasang:** runtime di gerbang tulis/promosi/aksi tool; CI untuk
+  menguji policy; install untuk memvalidasi manifest/adapter. OPA harus
+  dipanggil kode Jalora/backend, bukan dipercayakan ke model.
+- **Batas:** Rego punya kurva belajar; OPA sendiri tidak menegakkan apa pun
+  bila pemanggil mengabaikan keputusannya. Control plane komersial lama
+  Styra tidak boleh direncanakan; gunakan OPA dan OPA Control Plane open
+  source atau distribusi bundle sendiri.
+- **Model:** open source Apache-2.0, CNCF graduated, self-host sebagai
+  library/sidecar/service. Tidak ada edisi berbayar first-party yang jelas.
+- **Harga per 1 Jan 2027:** **$0** lisensi; biaya operasi dan dukungan
+  pihak ketiga bila dipilih.
+- **Rekomendasi:** **utama untuk policy kompleks** tingkat 3/enterprise;
+  untuk vertical slice awal, policy deklaratif sederhana Jalora cukup dan
+  OPA menjadi adapter opsional agar tidak over-engineering.
+
+### B2. Cedar
+
+- **Fungsi dalam Jalora:** bahasa policy otorisasi yang sempit dan mudah
+  dianalisis: principal, action, resource, condition. Sangat cocok untuk
+  pertanyaan inti Jalora — agent ini boleh membaca/menulis workspace ini
+  dengan mandat ini atau tidak — dan analisis simboliknya dapat membuktikan
+  sifat policy sebelum deploy.
+- **Titik pasang:** runtime gerbang hub, CI validasi/analisis policy,
+  onboarding untuk menghasilkan policy awal dari mandat.
+- **Batas:** sengaja kurang ekspresif dari Rego; logika workflow kompleks
+  tetap di kode Jalora. Ekosistem binding lebih kecil dari OPA/Casbin.
+  Amazon Verified Permissions adalah opsi managed AWS, bukan kebutuhan.
+- **Model:** open source Apache-2.0 (CNCF Sandbox), library/self-host;
+  managed opsional di AWS.
+- **Harga per 1 Jan 2027:** engine **$0**. Harga Amazon Verified Permissions
+  tidak dikutip di sini karena bukan jalur rekomendasi dan harus dicek di
+  halaman AWS saat aktivasi.
+- **Rekomendasi:** **utama untuk otorisasi workspace/mandat** bila Jalora
+  memilih satu policy language; lebih mudah diaudit non-spesialis daripada
+  Rego.
+
+Sumber resmi: https://cedarpolicy.com/?refid=ep_card_main_event_page dan
+https://aws.amazon.com/blogs/opensource/introducing-cedar-analysis-open-source-tools-for-verifying-authorization-policies/
+
+### B3. Casbin
+
+- **Fungsi dalam Jalora:** library otorisasi in-process multi-bahasa untuk
+  ACL/RBAC/ABAC dengan model PERM. Praktis bila backend Jalora dibangun di
+  Go/Python/Node dan policy-nya berupa tabel role/workspace.
+- **Titik pasang:** runtime backend hub; policy disimpan file/database
+  adapter.
+- **Batas:** bukan service, bukan autentikasi, tidak ada UI/control plane;
+  paritas antar-port bahasa bervariasi. Model matcher yang terlalu bebas
+  bisa menjadi policy yang sulit diaudit.
+- **Model:** open source Apache-2.0, library self-host, tanpa SaaS/tier.
+- **Harga per 1 Jan 2027:** **$0**.
+- **Rekomendasi:** **opsi implementasi** bila tim backend memilihnya;
+  jangan jadikan format policy kanonis Jalora karena Cedar/OPA lebih
+  deklaratif dan portabel sebagai kontrak.
+
+Sumber resmi: https://github.com/apache/casbin
+
+### Enforcement yang sebenarnya (bukan produk tunggal)
+
+Tidak ada kandidat di atas yang sendirian memberi isolasi. Paket enforcement
+Jalora per backend:
+
+| Backend | Enforcement nyata | Label maksimum |
+|---|---|---|
+| Folder/Git lokal | ACL OS, user terpisah, branch protection, scanner CI | enforced untuk akses file; advisory untuk isi yang sudah terbaca agent |
+| Supabase/Postgres | RLS, role per agent, API key terpisah yang bisa dicabut | enforced |
+| Notion/Drive | izin native workspace/page/folder, akun integrasi terbatas | platform-assisted |
+| Memory engine/MCP gateway | auth gateway, tool allowlist, scope token | enforced hanya bila gateway tidak bisa dilewati |
+| Web AI UI snapshot | tidak ada gerbang tulis | instructional/advisory |
+
+Uji negatif wajib membuktikan penolakan teknis, bukan penolakan verbal
+model.
+
+---
+
+## C. Eval dan observability
+
+### C1. Langfuse
+
+- **Fungsi dalam Jalora:** tracing run agent, dataset eval, skor, prompt
+  versioning, dan annotation untuk membuktikan transfer: tugas yang sama
+  sebelum/sesudah knowledge disuntikkan, keberhasilan percobaan pertama,
+  biaya, dan regresi.
+- **Titik pasang:** runtime agent yang mendukung SDK/OpenTelemetry,
+  vertical slice, CI eval regresi, perawatan berkala.
+- **Batas:** self-host produksi adalah stack nyata (web, worker,
+  PostgreSQL, ClickHouse, Redis/Valkey, blob storage); fitur project RBAC,
+  audit log, SCIM, masking server-side berada di edisi Enterprise. Trace
+  dapat memuat data sensitif sehingga masking di klien wajib.
+- **Model:** core MIT self-host (folder `ee/` berlisensi komersial);
+  Langfuse Cloud SaaS.
+- **Harga per 1 Jan 2027:** Cloud Hobby **$0** (50.000 unit/bulan, 2 user,
+  akses data 30 hari); Core **$29/bulan** (100.000 unit, user tak terbatas,
+  90 hari); Pro **$199/bulan** (100.000 unit, 3 tahun); Enterprise
+  **$2.499/bulan**; overage mulai **$8 per 100.000 unit**. Self-host open
+  source **$0 lisensi**; self-host Enterprise custom/bundel ClickHouse.
+- **Rekomendasi:** **utama untuk eval/observability**, mulai Cloud Hobby
+  atau self-host kecil; jangan wajibkan untuk instalasi dasar.
+
+### C2. LangSmith
+
+- **Fungsi dalam Jalora:** tracing dan eval yang matang, dataset, annotation
+  queue, prompt playground; kuat bila user sudah memakai LangChain/
+  LangGraph.
+- **Titik pasang:** runtime dan CI eval, sama seperti Langfuse.
+- **Batas:** platform proprietary; self-host hanya Enterprise. Biaya seat
+  plus trace cepat naik pada volume agent besar. Data trace keluar ke SaaS
+  pada tier biasa.
+- **Model:** SaaS; self-host Enterprise berlisensi.
+- **Harga per 1 Jan 2027:** Developer **$0** (1 seat, 5.000 base
+  trace/bulan); Plus **$39/seat/bulan** (10.000 base trace termasuk);
+  trace tambahan **$5 per 1.000**, retensi extended 180 hari tambah
+  **$2,50 per 1.000**; Enterprise custom.
+- **Rekomendasi:** **opsi** untuk user ekosistem LangChain; bukan default
+  karena lock-in dan self-host berbayar.
+
+### C3. Sentry
+
+- **Fungsi dalam Jalora:** error monitoring dan tracing aplikasi/tooling
+  Jalora, cron monitor untuk perawatan/papan pengumuman, alert kegagalan
+  sinkronisasi dan scanner. Bukan eval kualitas knowledge.
+- **Titik pasang:** runtime tooling/backend, CI release, jadwal perawatan.
+- **Batas:** event dapat memuat data sensitif; wajib scrubbing. Self-host
+  Sentry berat dan lisensinya bukan open source murni untuk semua bagian;
+  jalur realistis adalah SaaS.
+- **Model:** SaaS freemium; self-host tersedia dengan batas lisensi/operasi.
+- **Harga per 1 Jan 2027:** Developer **$0** (1 user, 5.000 error/bulan);
+  Team **$29/bulan** bulanan atau **$26/bulan** tahunan (50.000 error);
+  Business **$89/bulan** bulanan atau **$80/bulan** tahunan; Enterprise
+  custom; overage error mulai **$0,0003625/error** pada Team.
+- **Rekomendasi:** **opsi** untuk backend/tooling yang sudah berjalan;
+  bukan kebutuhan fase konsep/vertical slice.
+
+Sumber resmi: https://sentry.io/pricing/?
+
+### C4. PostHog
+
+- **Fungsi dalam Jalora:** product analytics adopsi framework, feature flag
+  rollout paket knowledge, error tracking, dan AI observability ringan.
+  Berguna untuk mengukur aktivasi onboarding dan pemakaian fitur, bukan
+  sebagai audit keamanan.
+- **Titik pasang:** runtime produk hosted/tingkat 3, rollout canary paket,
+  analitik onboarding dengan persetujuan user.
+- **Batas:** self-host resmi tidak didukung untuk produksi dan fitur
+  berbayar Cloud-only; analytics mudah mengumpulkan data berlebih bila
+  event tidak dirancang minim. RBAC/SSO lanjut berada di paket mahal.
+- **Model:** core MIT di luar `ee/`; Cloud SaaS freemium; self-host hobby
+  tidak didukung resmi.
+- **Harga per 1 Jan 2027:** Free **$0** dengan 1 juta event analytics,
+  5.000 web recording, 1 juta flag request, 100.000 exception, dan 100.000
+  AI observability event per bulan; pay-as-you-go basis **$0** lalu event
+  mulai **$0,00005/event**; Boost **$250/bulan**, Scale **$750/bulan**,
+  Enterprise custom.
+- **Rekomendasi:** **opsi nanti** untuk produk hosted; **skip** sebagai
+  observability inti framework open source.
+
+---
+
+## D. Sandbox eksekusi
+
+Sandbox relevan saat agent menjalankan kode dari skill/paket tak tepercaya,
+menguji adapter, atau melakukan vertical slice tanpa menyentuh hub asli.
+Sandbox tidak menggantikan policy: kredensial hub tidak boleh masuk sandbox
+kecuali token sekali pakai ber-scope sempit.
+
+### D1. E2B
+
+- **Fungsi dalam Jalora:** sandbox cloud terisolasi untuk menjalankan kode
+  agent, uji adapter, dan reproduksi laporan bug dengan filesystem sendiri.
+- **Titik pasang:** runtime aksi berisiko, CI eval, uji paket sebelum
+  promosi.
+- **Batas:** SaaS dan biaya per detik; sesi Hobby maksimum 1 jam kontinu;
+  data yang masuk sandbox keluar dari lingkungan user. Self-host/BYOC
+  adalah jalur Enterprise, bukan asumsi gratis.
+- **Model:** SaaS; komponen open source tersedia, layanan terkelola
+  berbayar setelah kredit.
+- **Harga per 1 Jan 2027:** Hobby **$0/bulan + kredit sekali $100**, 10
+  sandbox konkuren; Pro **$150/bulan + usage**, 100 konkuren, sesi 24 jam;
+  usage **$0,000014/vCPU-detik** dan **$0,0000045/GiB-detik** RAM;
+  Enterprise custom; SSO add-on Pro **$300/bulan**.
+- **Rekomendasi:** **utama sandbox hosted** bila fitur eksekusi diaktifkan.
+
+Sumber resmi: https://e2b.dev/pricing dan https://docs.e2b.dev/billing
+
+### D2. Modal Sandboxes
+
+- **Fungsi dalam Jalora:** sandbox/serverless compute, terutama bila user
+  sudah memakai Modal atau butuh GPU untuk eval.
+- **Titik pasang:** runtime eval berat, uji adapter, batch distilasi.
+- **Batas:** Python-first dan model billing multiplier mudah salah hitung;
+  sandbox dikenai tarif non-preemptible 3x tarif container biasa. Bukan
+  pilihan paling sederhana untuk user non-teknis.
+- **Model:** SaaS proprietary.
+- **Harga per 1 Jan 2027:** Starter **$0/bulan + kredit compute
+  $30/bulan**; Team **$250/bulan + kredit $100/bulan**; sandbox CPU
+  **$0,1419/core-jam** (1 core ≈ 2 vCPU), RAM **$0,0240/GiB-jam**,
+  volume **$0,09/GiB-bulan**; Enterprise custom.
+- **Rekomendasi:** **opsi** untuk kebutuhan GPU/ekosistem Modal.
+
+### D3. Daytona
+
+- **Fungsi dalam Jalora:** sandbox hosted cepat untuk kode agent, termasuk
+  varian VM/Windows/GPU pada penawaran saat ini.
+- **Titik pasang:** runtime dan CI eval seperti E2B.
+- **Batas:** perubahan arah penting: core yang dulu open source kini
+  tertutup dan repo lama diarsipkan, sehingga jalur self-host tidak lagi
+  hidup. Dua generasi produk/harga pernah berjalan bersamaan; aktivasi
+  wajib memverifikasi permukaan yang dibeli.
+- **Model:** SaaS proprietary; SDK open source, platform tidak.
+- **Harga per 1 Jan 2027:** Starter **$0 + usage** dengan kredit sekali
+  hingga **$200** untuk organisasi personal; Team **$250/bulan + usage**
+  termasuk kredit **$100/bulan**; CPU mulai sekitar **$0,101/core-jam**
+  on-demand dan RAM **$0,0162/GiB-jam** pada penawaran v2; Enterprise
+  custom. Angka ini wajib dicek ulang di halaman resmi saat aktivasi
+  karena transisi versi.
+- **Rekomendasi:** **opsi hati-hati**; kalah dari E2B untuk Jalora karena
+  anti-lock-in dan kejelasan self-host.
+
+---
+
+## E. Sync dan backup
+
+### E1. Syncthing
+
+- **Fungsi dalam Jalora:** sinkronisasi folder hub antar perangkat user
+  tanpa cloud pusat; cocok untuk backend folder/Git lokal dan snapshot
+  terkelola antar mesin.
+- **Titik pasang:** onboarding backend folder, runtime sinkronisasi,
+  backup antar perangkat dengan versioning folder.
+- **Batas:** bukan database, bukan otorisasi per workspace yang halus, dan
+  konflik file tetap mungkin; perangkat yang offline membuat kesegaran
+  tidak terjamin. Aplikasi mobile resmi berubah status, jadi jalur mobile
+  perlu verifikasi. Sync menyebarkan penghapusan/kerusakan.
+- **Model:** open source MPL-2.0, peer-to-peer/self-host, tanpa akun.
+- **Harga per 1 Jan 2027:** **$0**, tanpa tier berbayar; biaya perangkat
+  dan bandwidth user.
+- **Rekomendasi:** **utama sync folder lokal**, selalu dipasangkan Git
+  dan/atau backup snapshot terpisah.
+
+Sumber resmi: https://github.com/syncthing/syncthing
+
+### E2. rclone
+
+- **Fungsi dalam Jalora:** transfer/backup folder hub ke 70+ storage,
+  enkripsi sisi klien (`crypt`), bisync, mount, dan migrasi antar backend.
+  Sangat cocok untuk ekspor berkala dan backup terenkripsi ke R2/B2/Drive.
+- **Titik pasang:** onboarding backup, jadwal perawatan, promosi paket,
+  keluar/pindah backend.
+- **Batas:** kredensial remote yang disimpan rclone menjadi target bernilai
+  tinggi; bisync file bukan resolusi konflik knowledge. Perintah sync yang
+  salah dapat menghapus tujuan, sehingga resep Jalora wajib dry-run,
+  checksum, dan tujuan versioned/immutable.
+- **Model:** open source MIT, lokal/self-host; dukungan komersial opsional.
+- **Harga per 1 Jan 2027:** software **$0**; biaya storage tujuan dan
+  dukungan opsional bila dibeli.
+- **Rekomendasi:** **utama backup/transfer**, bukan sumber kebenaran.
+
+### E3. Litestream
+
+- **Fungsi dalam Jalora:** replikasi kontinu SQLite ke object storage
+  dengan point-in-time recovery, bila backend hub lokal memakai SQLite
+  satu penulis.
+- **Titik pasang:** runtime backend SQLite, backup/disaster recovery,
+  restore drill berkala.
+- **Batas:** hanya SQLite, satu penulis, bukan sinkronisasi multi-agent
+  atau multi-writer. Enkripsi dan retensi bergantung storage tujuan dan
+  konfigurasi.
+- **Model:** open source Apache-2.0, self-host, tanpa SaaS.
+- **Harga per 1 Jan 2027:** **$0 lisensi**; biaya object storage/request
+  tujuan.
+- **Rekomendasi:** **utama bila backend SQLite dipilih**; skip bila backend
+  Postgres/Supabase atau folder Markdown.
+
+### E4. Backblaze B2
+
+- **Fungsi dalam Jalora:** object storage S3-compatible murah untuk backup,
+  arsip paket knowledge, dan replika Litestream/rclone.
+- **Titik pasang:** backup terjadwal, arsip promosi, disaster recovery.
+- **Batas:** egress gratis bersyarat sampai 3x rata-rata storage; object
+  storage bukan database dan tidak menyelesaikan konflik. Kunci aplikasi
+  harus ber-scope bucket dan Object Lock dipakai untuk arsip penting.
+- **Model:** SaaS proprietary, S3-compatible.
+- **Harga per 1 Jan 2027:** 10 GB pertama **gratis**; storage
+  **$6,95/TB-bulan**; upload gratis; API standar gratis; egress gratis
+  sampai 3x rata-rata storage lalu **$0,01/GB**; egress ke partner CDN/
+  compute tertentu gratis.
+- **Rekomendasi:** **utama backup arsip murah**, terutama data besar yang
+  jarang dibaca.
+
+### E5. Cloudflare R2
+
+- **Fungsi dalam Jalora:** object storage S3-compatible untuk backup,
+  paket knowledge, dan distribusi artefak dengan egress gratis; cocok bila
+  user sudah di Cloudflare.
+- **Titik pasang:** backup, arsip, distribusi paket, replika Litestream.
+- **Batas:** harga storage per GB lebih tinggi dari B2 dan operasi
+  dihitung; free tier hanya storage Standard. Tetap bukan sumber kebenaran
+  transaksional.
+- **Model:** SaaS proprietary, S3-compatible.
+- **Harga per 1 Jan 2027:** free tier bulanan **10 GB-month Standard,
+  1 juta Class A, 10 juta Class B, egress gratis**. Untuk subscription
+  baru mulai 1 Jan 2027 storage Standard **$0,0185/GB-bulan** (subscription
+  lama $0,015 sampai 15 Mar 2027); Class A **$4,50/juta**, Class B
+  **$0,36/juta**; Infrequent Access **$0,01/GB-bulan** plus retrieval
+  **$0,01/GB**; egress internet gratis.
+- **Rekomendasi:** **utama backup/distribusi bila egress dan ekosistem
+  Cloudflare penting**; B2 lebih murah untuk arsip besar.
+
+Sumber resmi: https://developers.cloudflare.com:2053/r2/pricing dan
+https://r2-calculator.cloudflare.com/
+
+---
+
+## Tabel pembanding ringkas
+
+| Kandidat | Kategori | Model | Harga awal publik | Peran Jalora | Putusan |
+|---|---|---|---:|---|---|
+| Gitleaks | Secret scanner | MIT lokal | $0 | Gerbang Git/file | Utama |
+| TruffleHog | Secret scanner | AGPL + Enterprise | $0 / custom | Audit + verifikasi live | Opsi |
+| detect-secrets | Secret scanner | Apache-2.0 lokal | $0 | Baseline brownfield | Opsi |
+| GitHub Secret Protection | Secret scanner | SaaS | $0 publik; $19/committer privat | Lapisan host GitHub | Utama bila GitHub |
+| OPA | Policy | Apache-2.0 self-host | $0 | Policy kompleks | Utama kompleks |
+| Cedar | Policy | Apache-2.0 library | $0 | Otorisasi workspace/mandat | Utama |
+| Casbin | Policy | Apache-2.0 library | $0 | RBAC in-process | Opsi |
+| Langfuse | Eval/observability | MIT core + SaaS | $0 Hobby/self-host; $29 Core | Trace/eval transfer | Utama |
+| LangSmith | Eval/observability | SaaS | $0 Developer; $39/seat Plus | Trace/eval LangChain | Opsi |
+| Sentry | Error monitoring | SaaS freemium | $0 Developer; $29 Team | Error/cron tooling | Opsi |
+| PostHog | Analytics/flags | MIT core + SaaS | $0 free tier | Adopsi/rollout hosted | Nanti |
+| E2B | Sandbox | SaaS | $0 + kredit $100; Pro $150 | Eksekusi kode tak tepercaya | Utama hosted |
+| Modal | Sandbox/compute | SaaS | $0 + kredit $30/bln; Team $250 | Sandbox/GPU | Opsi |
+| Daytona | Sandbox | SaaS proprietary | $0 + kredit s.d. $200; Team $250 | Sandbox hosted | Opsi hati-hati |
+| Syncthing | Sync | MPL-2.0 P2P | $0 | Sync folder antar perangkat | Utama lokal |
+| rclone | Backup/transfer | MIT lokal | $0 | Backup terenkripsi/migrasi | Utama |
+| Litestream | Replikasi SQLite | Apache-2.0 self-host | $0 | PITR SQLite | Utama bila SQLite |
+| Backblaze B2 | Object storage | SaaS | 10 GB gratis; $6,95/TB-bln | Arsip backup murah | Utama arsip |
+| Cloudflare R2 | Object storage | SaaS | 10 GB-month gratis; $0,0185/GB-bln baru | Backup/distribusi egress gratis | Utama Cloudflare |
+
+## Rekomendasi paket minimum
+
+### Paket minimum instalasi dasar — target $0
+
+1. **Gitleaks** sebagai scanner deterministik di onboarding, tulis/promosi
+   jalur file, dan CI.
+2. **GitHub secret scanning/push protection** bila repo GitHub, tanpa
+   menganggapnya pengganti scanner lokal.
+3. **Policy deklaratif Jalora** untuk mandat sederhana; **Cedar** sebagai
+   jalur upgrade otorisasi, **OPA** hanya bila policy benar-benar kompleks.
+4. **Audit log lokal append-only sebatas kemampuan backend**, dengan label
+   jujur bila backend tidak tahan manipulasi.
+5. **Backup terpisah**: Git history untuk folder, atau rclone terenkripsi
+   ke R2/B2 free tier; uji restore saat onboarding dan berkala.
+6. **Tanpa observability eksternal default.** Eval vertical slice dicatat
+   lokal terstruktur lebih dulu agar data user tidak keluar tanpa kebutuhan.
+
+### Paket aktivasi terhubung
+
+Tambahkan sesuai backend: RLS/role per agent di Supabase/Postgres atau ACL
+OS untuk folder; Syncthing untuk folder antar perangkat; Litestream hanya
+untuk SQLite; Langfuse Hobby/self-host untuk trace/eval dengan masking;
+Sentry Developer hanya untuk tooling yang berjalan terus.
+
+### Paket eksekusi berisiko
+
+Tambahkan E2B sebagai sandbox hosted default, token sekali pakai ber-scope
+sempit, budget cap, dan larangan membawa kredensial hub penuh ke sandbox.
+Modal hanya untuk GPU/ekosistem Modal; Daytona hanya setelah verifikasi
+versi/harga dan menerima lock-in SaaS.
+
+### Yang sengaja tidak direkomendasikan sebagai default
+
+- TruffleHog Enterprise, LangSmith Plus, PostHog berbayar, dan GitHub
+  Secret Protection privat sebelum kebutuhan terbukti.
+- Self-host PostHog/Sentry/Langfuse produksi untuk user non-teknis hanya
+  demi label open source; beban operasinya nyata.
+- Sync dua arah sebagai mekanisme konsistensi knowledge. Konsistensi datang
+  dari jalur tulis otoritatif, versi/idempotency, dan conflict state;
+  Syncthing/rclone hanya memindahkan file.
+
+## PR verifikasi saat blueprint/aktivasi
+
+1. Uji Gitleaks pada kandidat knowledge non-Git lewat staging dan ukur
+   false positive pada Bahasa Indonesia/kode.
+2. Putuskan Cedar vs OPA lewat prototipe policy mandat yang sama dan uji
+   negatif teknis.
+3. Verifikasi harga/ketersediaan E2B, Daytona, R2, dan B2 di akun/wilayah
+   user sebelum resep aktivasi diterbitkan.
+4. Uji restore backup dan rollback paket; backup yang belum direstore
+   tidak dihitung sebagai backup.
+5. Tetapkan skema redaksi trace sebelum Langfuse/Sentry/PostHog diaktifkan.

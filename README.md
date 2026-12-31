@@ -17,13 +17,19 @@ accounts, or decisions.
 ## Read this first
 
 - [`REVIEW.md`](REVIEW.md) — one combined file: the review package plus all
-  design documents 01–15, audit responses 17–19, the platform capability matrix 20, and the index. Attach this single file to an
+  the repo map (24), design documents 01–15, audit responses and research 17–23, the tools activation catalog detail (22a–22d), and the index. Attach this single file to an
   agent/model to test the design, or read it end to end.
+- [`docs/design/24-peta-repo-bahan-blueprint.md`](docs/design/24-peta-repo-bahan-blueprint.md)
+  — repo map, reading order, locked decisions, and what a blueprint built
+  from this material must produce.
 - [`docs/design/16-paket-uji-agent-luar.md`](docs/design/16-paket-uji-agent-luar.md)
   — concept, context, direction, and the ready-to-use review prompt
   (Bahasa Indonesia).
 - [`docs/design/15-garis-besar-sintesis.md`](docs/design/15-garis-besar-sintesis.md)
   — the whole design in one synthesis.
+
+Raw audit reports live in `docs/audit/`; tools research detail lives in
+`docs/research/tools/`. Revision: audit-revisi-2027-01-01.
 
 Design documents are currently written in Bahasa Indonesia; an English
 edition follows with the level 1 build.

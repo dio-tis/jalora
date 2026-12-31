@@ -184,3 +184,21 @@ tangan, bukan karena dokumentasi vendor menyebut fiturnya ada.
    setiap prompt gagal, seberapa pun lengkapnya.
 5. Hasil uji ini masuk blueprint sebagai tabel adapter dan label, sebelum
    blueprint diuji ulang antar-AI dan sebelum build apa pun.
+
+## Koreksi audit revisi ChatGPT (1 Jan 2027)
+
+- Baris Muse berstatus **provisional/unverified** sampai capability
+  matrix-nya diuji tangan pada vertical slice; label terhubung penuh belum
+  dipakai sebagai status sekarang.
+- Custom MCP ChatGPT menurut audit terbatas Business dan Enterprise/Edu di
+  web; jangan jadikan jalur default akun personal. Scheduled Tasks tidak
+  otomatis membaca file Project. Baris ChatGPT web dan desktop dipisah.
+- Label default Gemini web untuk instalasi di Indonesia adalah **snapshot
+  terkelola/manual**; custom MCP hanya bila syarat wilayah, akun, bahasa,
+  History, dan akses terbukti terpenuhi. Skill tersedia lintas chat dan
+  diterapkan ketika relevan, bukan jaminan termuat di setiap prompt.
+- Sumber OpenClaw diganti/dilengkapi dokumentasi resmi docs.openclaw.ai saat
+  adapter dibangun; workspace OpenClaw adalah working directory, bukan
+  otomatis sandbox keamanan.
+- Setiap sel matriks final menyimpan bukti: sumber resmi, tanggal
+  verifikasi, akun/paket/wilayah, cara uji, hasil, dan label jaminan.
