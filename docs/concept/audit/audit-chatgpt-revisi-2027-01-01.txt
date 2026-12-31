@@ -1,0 +1,461 @@
+# **Audit ulang Jalora — revisi audit**
+
+**Putusan sementara: revisi ini memperbaiki desain secara substansial.** Sanggahan terpenting dari audit pertama sudah diakui dan dijawab dengan batas yang jauh lebih operasional. Saya tidak lagi melihat lompatan konsep sederhana dari “install” langsung ke “hub bersama lintas platform”.
+
+Perubahan utamanya jelas: backend fisik dipilih user, yang diseragamkan adalah kontrak logis; instalasi dipisahkan dari koneksi dan aktivasi; fitur hanya dinyatakan aktif setelah tes koneksi; tingkat 2 tidak menjanjikan sinkronisasi live universal; dan keamanan dibagi menjadi install-time, runtime hard enforcement, serta prompt-only advisory.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+Namun, **kontrak logis yang sama belum otomatis berarti semua backend punya jaminan operasi yang sama**. Itu celah desain berikutnya yang paling penting. Selain itu, matriks ChatGPT dan Gemini sudah lebih berhati-hati, tetapi beberapa klaimnya masih perlu dipersempit menurut paket, negara, dan mekanisme aktual. Dan ada satu masalah konsistensi publik: `REVIEW.md` di repo resmi masih merupakan paket lama, meskipun dokumen revisi baru sudah ada di `docs/design/`.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+2
+
+
+
+## **1. Pemahaman Jalora versi revisi**
+
+**[Lampiran]** Jalora sekarang lebih tepat dipahami sebagai *composition layer* di atas ekosistem agent yang sudah ada. Ia tidak menyediakan seluruh infrastrukturnya sendiri. Ia menyatukan standar, backend, konektor, skill, dan mekanisme governance ke dalam satu tata kerja yang kontraknya dimiliki user.
+
+Tiga hal yang paling penting dari revisi:
+
+**Backend fisik milik user, kontrak logis milik Jalora.**
+
+Backend yang bisa dipilih antara lain:
+
+- Native memory/platform, untuk penggunaan satu platform.
+- Folder/Git privat, untuk portabilitas dan versioning.
+- Notion atau Drive, untuk memanfaatkan tempat kerja yang sudah dimiliki.
+- Supabase/Postgres, untuk query, relasi, skala, dan RLS.
+- Memory/knowledge engine sebagai indeks atau lapisan pencarian.
+
+Backend bisa dikombinasikan, tetapi harus ada satu sumber kebenaran logis. Skema, ID, versi, provenance, status, aturan konflik, approval, dan layout HOT/WARM/COLD harus tetap seragam.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+**Install tidak sama dengan aktivasi.**
+
+Alurnya sekarang jelas:
+
+1. Install kerangka Jalora.
+2. User memilih backend dan tools penghubung.
+3. Agent menyiapkan akun, login, izin, dan konektor sesuai pilihan.
+4. Jalur diuji: baca, tulis dan baca ulang, versi, izin, konflik.
+5. Onboarding dan konsolidasi berjalan di atas backend yang sudah terkoneksi.
+6. Fitur aktif hanya sebatas yang lulus verifikasi. Sisanya dilabeli belum aktif atau di-skip.
+
+Dengan demikian, memilih Supabase atau Notion dan menghubungkannya melalui gateway MCP tetap termasuk aktivasi tingkat 2, bukan otomatis tingkat 3.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+**Tiga tingkat dan batas keamanan sekarang tidak rancu secara konsep.**
+
+| Tingkat                    | Arti                                                                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1 — See                    | Repo menjelaskan dirinya dan batasnya tanpa instalasi.                                                                      |
+| 2 — Install dan terkoneksi | Cara kerja terpasang; backend/tools pilihan user terhubung dan diverifikasi. Tidak menjanjikan sinkronisasi live universal. |
+| 3 — Connect live penuh     | Sambungan Jalora yang lebih lengkap, termasuk server hub, autentikasi per instance agent, dan operasi persisten.            |
+
+jalora-paket-uji-lengkap (1).md
+
+Keamanan dibagi menjadi tiga kelas:
+
+- `install-time policy`: mengatur paket apa yang boleh dipasang.
+- `runtime hard enforcement`: ACL, sandbox, RLS, wrapper, atau tool allowlist yang secara teknis bisa menolak operasi.
+- `prompt-only advisory`: instruksi model, bukan isolasi keamanan.
+
+Mode operasionalnya juga dibatasi menjadi background, session-start, dan manual. Doctor harus menyatakan mode, kesegaran, dan kelas jaminan sebenarnya, bukan mengklaim sistem selalu aktif.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+**[Analisis]** Ini perbaikan konseptual yang penting. Jalora tidak lagi mengatakan bahwa semua agent selalu memiliki kemampuan identik. Janji sekarang bersyarat pada jalur koneksi dan kemampuan yang terbukti.
+
+## **2. Audit atas sanggahan sebelumnya**
+
+Saya menggunakan tabel jawaban pada paket revisi §11 sebagai daftar sanggahan. Status di bawah menilai apakah jawaban itu menutup masalah secara desain, bukan menganggap implementasi sudah berhasil.
+
+| Sanggahan audit sebelumnya                                     | Status                                            | Bukti dan yang masih kurang                                                                                                                                            |
+| -------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hub tingkat 2 tidak punya data-plane yang jelas                | **Tertutup pada desain**                          | Backend pilihan user, kontrak logis kanonis, dan gerbang koneksi sekarang eksplisit. Yang belum ada adalah resep implementasi dan bukti transfer nyata.                |
+| Contoh Muse–ChatGPT langsung terhubung tidak jujur             | **Tertutup sebagian**                             | Snapshot manual dibedakan dari konektor. Namun matriks belum cukup spesifik terhadap paket dan batas akun ChatGPT/Gemini.                                              |
+| Policy bukan enforcement                                       | **Tertutup pada desain**                          | Tiga kelas jaminan, uji negatif teknis, dan batas APM sudah dijelaskan. Belum ada hasil uji enforcement adapter pertama.                                               |
+| Fitur core bergantung platform yang tidak selalu hidup         | **Tertutup pada desain**                          | Background/session-start/manual dan informasi kesegaran sudah diwajibkan. Belum dibuktikan pada Muse.                                                                  |
+| Fleksibilitas backend bertabrakan dengan tooling deterministik | **Tertutup sebagian**                             | Kontrak logis kanonis dipisahkan dari backend fisik. Belum ada definisi lengkap mengenai kemampuan operasi yang wajib didukung tiap backend.                           |
+| Meta-tugas membebani konteks dan user non-teknis               | **Tertutup sebagian**                             | HOT/WARM/COLD dan modul opsional sudah menjawab arahnya. Mekanisme pemuatan HOT di web AI UI dan pengukuran token masih belum terbukti.                                |
+| Kontrak mesin hanya berupa daftar nama schema                  | **Tertutup sebagian**                             | Sekarang persyaratan field, tipe, ID, versi, kompatibilitas, contoh valid/tidak valid, dan conformance test disebut eksplisit. Schema sebenarnya belum ada.            |
+| Platform pertama tidak ditetapkan                              | **Tertutup pada keputusan**                       | Muse sudah ditetapkan. Capability matrix-nya masih harus diverifikasi tangan.                                                                                          |
+| Secret filtering bergantung pada instruksi LLM                 | **Tertutup sebagian**                             | Scanner deterministik diwajibkan. Pilihan scanner, konfigurasi, cakupan, dan pengujian belum dilakukan.                                                                |
+| Prior art sudah matang dan pembeda Jalora tipis                | **Tertutup sebagai klaim desain**                 | Jalora menerima bahwa komponen dasarnya bukan penemuan baru. Pembeda governance, brownfield migration, dan composition layer belum terbukti sebagai keunggulan produk. |
+| Status dokumen 15 dan repo tidak jelas                         | **Tertutup pada dokumen, belum pada repo publik** | Lampiran sekarang menyatakan bahan uji konsep menuju blueprint. Namun `README.md` dan `REVIEW.md` publik masih menggambarkan model lama.                               |
+
+jalora-paket-uji-lengkap (1).md
+
+Dua pembedaan penting:
+
+- Policy/enforcement dan mode operasional tidak perlu diperdebatkan ulang sebagai arah desain. Revisi sudah menjawab sanggahannya dengan benar.
+- Schema, scanner, capability matrix, dan vertical slice belum boleh dihitung sebagai bukti hanya karena sudah dicantumkan sebagai kewajiban.
+
+**[Web] Verifikasi prior art:**
+
+- Microsoft APM memang memiliki manifest, lockfile, dan policy organisasi dengan pewarisan *tighten-only*. Dokumentasi resminya jelas menyatakan bahwa APM mengatur apa yang boleh dipasang; runtime tetap menjadi tanggung jawab harness. Ini sesuai dengan koreksi Jalora.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+  microsoft/apm: Agent Package Manager · GitHub+1
+
+- Agent Skills memang memakai progressive disclosure: discovery memuat nama/deskripsi skill, aktivasi memuat `SKILL.md`, dan eksekusi dapat mengambil referensi tambahan. Formatnya bukan jaminan bahwa setiap platform memuat seluruh konteks Jalora di setiap prompt.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+  GitHub+1
+
+- Hermes memang membatasi memory bawaan dan memisahkannya per agent. Memory dimuat sebagai snapshot saat sesi dimulai; untuk memory bersama lintas agent, dokumentasi menyarankan external memory provider.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+  GitHub+1
+
+
+
+Dengan demikian, keputusan Jalora untuk tidak mengklaim menemukan memory hub, skill portabel, atau package manager baru adalah keputusan yang tepat.
+
+## **3. Celah fatal baru yang saya temukan**
+
+Ada dua celah desain baru yang lebih penting daripada menambah fitur. Satu masalah konsistensi repo publik juga masih belum ditutup.
+
+### **A. Kontrak logis kanonis belum menjamin kesetaraan perilaku backend**
+
+Prioritas tertinggi
+
+**[Lampiran]** Jalora mengunci kontrak logis yang sama untuk Git, Notion, Drive, Supabase/Postgres, native platform, dan memory engine. Dokumen juga mengakui bahwa kemampuan versi dan konflik Notion/Drive lebih terbatas dibanding Git atau database.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+**[Analisis]** Masalah yang tersisa bukan lagi di mana hub berada. Masalahnya adalah apakah setiap backend mampu menjalankan semantik kontrak yang sama.
+
+Contoh: dua agent menulis knowledge yang sama pada waktu hampir bersamaan.
+
+Tes baca, tulis, versi, izin, dan konflik belum otomatis menjawab:
+
+- Apakah update dilakukan secara atomik?
+- Apakah ada conditional write atau compare-and-swap?
+- Bagaimana menangani dua penulis yang bersamaan?
+- Bagaimana mencegah operasi retry membuat duplikasi?
+- Apakah pembacaan berikutnya menjamin melihat versi terbaru?
+- Bagaimana kursor inbox dan tanda terima tetap konsisten setelah kegagalan sebagian?
+
+Drive, Notion, Git, dan Postgres tidak boleh diasumsikan memiliki jaminan transaksi maupun konkurensi yang setara.
+
+**Dampak:** Dua backend bisa sama-sama lulus tes koneksi dasar tetapi menghasilkan perilaku yang berbeda. Akibatnya, rollback, promosi knowledge, dan pencegahan konflik dapat berbeda walaupun skemanya sama.
+
+**Usulan:** Buat `backend capability profile` yang menjadi bagian kontrak adapter. Setiap backend harus mengumumkan kemampuan operasi seperti atomic write, concurrency control, version history, query/filter, permission granularity, idempotency, dan recovery.
+
+Fitur yang membutuhkan kemampuan yang tidak dimiliki backend harus dinonaktifkan atau turun label. Jangan berusaha membuat semua backend seolah-olah setara.
+
+### **B. Koneksi tidak menjamin agent benar-benar membaca hub pada setiap tugas**
+
+Prioritas tertinggi
+
+**[Lampiran]** Jalora ingin HOT selalu tersedia, WARM dimuat saat relevan, dan COLD dibuka sesuai kebutuhan. Progressive disclosure Agent Skills dijadikan fondasi.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+**[Web]** Spesifikasi Agent Skills menyatakan bahwa metadata skill ditemukan ketika startup, tetapi isi skill baru dimuat ketika tugas cocok. Gemini juga menyebut skill diterapkan otomatis ketika dianggap relevan.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+Custom MCP ChatGPT memiliki persoalan berbeda: aplikasi dipilih untuk pesan tertentu, bukan otomatis menjadi bagian dari setiap pesan; untuk data baru, aplikasi harus dipanggil kembali.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://help.openai.com\&sz=32)
+
+OpenAI Help Center+1
+
+
+
+**[Analisis]** Artinya, tiga hal harus dibedakan:
+
+1. Agent tahu bahwa skill Jalora tersedia.
+2. Agent punya instruksi HOT yang benar-benar termuat.
+3. Agent mengambil data terbaru dari backend kanonis ketika tugas membutuhkannya.
+
+Ketiganya bukan kejadian yang sama.
+
+Koneksi MCP yang berhasil tidak menjamin agent akan memanggil tool. Skill yang terpasang tidak menjamin isinya selalu masuk konteks. File Project yang tersedia tidak menjamin setiap permintaan membaca file tersebut.
+
+**Dampak:** Jalora bisa terlihat terkoneksi, tetapi agent tetap bekerja dengan konteks lama atau tidak memakai knowledge yang seharusnya relevan.
+
+**Usulan:** Blueprint harus mendefinisikan mekanisme bootstrap per platform, bukan satu janji global. Untuk setiap adapter, tentukan bagian HOT yang benar-benar selalu termuat, kondisi pemanggilan hub, kapan refresh dilakukan, dan apa yang terjadi jika tool gagal atau tidak dipanggil.
+
+Uji minimalnya bukan hanya satu tugas yang berhasil. Uji beberapa jenis tugas, sesi baru, sesi lama, dan perubahan hub di antara dua sesi.
+
+### **C. Repo publik belum konsisten dengan revisi yang diuji**
+
+Penghambat tingkat 1
+
+**[Web]** Saya membuka repo resmi, bukan sekadar mengandalkan lampiran.
+
+Root `README.md` masih menyatakan tingkat 2 sebagai install tanpa akun/server, lalu tingkat 3 sebagai koneksi hidup ke hub. `REVIEW.md` masih berisi paket lama sebanyak 1.934 baris dan menyatakan bahwa isinya adalah paket uji 16 beserta diskusi 01–15 versi sebelumnya.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+Sementara itu, `docs/design/16-paket-uji-agent-luar.md` publik sudah memuat revisi baru, dan `docs/design/01` juga sudah memuat rumusan janji revisi. Dokumen 20 terbaru pun tersedia di repo.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+2
+
+
+
+**Dampak:** Ada dua sumber cerita berbeda tentang apa itu tingkat 2. Ini langsung merusak tujuan tingkat 1: agent asing yang mengikuti pintu masuk README dan REVIEW bisa menjelaskan model lama.
+
+**Usulan:** Sinkronkan tiga titik sekaligus: README root, REVIEW gabungan, dan index. Tambahkan versi/revision ID yang sama pada paket uji dan seluruh dokumen. Jangan biarkan file tunggal yang paling mudah dilampirkan menjadi file yang paling ketinggalan.
+
+## **4. Apakah matriks dan label platform sudah jujur?**
+
+**Putusan: prinsipnya sudah jujur, tetapi matriksnya belum sepenuhnya akurat dan belum terverifikasi.** Dokumen 20 menyatakan dirinya sebagai peta awal, mengakui perubahan kemampuan berdasarkan akun/wilayah/paket, dan mensyaratkan verifikasi tangan sebelum label dinaikkan. Itu benar.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+Namun, untuk ChatGPT dan Gemini ada koreksi yang harus masuk sebelum blueprint.
+
+### **ChatGPT web**
+
+Label konektor perlu dibatasi
+
+| Kemampuan        | Hasil verifikasi resmi                                                                                          | Dampak untuk Jalora                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Projects         | Menyediakan chat, file, dan instruksi proyek. Tersedia untuk pengguna yang masuk, dengan batas paket/workspace. | Baik untuk snapshot terkelola dan instruksi dalam lingkup Project.     |
+| Custom MCP       | Koneksi custom MCP dan dukungan penuh MCP tersedia untuk Business dan Enterprise/Edu di web.                    | Jangan menjadikan ini jalur default untuk akun personal Free/Plus/Pro. |
+| Scheduled Tasks  | Tersedia pada paket/akun yang memenuhi syarat.                                                                  | Tidak otomatis dapat membaca file Project.                             |
+| Filesystem lokal | Tidak tersedia sebagai filesystem persisten pada ChatGPT web.                                                   | Jangan menyamakan web dengan desktop/CLI agent.                        |
+
+Sumber resmi menyebutkan bahwa Projects menyatukan chat, file, dan instruksi. Namun Scheduled Task yang dibuat di sebuah Project tidak dapat membaca file yang diunggah atau disimpan di Project tersebut.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://help.openai.com\&sz=32)
+
+OpenAI Help Center+1
+
+
+
+Custom MCP juga dibatasi ke Business dan Enterprise/Edu. Apps yang dipilih hanya berlaku pada pesan ketika dipilih; untuk mengambil data baru pada follow-up, aplikasi harus dipanggil kembali.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://help.openai.com\&sz=32)
+
+OpenAI Help Center+1
+
+
+
+**Kesimpulan ChatGPT:**
+
+- Project + instruksi + file saja: **snapshot terkelola**.
+- Custom MCP ke backend user, setelah diuji baca/tulis: **terhubung lewat konektor**.
+- Scheduled Tasks tidak boleh diasumsikan dapat membaca file Project. Perlu jalur data eksternal yang memang dapat dijangkau task dan diuji tersendiri.
+- Pisahkan baris ChatGPT web dan ChatGPT desktop dalam matriks. Saat ini keduanya tercampur pada kolom filesystem.
+
+Label “terhubung lewat konektor” tetap masuk akal untuk akun yang memenuhi syarat, tetapi jangan disalahartikan sebagai sinkronisasi otomatis atau pemanggilan hub pada setiap pesan.
+
+### **Gemini web**
+
+Custom MCP tidak tersedia secara universal
+
+Gemini Skills adalah kemampuan nyata. Dokumentasi resmi menyebut skill dapat dipakai lintas chat dan task, dikenali otomatis ketika relevan, serta dibuat dengan mengunggah `SKILL.md` dan file referensi.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+Gemini Apps Help+1
+
+
+
+Tetapi ada pemisahan penting:
+
+| Kemampuan                 | Batas resmi                                                                                       | Dampak                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Skills                    | Gemini web/mobile/Mac, pengguna 18+; diterapkan otomatis ketika relevan.                          | Dapat mendukung snapshot terkelola.                                      |
+| Custom Connected Apps/MCP | Harus berusia 18+, berada di AS, memakai akun Google personal, History aktif, dan bahasa Inggris. | Tidak boleh dijanjikan untuk pengguna di Indonesia.                      |
+| Connected Apps bawaan     | Bergantung pada History dan akses layanan.                                                        | Tidak sama dengan kemampuan menghubungkan arbitrary MCP server.          |
+| Scheduled Tasks           | Tersedia di banyak wilayah dengan syarat akun/paket tertentu.                                     | Scheduler bukan otomatis berarti agent memiliki akses ke backend Jalora. |
+
+Dokumentasi Google secara eksplisit menyebut custom Connected Apps hanya tersedia bagi pengguna yang berada di AS, memakai akun personal, History aktif, dan bahasa Inggris. Jadi untuk instalasi dari Indonesia, jalur custom MCP tersebut saat ini tidak tersedia menurut dokumentasi.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+Gemini Apps Help+1
+
+
+
+Selain itu, Skills dapat tetap berjalan ketika Keep Activity mati, tetapi fitur yang memerlukan Connected Apps tidak tersedia. Skrip skill Gemini juga tidak boleh dianggap sebagai pengganti konektor karena skripnya tidak dapat melakukan aksi atau request ke situs eksternal.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+Gemini Apps Help+1
+
+
+
+**Kesimpulan Gemini:**
+
+- Skill + file knowledge: **snapshot terkelola**, bukan hub bersama.
+- Custom MCP: baru bisa menjadi **terhubung lewat konektor** jika syarat wilayah, akun, bahasa, History, dan akses benar-benar terpenuhi.
+- Bagi instalasi di Indonesia, label default yang jujur adalah snapshot terkelola/manual, kecuali ada jalur konektor alternatif yang terbukti.
+
+Frasa dalam matriks “Gem/Skill + file, peta terbawa di setiap chat” juga sebaiknya dipersempit menjadi “tersedia lintas chat dan diterapkan ketika relevan”. Dokumentasi Google tidak menjanjikan bahwa isi skill selalu dimuat pada setiap prompt.
+
+### **Muse, Hermes, dan OpenClaw**
+
+Ada dua koreksi riset tambahan:
+
+- **Muse:** baris matriks memberi tanda tersedia pada hampir semua kapabilitas, sementara narasinya menyebut verifikasi tangan baru dilakukan pada vertical slice. Label “terhubung penuh” sebaiknya belum dipakai sebagai status sekarang. Beri label `provisional/unverified` hingga tes selesai.
+
+- **Hermes:** angka kapasitas memory dan sifat per-agent memang terkonfirmasi dokumentasi resmi. Memory adalah snapshot saat session-start; dua proses tidak dianjurkan berbagi Hermes home yang sama. Untuk berbagi knowledge, gunakan external memory provider.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+  GitHub+1
+
+- **OpenClaw:** riset 20 memakai sumber komunitas `clawdocs.org`, padahal dokumentasi resmi OpenClaw sekarang menjelaskan workspace, memory, multi-agent, dan sandboxing. Ini sebaiknya diganti dengan sumber resmi. Yang penting, workspace OpenClaw adalah working directory, bukan otomatis sandbox keamanan.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://docs.openclaw.ai\&sz=32)
+
+  OpenClaw+2
+
+
+
+**Penilaian matriks keseluruhan:** arsitekturnya sudah benar, tetapi simbol ●/◐ belum boleh dianggap hasil uji. Baris Muse, Hermes, OpenClaw, Claude Code, ChatGPT, dan Gemini harus menyimpan bukti per sel: sumber resmi, tanggal verifikasi, akun/paket/region, cara menguji, hasil, dan label jaminannya.
+
+## **5. Tiga hal yang masih wajib dibereskan sebelum blueprint disahkan**
+
+Menurut saya, cukup tiga paket pekerjaan berikut. Tidak perlu membuka kembali diskusi konseptual dari nol.
+
+### **1. Backend contract dan capability profile**
+
+Blueprint harus menjelaskan:
+
+- Schema JSON/YAML definitif untuk entitas inti.
+- ID, versi, status, provenance, aturan migrasi, dan kompatibilitas.
+- Semantik operasi: atomicity, concurrency, idempotency, konflik, version history, query, dan recovery.
+- Capability profile untuk minimal satu backend referensi dan pemetaan kemampuan backend alternatif.
+- Aturan fitur apa yang dinonaktifkan ketika backend tidak mendukung operasi yang dibutuhkan.
+
+Saya sarankan vertical slice memakai satu backend konkret terlebih dahulu. Supabase sudah disebut sebagai pilihan untuk hub Dio, tetapi itu tetap perlu dinyatakan sebagai pilihan referensi, bukan rekomendasi universal.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+### **2. Capability matrix berbasis pengujian nyata**
+
+Prioritaskan Muse, lalu uji khusus ChatGPT dan Gemini.
+
+Masing-masing adapter perlu menjawab:
+
+- HOT apa yang benar-benar selalu termuat?
+- Skill apa yang hanya ditemukan dan baru aktif ketika relevan?
+- Kapan agent harus membaca hub?
+- Apakah konektor benar-benar dapat membaca dan menulis?
+- Siapa yang menjalankan jadwal?
+- Apakah task background dapat membaca storage yang sama?
+- Apa yang terjadi saat akun, paket, wilayah, atau izin berubah?
+- Bagaimana doctor membuktikan label yang diberikan?
+
+Matriks ini harus per instalasi dan akun, bukan sekadar per merek. Hasil uji aktual harus mengalahkan asumsi dokumentasi vendor.
+
+### **3. Threat model dan jalur kredensial yang bisa diuji**
+
+Threat model sudah dicantumkan, tetapi blueprint perlu mengubahnya menjadi kontrol yang spesifik:
+
+- Pilihan scanner, konfigurasi, dataset uji positif/negatif, dan prosedur pengecualian.
+- Pemisahan secret detection dengan klasifikasi informasi sensitif/PII. Dokumen sudah mengakui scanner tidak menjamin deteksi data sensitif dalam bahasa bebas; jangan menyatukan keduanya menjadi satu jaminan.
+- Cara menyimpan token OAuth/API, menghindari service credential dengan hak terlalu luas, dan membuat identitas per agent.
+- Scope gateway MCP, revoke per agent, dan bukti bahwa satu kredensial yang dicabut tidak mematikan agent lain.
+- Batas audit append-only dan prosedur recovery.
+
+
+
+jalora-paket-uji-lengkap (1).md
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+## **6. Skor kesiapan tingkat 1 dan 2**
+
+Skor berikut menilai kesiapan desain dalam lampiran untuk dibawa ke build, bukan fitur yang sudah berhasil diimplementasikan.
+
+**Tingkat 1 — See**
+
+# **7/10**
+
+Sebelumnya 6/10 · naik 1 poin
+
+Konsep, batas, tingkat, security class, struktur repo, dan kriteria uji sekarang lebih lengkap. Penghambat utamanya adalah ketidaksinkronan README/REVIEW publik dengan revisi terbaru dan belum adanya manifest/schema yang benar-benar tervalidasi.
+
+**Tingkat 2 — Install dan terkoneksi**
+
+# **4.5/10**
+
+Sebelumnya 3/10 · naik 1,5 poin
+
+Data-plane, backend pilihan, gerbang aktivasi, kelas keamanan, dan vertical slice sekarang didefinisikan. Tetapi schema, backend capability profiles, capability matrix terverifikasi, scanner, resep konektor, dan bukti transfer masih belum tersedia.
+
+**Alasan kenaikan:** revisi ini menutup kekurangan penjelasan desain yang sebelumnya membuat tingkat 2 tampak seperti lompatan tanpa data-plane. Saya tidak menaikkan skor lebih jauh karena hampir semua bukti teknis yang menentukan tetap berada di daftar pekerjaan berikutnya.
+
+Catatan: angka di atas adalah kesiapan desain pada lampiran. Kondisi repo publik belum lulus tingkat 1 selama `README.md` dan `REVIEW.md` masih membawa model lama.
+
+## **7. Apakah sudah cukup matang untuk blueprint?**
+
+**Ya, cukup matang untuk mulai menyusun blueprint. Belum cukup matang untuk mengesahkan blueprint final atau memulai build.**
+
+Saya tidak menyarankan menambah banyak putaran diskusi konsep lagi. Revisi ini sudah menjawab cukup banyak pertanyaan arah: backend pilihan user, batas tingkat 2/3, gerbang aktivasi, keamanan, mode operasional, dan prior art.
+
+Blueprint berikutnya sebaiknya bukan rangkuman ulang. Ia harus menghasilkan artefak yang bisa diperiksa:
+
+| Bagian blueprint | Hasil yang wajib terlihat                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| Arsitektur       | Komponen, alur data, trust boundary, dan hubungan agent–backend–gateway.                             |
+| Kontrak mesin    | Manifest, seluruh schema, ID, versi, migration, compatibility, contoh valid/tidak valid.             |
+| Backend          | Capability profiles, resep setup, koneksi, konflik, ekspor/impor, dan batas fitur per backend.       |
+| Adapter          | Capability matrix, mekanisme bootstrap HOT, pemanggilan hub, jadwal, izin, label keamanan.           |
+| Keamanan         | Threat model, credential model, scanner, enforcement, revoke, audit, dan uji negatif.                |
+| UX               | State machine onboarding, skip, gagal koneksi, retry, resume, doctor, dan pemahaman user non-teknis. |
+| Pengujian        | Conformance suite, vertical slice dua agent, rollback, beban konteks, dan kriteria gagal.            |
+
+Dua catatan terakhir yang tidak boleh hilang:
+
+1. **Sinkronkan repo publik dengan revisi yang sedang diuji** sebelum meminta agent lain menilai tingkat 1 lagi.
+2. **Jangan menganggap label platform sebagai status produk** sebelum bukti uji per kemampuan tersedia.
+
+Roadmap revisi sendiri sudah benar menempatkan blueprint sebelum build dan vertical slice sebelum perluasan skill/adapter. Build tetap menunggu persetujuan eksplisit Dio.&#x20;
+
+jalora-paket-uji-lengkap (1).md
+
+
+
+**Kesimpulan saya:** revisi ini sudah layak menjadi dasar blueprint, dan sanggahan lama yang paling mendasar sudah ditangani pada tingkat desain. Masalah yang tersisa sekarang lebih spesifik: semantik operasional backend, cara agent benar-benar memuat dan memanggil hub, verifikasi kemampuan platform, dan konsistensi repo publik. Itu pekerjaan blueprint yang konkret—bukan alasan untuk kembali memutar konsep dari awal.
