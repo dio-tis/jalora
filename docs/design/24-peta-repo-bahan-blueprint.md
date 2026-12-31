@@ -16,6 +16,84 @@ tanpa konteks sebelumnya, bisa:
 3. Menyusun blueprint Jalora dari bahan yang sama, agar blueprint antar-agent
    bisa dibandingkan dan celahnya saling diisi.
 
+## Glosarium
+
+- **Jalora** — framework ini: composition layer open source Apache-2.0 berisi
+  peta, kontrak logis, template, skill, policy, dan resep adapter.
+- **Dio** — Dio Irvan, pemilik dan pengambil keputusan material Jalora.
+- **gatis** — nama asisten/partner kerja Dio yang menyusun bahan ini bersama
+  Dio; bukan komponen produk Jalora.
+- **Muse** — platform agent yang dipakai Dio dan gatis saat ini, ditetapkan
+  sebagai platform target pertama Jalora (provisional/unverified sampai
+  capability matrix-nya diuji tangan).
+- **Hub** — satu sumber kebenaran logis knowledge, workspace, mandat, dan
+  cara kerja milik user, di backend pilihan user.
+- **Backend hub** — tempat fisik hub disimpan: native platform, folder/Git,
+  Notion, Drive, Supabase/Postgres, memory engine, atau kombinasi.
+- **Gerbang aktivasi** — urutan install → pilih backend/tools → setup →
+  verifikasi koneksi → onboarding → fitur aktif sebatas yang terbukti.
+- **HOT/WARM/COLD** — lapisan konteks: HOT tipis yang selalu termuat, WARM
+  dimuat saat relevan, COLD detail on-demand.
+- **Doctor** — pemeriksa keadaan instalasi yang menyatakan label, mode,
+  kesegaran, dan kekurangan dalam bahasa manusia.
+
+## Janji, dengan kualifikasinya
+
+Headline janji Jalora — agent yang terpasang framework, setelah onboarding,
+langsung tahu siapa user-nya, batas kuasanya, cara kerja, dan knowledge
+relevan — berlaku **hanya sebatas bootstrap dan pemanggilan hub yang terbukti
+di platform itu**: skill tersedia tidak sama dengan skill termuat, dan skill
+termuat tidak sama dengan data terbaru terbaca. Blueprint wajib membuktikan
+ketiganya per platform; sebelum bukti itu ada, janji dinyatakan bersyarat,
+bukan mutlak di setiap prompt.
+
+## Padanan label instalasi
+
+Mode bergabung (perjalanan user, file 04) dan label instalasi (status
+doctor) adalah dua taksonomi berbeda dengan padanan resmi:
+
+| Mode bergabung | Label instalasi doctor |
+|---|---|
+| Terhubung ke hub yang sama | Terhubung penuh, atau terhubung lewat konektor bila tanpa filesystem lokal |
+| Ekspor-snapshot manual | Snapshot terkelola bila instruksi/file persisten terbawa; snapshot manual bila dilampirkan per sesi |
+| Tingkat 1 saja | Tingkat 1 saja |
+
+## Kosakata resmi kelas keamanan untuk doctor
+
+Satu kosakata resmi yang dipakai doctor dan jejak adalah tiga kelas
+penegakan: **install-time policy**, **runtime hard enforcement**, dan
+**prompt-only advisory**. Label jaminan lama dipetakan resmi:
+`enforced` = runtime hard enforcement yang terbukti menolak secara teknis;
+`platform-assisted` = enforcement native platform yang belum tentu setara
+runtime hard dan dinyatakan batasnya; `instructional`/advisory =
+prompt-only advisory. Taksonomi sensitivitas data adalah sumbu terpisah dan
+tidak memakai istilah kelas keamanan.
+
+## Batas fungsional tingkat 2 vs tingkat 3
+
+| Fitur | Tingkat 2 terkoneksi | Tingkat 3 live penuh |
+|---|---|---|
+| Baca/tulis satu hub lewat backend/konektor pilihan user | Ya, setelah gerbang aktivasi | Ya |
+| Snapshot/ekspor-impor dan rollback pin manual/semi-manual | Ya | Ya, terotomasi |
+| Auth dan pencabutan kredensial per instance agent terpusat | Tidak dijanjikan | Ya |
+| Inbox pengumuman live push/webhook | Tidak; background/session-start/manual | Ya |
+| Enforcement kewenangan di jalur operasi hub | Sebatas backend/platform | Ya, di operasi hub |
+| Layanan terkelola/multi-tenant | Tidak | Bentuk berbayar yang diputuskan nanti |
+
+Memakai Supabase + gateway MCP tetap tingkat 2 selama fitur kolom tingkat 3
+belum ada; batasnya fungsional, bukan ada/tidaknya server atau database.
+
+## Keputusan pemilik yang masih mengganjal
+
+Satu-satunya keputusan pemilik yang mengganjal blueprint adalah **backend
+referensi vertical slice pertama**, yang masih menunggu keputusan Dio:
+Git privat sebagai record slice pertama (audit/rollback paling mudah
+dibuktikan, Supabase adapter kedua), atau Supabase sebagai slice pertama
+karena itu hub Dio sendiri (Git sebagai sidecar record). Rekomendasi produk
+umum dan pilihan hub pribadi Dio adalah hal berbeda dari keputusan ini dan
+tidak menggantikannya. Penyusun blueprint tidak boleh mengarang pilihan ini;
+ia dinyatakan sebagai asumsi terbuka sampai Dio memutuskan.
+
 ## Peta baca
 
 ### Pintu masuk
@@ -35,10 +113,12 @@ dan belajar; propagasi dan papan pengumuman; kewenangan dan keamanan;
 tingkat 3 kontrak; pembuktian di kita dulu; open source dan publikasi;
 roadmap; sintesis garis besar.
 
-### Paket uji dan audit (16–23)
+### Paket uji dan audit (16–24)
 
 - 16 paket uji agent luar revisi, termasuk prompt pengujian.
 - 17 tanggapan audit ChatGPT pertama; 18 tanggapan audit Gemini pertama.
+  Keduanya **historis**: usulan yang dikoreksi file 19/23 tidak berlaku lagi;
+  keputusan berlaku adalah file 19, 23, dan file ini.
 - 19 sanggahan Dio: arah hub dan tools penghubung sejak awal.
 - 20 riset matriks kapabilitas platform, termasuk koreksi audit revisi.
 - 21 tanggapan audit Gemini atas revisi.

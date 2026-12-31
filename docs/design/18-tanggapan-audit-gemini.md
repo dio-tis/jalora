@@ -4,6 +4,17 @@ Tanggal: 1 Januari 2027 · Status: bahan pembahasan Dio dan gatis sebelum
 revisi file poin dan sebelum build. Sumber: `audit/audit-gemini-2027-01-01.txt`.
 Dibaca bersama `17-tanggapan-audit-chatgpt.md`.
 
+> **STATUS HISTORIS — SUPERSEDED SEBAGIAN (1 Jan 2027).** File ini adalah
+> tanggapan atas audit pertama dan dipertahankan sebagai riwayat. Usulan di
+> dalamnya yang **sudah digantikan** keputusan berlaku di file 19–24 antara
+> lain: hub kanonis fisik folder Git, pernyataan web AI UI tidak bisa ikut
+> tingkat 2, dan status APM v0.x. Keputusan yang mengikat penyusun
+> blueprint adalah file 19 (backend pilihan user + gerbang aktivasi), 20
+> (matriks/label), 22 (katalog tools), 23 (sintesis audit revisi), dan 24
+> (peta bahan blueprint). Temuan audit yang masih berlaku: platform target
+> eksplisit, anti-snowflake, beban meta-tugas, threat model, dan secret
+> scanner deterministik.
+
 ## Penilaian umum
 
 Audit Gemini valid dan sebagian besar bertemu dengan audit ChatGPT pada tiga

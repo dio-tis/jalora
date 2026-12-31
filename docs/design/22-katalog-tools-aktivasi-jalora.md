@@ -26,7 +26,9 @@ sebelum fiturnya dinyatakan aktif.
 
 ### Backend hub dan memory
 
-- Record kanonis Tier A: **GitHub** default (Free $0, Team $4/user/bln),
+- Record kanonis: **GitHub Tier A bersyarat** — default hanya bila rulesets
+  mengunci bypass/force-push, hak agent dan operator terpisah, dan ada audit
+  anchor eksternal; tanpa itu label turun (Free $0, Team $4/user/bln),
   **GitLab self-managed** untuk kedaulatan, **Neon** referensi Postgres SaaS
   utama (branch, instant restore, pgvector, RLS, usage-based), **Supabase**
   opsi bundel (Pro $25/bln), Postgres self-host jalur kedaulatan.
@@ -60,14 +62,18 @@ sebelum fiturnya dinyatakan aktif.
 
 - Format skill: **agentskills.io** utama (SKILL.md + progressive disclosure
   memetakan HOT/WARM/COLD, Apache-2.0).
-- Manifest/lockfile/policy: **Microsoft APM** utama (lock SHA-256, policy
-  hanya bisa diperketat, compile ke banyak harness, Apache-2.0; policy-nya
-  install-time, bukan sandbox runtime).
+- Manifest/lockfile/policy: **Microsoft APM** utama, spesifikasi OpenAPM
+  1.0.0 (bukan v0.x; lock SHA-256, policy hanya bisa diperketat, compile ke
+  banyak harness, Apache-2.0; policy-nya install-time, bukan sandbox
+  runtime).
 - Artefak kanonis: **GitHub Releases**; satu registry bahasa saja (npm bila
   JS/TS, PyPI+uv bila Python); skills.sh kanal kedua berlabel jujur.
-- Adapter per permukaan dari kontrak yang sama: Claude plugin, ChatGPT
-  plugin skill+MCP, Gemini Skill SKILL.md, OpenClaw ClawHub, Hermes Skills
-  Hub tap. Homebrew tap dan MCPB opsi lanjutan.
+- Adapter per permukaan dari kontrak yang sama: Claude plugin; ChatGPT
+  dipisah menjadi distribusi skill/plugin, custom MCP app via URL server
+  (terbatas Business/Enterprise/Edu + admin/RBAC), dan Projects (snapshot
+  terkelola; Scheduled Task tidak membaca file Project); Gemini Skill
+  SKILL.md; OpenClaw ClawHub; Hermes Skills Hub tap. Homebrew tap dan MCPB
+  opsi lanjutan.
 
 ### Keamanan, eval, sync
 
@@ -84,7 +90,7 @@ sebelum fiturnya dinyatakan aktif.
 
 ## Jalur aktivasi yang direkomendasikan
 
-1. **Default non-teknis:** GitHub record kanonis + permukaan manusia
+1. **Default non-teknis:** GitHub record kanonis Tier A bersyarat + permukaan manusia
    Notion/Obsidian + R2 arsip + Composio/Zapier/Make konektor.
 2. **Agent-heavy/database:** Neon atau Supabase + R2 + Git + MCPHub.
 3. **Kedaulatan self-host:** GitLab CE/Postgres + EverOS/Cognee + MCPHub.

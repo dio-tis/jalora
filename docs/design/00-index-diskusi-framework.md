@@ -36,11 +36,16 @@ Repo publik bahan uji konsep: https://github.com/dio-tis/jalora
 
 | Dokumen | File | Isi |
 |---|---|---|
-| Audit ChatGPT | `audit/audit-chatgpt-2027-01-01.txt` | Audit independen pertama, ChatGPT versi free |
-| Audit Gemini | `audit/audit-gemini-2027-01-01.txt` | Audit independen kedua |
-| 17 Tanggapan atas audit ChatGPT | `17-tanggapan-audit-chatgpt.md` | Pemilahan sanggahan dan usulan penutup celah |
-| 18 Tanggapan atas audit Gemini | `18-tanggapan-audit-gemini.md` | Temuan tambahan Gemini dan keputusan arah dua audit |
+| Audit ChatGPT | `audit/` (repo: `docs/audit/`) `audit-chatgpt-2027-01-01.txt` | Audit independen pertama, ChatGPT versi free |
+| Audit Gemini | `audit/` (repo: `docs/audit/`) `audit-gemini-2027-01-01.txt` | Audit independen kedua |
+| 17 Tanggapan atas audit ChatGPT | `17-tanggapan-audit-chatgpt.md` | **Historis** — usulan yang dikoreksi file 19/23 tidak berlaku |
+| 18 Tanggapan atas audit Gemini | `18-tanggapan-audit-gemini.md` | **Historis** — usulan yang dikoreksi file 19/23 tidak berlaku |
 | 19 Sanggahan Dio: arah hub dan tools penghubung | `19-sanggahan-dio-arah-hub-tools.md` | Koreksi arah yang mengikat revisi: backend pilihan user, tools di luar framework, gerbang aktivasi terkoneksi, web AI UI per kemampuan nyata |
+| 20 Riset matriks kapabilitas platform | `20-riset-matriks-kapabilitas-platform.md` | Matriks per platform dan label jujur per instalasi, termasuk koreksi audit revisi |
+| 21 Tanggapan audit Gemini atas revisi | `21-tanggapan-audit-gemini-revisi.md` | Skor dan celah blueprint dari audit revisi Gemini |
+| 22 Katalog tools aktivasi Jalora | `22-katalog-tools-aktivasi-jalora.md` | Rekomendasi tools per kategori; detail di `riset-tools/22a–22d` (repo: `docs/research/tools/`) |
+| 23 Sintesis audit revisi ChatGPT dan Gemini | `23-sintesis-audit-revisi-chatgpt-gemini.md` | Putusan bersama dan tiga paket pekerjaan blueprint |
+| 24 Peta repo dan bahan blueprint | `24-peta-repo-bahan-blueprint.md` | Glosarium, padanan label, batas fungsional tingkat 2/3, keputusan pemilik yang menunggu |
 
 ## Keputusan hasil audit dan sanggahan Dio
 
@@ -137,5 +142,3 @@ Dokumen konsep, blueprint, dan kode dibedakan statusnya. Tidak ada file yang
 boleh mengklaim fitur aktif, koneksi terbukti, atau keamanan enforced sebelum
 bukti ujinya ada.
 
-- `20-riset-matriks-kapabilitas-platform.md` — riset matriks kapabilitas
-  platform fokus web AI UI dan label jujur per instalasi.

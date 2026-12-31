@@ -171,7 +171,12 @@ terinstall. Urutan gerbangnya wajib dan tercatat di jejak onboarding:
      ditolak atau dilabeli sesuai kelas jaminannya (nomor 10); label
      `enforced` hanya bila penolakannya teknis.
    - **Konflik:** perubahan bersamaan disimulasikan atau diuji prosedurnya;
-     konflik tidak ditimpa diam-diam, keputusan tercatat.
+     konflik tidak ditimpa diam-diam, keputusan tercatat. Setiap workspace
+     punya satu **authoritative write-path**; backend lain adalah
+     read-replica/index/sidecar. Operasi tulis wajib **idempotency key**
+     dan pemeriksaan versi/**CAS** (compare-and-swap) atau padanan backend;
+     backend yang tidak mendukungnya turun label dan fitur yang
+     membutuhkannya dinonaktifkan, bukan diasumsikan setara.
 5. **Onboarding.** Nomor 7 berjalan di atas backend yang sudah terkoneksi:
    identitas, workspace, mandat, konsolidasi, verifikasi hidup.
 6. **Fitur aktif sebatas yang terbukti.** Jejak onboarding dan doctor
@@ -183,6 +188,15 @@ terinstall. Urutan gerbangnya wajib dan tercatat di jejak onboarding:
 Fitur yang gerbangnya belum lulus tetap boleh diusulkan dan disiapkan, tetapi
 tidak boleh diklaim aktif, tidak boleh menjadi sandaran janji ke user, dan
 pengingatnya muncul saat memang dibutuhkan, bukan ditagih terus-menerus.
+
+Verifikasi yang gagal berarti **fail-closed**: fitur terkait tidak aktif,
+label tidak naik, dan keadaan gagalnya tercatat. Label `enforced` hanya
+diberikan bila penolakan teknis terbukti; tanpa bukti, label maksimumnya
+platform-assisted atau prompt-only advisory. Janji penyaringan data pribadi
+sensitif (PII) di v0.x dinyatakan jujur: secret scanner deterministik
+menyaring secret, tetapi tanpa engine PII/DLP yang terpasang dan teruji,
+Jalora tidak menjanjikan deteksi PII bahasa bebas; klasifikasi PII adalah
+sumbu terpisah dari secret detection.
 
 ## 6. Cara install per platform dan web AI UI
 

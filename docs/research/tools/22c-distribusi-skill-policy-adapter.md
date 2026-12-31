@@ -35,7 +35,7 @@ Ringkasan keputusan di depan:
 | Artefak kanonis | GitHub Releases | — | server distribusi sendiri |
 | Registry bahasa | npm bila core JS/TS; PyPI+uv bila core Python | pipx fallback; Homebrew tap tingkat 2 | dua implementasi penuh npm+PyPI sekaligus |
 | Adapter Claude | plugin + marketplace Jalora sendiri | Anthropic Directory | marketplace Claude deprecated, MCPB sebagai satu-satunya jalur |
-| Adapter ChatGPT | Plugin Directory (skill+MCP) | workspace/GitHub marketplace tim | Custom GPT (pensiun) |
+| Adapter ChatGPT | Distribusi skill/plugin terpisah dari custom MCP app (URL server, Business/Enterprise/Edu + admin/RBAC); Projects = snapshot terkelola | workspace marketplace tim | Custom GPT (pensiun); mengasumsikan plugin ZIP skill+MCP sebagai jalur koneksi hub |
 | Adapter Gemini | Gemini Skills (`SKILL.md`) | — | Gems untuk pengembangan baru |
 | Adapter agent self-hosted | ClawHub (OpenClaw), Hermes Skills Hub via GitHub tap | Skillpack.app registry privat tim | CreminiAI SkillPack (runtime), OpenClaw Template eksperimental |
 | Bundle MCP lokal | — | MCPB sebagai asset release | MCPB sebagai distribusi umum |
@@ -68,7 +68,7 @@ adapter pertama.
   registry wajib. Secret MCP sebagai referensi `${VAR}`; MCP self-defined
   dari paket orang lain ditahan sampai dideklarasikan/di-approve.
   Transitive dependencies, inventory CycloneDX/SPDX, content scanning
-  hidden Unicode. Spesifikasi terbuka OpenAPM 1.0.0 dengan conformance
+  hidden Unicode. Spesifikasi terbuka OpenAPM 1.0.0 (bukan v0.x) dengan conformance
   tests, dibangun di atas AGENTS.md, Agent Skills, dan MCP.
 - **Platform didukung (resmi):** GitHub Copilot, Claude Code, Grok Build,
   Cursor, OpenCode, Codex, Gemini CLI, Windsurf, Kiro, Pi. OS macOS,
@@ -295,21 +295,23 @@ bukan fondasi policy/kontrak.
 
 ## 6. ChatGPT plugins/apps (OpenAI)
 
-**Rekomendasi: Utama** untuk permukaan ChatGPT; **Skip Custom GPT**
-(pensiun).
+**Rekomendasi: Utama terpisah per jalur** untuk permukaan ChatGPT; **Skip
+Custom GPT** (pensiun). Model lama "plugin ZIP skill+MCP" sebagai jalur
+koneksi hub **tidak akurat dan tidak dipakai**.
 
-- **Fungsi dalam Jalora:** emitter permukaan konsumen/workspace; skill
-  Jalora + app/MCP ke hub user dalam satu paket workflow.
+- **Fungsi dalam Jalora:** tiga jalur yang tidak boleh dicampur. (1)
+  Distribusi skill/plugin membawa cara kerja Jalora. (2) Custom MCP adalah
+  custom app via URL server remote untuk koneksi ke backend hub user,
+  terbatas paket Business dan Enterprise/Edu di web dengan kontrol
+  admin/RBAC — bukan jalur default akun personal Free/Plus/Pro. (3)
+  Projects membawa instruksi + file sebagai snapshot terkelola; Scheduled
+  Task yang dibuat dalam Project tidak membaca file Project. Codex adalah
+  target adapter sendiri, bukan permukaan ChatGPT web.
 - **Format/mekanisme:** plugin = bundle skills, connected apps, app
-  templates, extensions. App menghubungkan satu layanan; plugin mengemas
-  app+skill. Submit publik ZIP via portal developer, review OpenAI,
-  publish manual setelah approved. Plugin MCP: server remote HTTPS
-  publik, hanya 1 MCP server per plugin, verifikasi domain, scan tools;
-  menambah MCP ke plugin skills-only yang sudah ada tidak didukung —
-  harus masuk ZIP awal. Plugin lokal/desktop-only tidak jalan di web.
-  Workspace plugin: admin import marketplace repo GitHub (katalog JSON,
-  sinkron harian) atau upload ZIP; kebijakan Available/Installed per
-  role.
+  templates, extensions untuk distribusi; koneksi hub berjalan lewat
+  custom MCP app terpisah, bukan diasumsikan menyatu dalam paket plugin.
+  Workspace plugin: admin import marketplace repo GitHub atau upload ZIP;
+  kebijakan Available/Installed per role.
 - **Platform:** ChatGPT web/desktop/mobile + Codex, direktori universal
   sama; fitur beda per permukaan, label "Desktop only" eksplisit.
 - **Kematangan/versi:** generasi baru menggantikan App Directory dan
@@ -611,7 +613,7 @@ dan bukan satu-satunya jalur.
 | CreminiAI SkillPack | Runtime agent Slack/Telegram | Skip | MIT | Angka resmi belum terverifikasi; API key user |
 | Claude plugin/marketplace | Emitter lokal + marketplace Jalora | **Utama** | Format terbuka; Claude proprietary | Listing tanpa biaya dinyatakan; Pro $20, Max $100, Team $20/$100 per member/bln |
 | Anthropic Directory | Discovery claude.ai | Opsi | Proprietary directory | Plan berbayar pen-submit |
-| ChatGPT plugins/apps | Emitter ChatGPT/Codex skill+MCP | **Utama** | Paket bebas; platform proprietary | Plus $20; Pro $100/$200/$500 per bln |
+| ChatGPT plugins/apps | Distribusi skill/plugin; custom MCP app terpisah (Business/Enterprise/Edu + admin/RBAC); Projects snapshot terkelola | **Utama terpisah per jalur** | Paket bebas; platform proprietary | Plus $20; Pro $100/$200/$500 per bln; custom MCP per paket workspace |
 | Gemini Skills | Emitter skill instruksi | **Utama** | Format terbuka; Gemini proprietary | Free $0; Plus $4.99; Pro $19.99; Ultra $99.99/$199.99 per bln |
 | OpenClaw ClawHub | Registry skill self-hosted | **Utama** | MIT | Gratis resmi; model/hardware user |
 | Hermes Skills Hub | Tap GitHub + gerbang deklaratif | **Utama** | README MIT, LICENSE wajib dibaca | Agent gratis; Portal belum terverifikasi |
@@ -642,8 +644,8 @@ dan bukan satu-satunya jalur.
 **Tingkat 2 — menempel di platform asal, aktivasi terverifikasi:**
 
 1. Emitter per platform dari kontrak kanonis yang sama: Claude plugin +
-   marketplace Jalora sendiri; ChatGPT plugin ZIP skill+MCP (MCP masuk
-   sejak ZIP awal); Gemini Skill folder `SKILL.md` berlabel instruksi
+   marketplace Jalora sendiri; ChatGPT distribusi skill/plugin terpisah
+   dari custom MCP app dan Projects; Gemini Skill folder `SKILL.md` berlabel instruksi
    saja; skill ClawHub; skill Hermes via GitHub tap dengan deklarasi
    `requires_toolsets`/env sebagai referensi gerbang aktivasi.
 2. Homebrew tap sendiri untuk macOS/Linux setelah CLI stabil; MCPB

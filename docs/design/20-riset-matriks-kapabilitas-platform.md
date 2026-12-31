@@ -26,13 +26,14 @@ permukaan persisten yang bisa diandalkan; ? wajib diverifikasi tangan.
 
 | Platform | Instruksi persisten | Project/file | Memory | Konektor/MCP | Jadwal | Filesystem | Cara peta Jalora dibawa |
 |---|---|---|---|---|---|---|---|
-| Muse (target pertama) | ● | ● | ● | ● | ● | ● | Skill/instruksi native + file workspace + konektor; HOT tipis selalu termuat, WARM/COLD on-demand |
+| Muse (target pertama, provisional/unverified) | ? | ? | ? | ? | ? | ? | Kandidat: skill/instruksi native + file workspace + konektor; semua sel wajib uji tangan sebelum label apa pun diberikan |
 | Hermes | ● | ● | ● terbatas | ● | ● | ● | SOUL/AGENTS + memory snapshot + skill progressive disclosure + cron |
 | OpenClaw | ● | ● | ● | ● | ● | ● | File bootstrap workspace + skill on-demand + heartbeat/cron |
 | Claude Code | ● | ● | ● | ● | ◐ | ● | CLAUDE.md/AGENTS.md + skill + MCP + scheduled cloud/local |
-| ChatGPT web | ◐ | ● | ◐ | ◐ | ◐ | ○/◐ desktop | Project instructions + file project + plugin/skill/app/MCP bila paket mendukung; tanpa itu snapshot manual |
+| ChatGPT web | ◐ | ● | ◐ | ◐ custom MCP terbatas Business/Enterprise/Edu + admin/RBAC | ◐ Scheduled Task tidak membaca file Project | ○ | Project instructions + file project = snapshot terkelola; terhubung lewat konektor hanya bila custom MCP app terbukti baca/tulis |
+| ChatGPT desktop | ◐ | ● | ◐ | ◐ sama, per paket/workspace | ◐ | ◐ file lokal dengan izin, per permukaan | Baris terpisah dari web; filesystem lokal tidak diasumsikan dari web |
 | Claude web/Cowork | ◐ | ● | ◐ | ●/◐ | ◐ | ◐ cloud/desktop | Project instructions/knowledge + skill/plugin/connector + scheduled task |
-| Gemini web | ◐ | ◐ | ◐ | ◐ terbatas wilayah/akun | ◐ | ○ | Gem/Skill instructions + knowledge file + Connected Apps/custom MCP bila tersedia; tanpa itu snapshot manual |
+| Gemini web | ◐ Skills jalur default (Gems transisi) | ◐ file skill | ◐ | ◐ custom MCP terbatas wilayah/akun/bahasa/History | ◐ | ○ | Default Indonesia: snapshot terkelola/manual; skill diterapkan ketika relevan, bukan jaminan termuat tiap prompt |
 
 ## Temuan per platform
 
@@ -44,8 +45,8 @@ instruksi dan skill persisten, file workspace, memory, konektor layanan,
 browser, dan pekerjaan terjadwal/background. Peta Jalora dibawa sebagai HOT
 yang tipis di instruksi/skill inti, WARM sebagai skill dan ringkasan yang
 dimuat saat relevan, COLD sebagai file knowledge detail on-demand. Label
-sementara: **terhubung penuh**, dengan catatan capability matrix final tetap
-diverifikasi tangan per kemampuan yang dipakai vertical slice, termasuk
+sementara: **provisional/unverified** — label terhubung penuh dicabut sampai
+capability matrix diuji tangan per kemampuan yang dipakai vertical slice, termasuk
 batas izin konektor dan kelas enforcement-nya.
 
 ### Hermes
@@ -95,18 +96,19 @@ Sumber: https://support.claude.com/en/articles/14554000-claude-code-power-user-t
 ### ChatGPT web
 
 ChatGPT punya Projects yang menyatukan chat, file, dan instruksi project;
-memory personal; custom instructions; plugin yang dapat berisi skill dan
-connected apps; custom MCP server pada jalur yang didukung; dan Scheduled
-Tasks pada paket yang memenuhi syarat. Di web murni tidak ada filesystem
-lokal persisten seperti agent desktop; desktop dapat memakai file lokal
-dengan izin pada paket/permukaan tertentu. Karena itu labelnya bercabang:
+memory personal; custom instructions; distribusi skill/plugin; dan custom
+MCP sebagai custom app via URL server — terbatas paket Business dan
+Enterprise/Edu di web dengan kontrol admin/RBAC, bukan jalur default akun
+personal. Scheduled Task yang dibuat dalam Project tidak membaca file
+Project. Di web murni tidak ada filesystem lokal persisten; desktop adalah
+baris terpisah dan dapat memakai file lokal dengan izin pada
+paket/permukaan tertentu. Karena itu labelnya bercabang:
 
-- Bila akun user terbukti mendukung Project + plugin/skill/app atau MCP ke
-  backend hub pilihan user: **terhubung lewat konektor**, peta Jalora dibawa
-  project instructions + file project HOT/WARM + konektor untuk COLD dan
-  pembaruan.
-- Bila hanya chat web biasa: **snapshot manual**, peta dilampirkan sebagai
-  satu file dan diperbarui manual; tidak ada janji sinkronisasi atau
+- Project + instruksi + file saja: **snapshot terkelola**.
+- Custom MCP app ke backend hub pilihan user, terbukti baca/tulis pada akun
+  yang memenuhi syarat: **terhubung lewat konektor** — bukan sinkronisasi
+  otomatis dan bukan pemanggilan hub di setiap pesan.
+- Chat web biasa: **snapshot manual**, tanpa janji sinkronisasi atau
   pengumuman hidup.
 
 Sumber: https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview ,
@@ -127,10 +129,12 @@ https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-clau
 
 ### Gemini web
 
-Gemini punya tiga permukaan yang relevan. Pertama, Gems: instruksi persisten
-plus file Knowledge. Kedua, Skills: instruksi tersimpan yang dapat dipakai
-lintas chat/task, termasuk upload folder berisi SKILL.md dan file referensi
-di web app. Ketiga, Connected Apps dan custom app berbasis MCP server URL.
+Gemini punya tiga permukaan yang relevan. Pertama, Skills sebagai jalur
+default: instruksi tersimpan yang dapat dipakai lintas chat/task, termasuk
+upload folder berisi SKILL.md dan file referensi di web app; skill
+tersedia lintas chat dan diterapkan ketika relevan, bukan jaminan isinya
+termuat di setiap prompt. Gems adalah permukaan transisi. Ketiga,
+Connected Apps dan custom app berbasis MCP server URL.
 Tetapi custom MCP saat riset ini dibatasi, antara lain akun personal, bahasa
 Inggris, wilayah tertentu, dan History harus aktif; ketersediaannya untuk
 user di Indonesia wajib diverifikasi tangan dan tidak boleh diasumsikan.
@@ -139,11 +143,12 @@ dengan batas perangkat/mode.
 
 Label Gemini karena itu bercabang tegas:
 
-- Bila Skill/Gem terbukti bisa membawa instruksi dan file peta, dan custom
+- Bila Skill terbukti membawa instruksi/file peta dan custom
   MCP/Connected Apps terbukti tersedia di akun user untuk backend hub
   pilihan: **terhubung lewat konektor**.
-- Bila hanya Gem/Skill + file: **snapshot terkelola** — peta terbawa di
-  setiap chat Gem/Skill, tetapi pembaruan hub dilakukan manual berkala.
+- Default untuk instalasi di Indonesia, dan bila hanya Skill + file:
+  **snapshot terkelola** — skill tersedia lintas chat dan diterapkan ketika
+  relevan, pembaruan hub manual berkala.
 - Bila hanya chat biasa: **snapshot manual** satu file.
 
 Sumber: https://support.google.com/gemini/answer/15235603?hl=en-GB ,
@@ -166,6 +171,12 @@ Label diberikan per instalasi user, bukan per merek platform:
 4. **Snapshot manual** — satu file dilampirkan per sesi/chat.
 5. **Tingkat 1 saja** — hanya membaca repo dan memahami sistem.
 
+Setiap sel matriks final wajib punya kolom bukti: sumber resmi, tanggal
+verifikasi, akun/paket/wilayah, cara uji, hasil uji, label jaminan, plus
+kolom write-back, batas file/konteks, dan perilaku saat tool gagal atau
+tidak dipanggil. Simbol ●/◐ tanpa bukti itu adalah peta awal, bukan hasil
+uji.
+
 Doctor wajib menampilkan label ini, bukti verifikasinya, mode operasional
 background/session-start/manual, kesegaran terakhir, dan kelas keamanan
 enforced/platform-assisted/instructional. Label naik hanya setelah uji
@@ -185,7 +196,7 @@ tangan, bukan karena dokumentasi vendor menyebut fiturnya ada.
 5. Hasil uji ini masuk blueprint sebagai tabel adapter dan label, sebelum
    blueprint diuji ulang antar-AI dan sebelum build apa pun.
 
-## Koreksi audit revisi ChatGPT (1 Jan 2027)
+## Koreksi audit revisi yang sudah diterapkan ke badan matriks (1 Jan 2027)
 
 - Baris Muse berstatus **provisional/unverified** sampai capability
   matrix-nya diuji tangan pada vertical slice; label terhubung penuh belum

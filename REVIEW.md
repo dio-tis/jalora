@@ -1,6 +1,6 @@
 # Jalora — Paket Uji Lengkap Revisi Audit (satu file)
 
-Revision: audit-revisi-2027-01-01. Berisi peta repo (24), paket uji (16), dokumen konsep 01–15 revisi audit, tanggapan/sanggahan/riset/katalog/sintesis (17–23), index, dan detail katalog tools (22a–22d). Lampirkan sekali ke agent/model penguji atau penyusun blueprint.
+Revision: audit-revisi-2027-01-01 + sinkronisasi uji chat baru. Berisi peta repo (24), paket uji (16), dokumen konsep 01–15, tanggapan/sanggahan/riset/katalog/sintesis (17–23), index, dan detail katalog tools (22a–22d).
 
 
 ---
@@ -25,6 +25,84 @@ tanpa konteks sebelumnya, bisa:
 3. Menyusun blueprint Jalora dari bahan yang sama, agar blueprint antar-agent
    bisa dibandingkan dan celahnya saling diisi.
 
+## Glosarium
+
+- **Jalora** — framework ini: composition layer open source Apache-2.0 berisi
+  peta, kontrak logis, template, skill, policy, dan resep adapter.
+- **Dio** — Dio Irvan, pemilik dan pengambil keputusan material Jalora.
+- **gatis** — nama asisten/partner kerja Dio yang menyusun bahan ini bersama
+  Dio; bukan komponen produk Jalora.
+- **Muse** — platform agent yang dipakai Dio dan gatis saat ini, ditetapkan
+  sebagai platform target pertama Jalora (provisional/unverified sampai
+  capability matrix-nya diuji tangan).
+- **Hub** — satu sumber kebenaran logis knowledge, workspace, mandat, dan
+  cara kerja milik user, di backend pilihan user.
+- **Backend hub** — tempat fisik hub disimpan: native platform, folder/Git,
+  Notion, Drive, Supabase/Postgres, memory engine, atau kombinasi.
+- **Gerbang aktivasi** — urutan install → pilih backend/tools → setup →
+  verifikasi koneksi → onboarding → fitur aktif sebatas yang terbukti.
+- **HOT/WARM/COLD** — lapisan konteks: HOT tipis yang selalu termuat, WARM
+  dimuat saat relevan, COLD detail on-demand.
+- **Doctor** — pemeriksa keadaan instalasi yang menyatakan label, mode,
+  kesegaran, dan kekurangan dalam bahasa manusia.
+
+## Janji, dengan kualifikasinya
+
+Headline janji Jalora — agent yang terpasang framework, setelah onboarding,
+langsung tahu siapa user-nya, batas kuasanya, cara kerja, dan knowledge
+relevan — berlaku **hanya sebatas bootstrap dan pemanggilan hub yang terbukti
+di platform itu**: skill tersedia tidak sama dengan skill termuat, dan skill
+termuat tidak sama dengan data terbaru terbaca. Blueprint wajib membuktikan
+ketiganya per platform; sebelum bukti itu ada, janji dinyatakan bersyarat,
+bukan mutlak di setiap prompt.
+
+## Padanan label instalasi
+
+Mode bergabung (perjalanan user, file 04) dan label instalasi (status
+doctor) adalah dua taksonomi berbeda dengan padanan resmi:
+
+| Mode bergabung | Label instalasi doctor |
+|---|---|
+| Terhubung ke hub yang sama | Terhubung penuh, atau terhubung lewat konektor bila tanpa filesystem lokal |
+| Ekspor-snapshot manual | Snapshot terkelola bila instruksi/file persisten terbawa; snapshot manual bila dilampirkan per sesi |
+| Tingkat 1 saja | Tingkat 1 saja |
+
+## Kosakata resmi kelas keamanan untuk doctor
+
+Satu kosakata resmi yang dipakai doctor dan jejak adalah tiga kelas
+penegakan: **install-time policy**, **runtime hard enforcement**, dan
+**prompt-only advisory**. Label jaminan lama dipetakan resmi:
+`enforced` = runtime hard enforcement yang terbukti menolak secara teknis;
+`platform-assisted` = enforcement native platform yang belum tentu setara
+runtime hard dan dinyatakan batasnya; `instructional`/advisory =
+prompt-only advisory. Taksonomi sensitivitas data adalah sumbu terpisah dan
+tidak memakai istilah kelas keamanan.
+
+## Batas fungsional tingkat 2 vs tingkat 3
+
+| Fitur | Tingkat 2 terkoneksi | Tingkat 3 live penuh |
+|---|---|---|
+| Baca/tulis satu hub lewat backend/konektor pilihan user | Ya, setelah gerbang aktivasi | Ya |
+| Snapshot/ekspor-impor dan rollback pin manual/semi-manual | Ya | Ya, terotomasi |
+| Auth dan pencabutan kredensial per instance agent terpusat | Tidak dijanjikan | Ya |
+| Inbox pengumuman live push/webhook | Tidak; background/session-start/manual | Ya |
+| Enforcement kewenangan di jalur operasi hub | Sebatas backend/platform | Ya, di operasi hub |
+| Layanan terkelola/multi-tenant | Tidak | Bentuk berbayar yang diputuskan nanti |
+
+Memakai Supabase + gateway MCP tetap tingkat 2 selama fitur kolom tingkat 3
+belum ada; batasnya fungsional, bukan ada/tidaknya server atau database.
+
+## Keputusan pemilik yang masih mengganjal
+
+Satu-satunya keputusan pemilik yang mengganjal blueprint adalah **backend
+referensi vertical slice pertama**, yang masih menunggu keputusan Dio:
+Git privat sebagai record slice pertama (audit/rollback paling mudah
+dibuktikan, Supabase adapter kedua), atau Supabase sebagai slice pertama
+karena itu hub Dio sendiri (Git sebagai sidecar record). Rekomendasi produk
+umum dan pilihan hub pribadi Dio adalah hal berbeda dari keputusan ini dan
+tidak menggantikannya. Penyusun blueprint tidak boleh mengarang pilihan ini;
+ia dinyatakan sebagai asumsi terbuka sampai Dio memutuskan.
+
 ## Peta baca
 
 ### Pintu masuk
@@ -44,10 +122,12 @@ dan belajar; propagasi dan papan pengumuman; kewenangan dan keamanan;
 tingkat 3 kontrak; pembuktian di kita dulu; open source dan publikasi;
 roadmap; sintesis garis besar.
 
-### Paket uji dan audit (16–23)
+### Paket uji dan audit (16–24)
 
 - 16 paket uji agent luar revisi, termasuk prompt pengujian.
 - 17 tanggapan audit ChatGPT pertama; 18 tanggapan audit Gemini pertama.
+  Keduanya **historis**: usulan yang dikoreksi file 19/23 tidak berlaku lagi;
+  keputusan berlaku adalah file 19, 23, dan file ini.
 - 19 sanggahan Dio: arah hub dan tools penghubung sejak awal.
 - 20 riset matriks kapabilitas platform, termasuk koreksi audit revisi.
 - 21 tanggapan audit Gemini atas revisi.
@@ -2172,7 +2252,12 @@ terinstall. Urutan gerbangnya wajib dan tercatat di jejak onboarding:
      ditolak atau dilabeli sesuai kelas jaminannya (nomor 10); label
      `enforced` hanya bila penolakannya teknis.
    - **Konflik:** perubahan bersamaan disimulasikan atau diuji prosedurnya;
-     konflik tidak ditimpa diam-diam, keputusan tercatat.
+     konflik tidak ditimpa diam-diam, keputusan tercatat. Setiap workspace
+     punya satu **authoritative write-path**; backend lain adalah
+     read-replica/index/sidecar. Operasi tulis wajib **idempotency key**
+     dan pemeriksaan versi/**CAS** (compare-and-swap) atau padanan backend;
+     backend yang tidak mendukungnya turun label dan fitur yang
+     membutuhkannya dinonaktifkan, bukan diasumsikan setara.
 5. **Onboarding.** Nomor 7 berjalan di atas backend yang sudah terkoneksi:
    identitas, workspace, mandat, konsolidasi, verifikasi hidup.
 6. **Fitur aktif sebatas yang terbukti.** Jejak onboarding dan doctor
@@ -2184,6 +2269,15 @@ terinstall. Urutan gerbangnya wajib dan tercatat di jejak onboarding:
 Fitur yang gerbangnya belum lulus tetap boleh diusulkan dan disiapkan, tetapi
 tidak boleh diklaim aktif, tidak boleh menjadi sandaran janji ke user, dan
 pengingatnya muncul saat memang dibutuhkan, bukan ditagih terus-menerus.
+
+Verifikasi yang gagal berarti **fail-closed**: fitur terkait tidak aktif,
+label tidak naik, dan keadaan gagalnya tercatat. Label `enforced` hanya
+diberikan bila penolakan teknis terbukti; tanpa bukti, label maksimumnya
+platform-assisted atau prompt-only advisory. Janji penyaringan data pribadi
+sensitif (PII) di v0.x dinyatakan jujur: secret scanner deterministik
+menyaring secret, tetapi tanpa engine PII/DLP yang terpasang dan teruji,
+Jalora tidak menjanjikan deteksi PII bahasa bebas; klasifikasi PII adalah
+sumbu terpisah dari secret detection.
 
 ## 6. Cara install per platform dan web AI UI
 
@@ -2441,7 +2535,10 @@ menawarkan transfer masuk per sumber (iya/skip), lalu memprosesnya ke backend
 hub yang sudah terkoneksi: klasifikasi workspace, dedup, konflik diputuskan
 user, timestamp dan provenance wajib, status dan tingkat kepercayaan dicatat.
 
-Penyaringan secret dan data sensitif tidak mengandalkan instruksi LLM.
+Penyaringan secret tidak mengandalkan instruksi LLM. Janji PII dinyatakan
+jujur: tanpa engine PII/DLP yang terpasang dan teruji, v0.x tidak menjanjikan
+deteksi data pribadi sensitif dalam bahasa bebas; yang dijanjikan adalah
+secret scanner deterministik dan persetujuan user sebelum transfer.
 Sebelum artefak masuk hub bersama, dipromosikan, atau di-commit, ia melewati
 secret scanner deterministik (aturan regex/entropy/pre-commit, pola seperti
 gitleaks) sesuai threat model nomor 10. Temuan scanner menghentikan transfer
@@ -2496,6 +2593,15 @@ menampung keadaan setiap bagian onboarding dan aktivasi fitur:
 - kesegaran terakhir: kapan terakhir cek pengumuman/perawatan, pengumuman
   belum dibaca, dan beban token HOT/WARM terakhir diukur doctor;
 - keputusan user apakah satu bagian benar-benar final atau belum.
+
+**Lokasi jejak saat skip/native-only:** jejak tetap wajib ada. Bila hub
+bersama di-skip, jejak disimpan di permukaan persisten platform asal
+(memory/workspace native atau file lokal platform) dan dilabeli
+snapshot/native-only; bila platform tidak punya permukaan persisten, jejak
+diekspor sebagai satu file milik user dan doctor menyatakan mode manual.
+Jejak tidak pernah hanya hidup di riwayat chat. Kegagalan verifikasi
+bersifat fail-closed: fitur tidak aktif dan label tidak naik sampai bukti
+ada.
 
 Tujuannya agar sistem tetap ingat dan bisa mengingatkan user:
 merekomendasikan bagian yang di-skip atau belum aktif saat memang dibutuhkan,
@@ -3345,6 +3451,21 @@ kontrak yang sama, misalnya:
 Tingkat 3 tidak mengganti kontrak tingkat 1–2. Ia mengautomasi dan
 menghidupkan langkah yang sebelumnya manual/semi-manual di belakang kontrak
 yang sama.
+
+### 3.3 Daftar fitur fungsional yang bisa diuji
+
+Batas tingkat 2/3 ditentukan fitur, bukan ada/tidaknya server, database,
+atau gateway MCP. Supabase + gateway MCP tetap tingkat 2 selama fitur
+tingkat 3 belum ada.
+
+| Fitur | Tingkat 2 | Tingkat 3 |
+|---|---|---|
+| Baca/tulis satu hub lewat backend/konektor pilihan user | Ya | Ya |
+| Snapshot, ekspor/impor, rollback pin manual/semi-manual | Ya | Terotomasi |
+| Auth/revoke kredensial per instance agent terpusat | Tidak dijanjikan | Ya |
+| Inbox live push/webhook | Tidak; mode background/session-start/manual | Ya |
+| Enforcement di jalur operasi hub | Sebatas backend/platform | Ya |
+| Terkelola/multi-tenant | Tidak | Diputuskan saat fase dibuka |
 
 ## 4. Backend hub pilihan user
 
@@ -4630,6 +4751,16 @@ Tanggal: 1 Januari 2027 · Status: bahan pembahasan Dio dan gatis sebelum
 revisi file poin dan sebelum build. Sumber: `audit/audit-chatgpt-2027-01-01.txt`
 (ChatGPT versi free, diuji Dio dengan paket uji Jalora).
 
+> **STATUS HISTORIS — SUPERSEDED SEBAGIAN (1 Jan 2027).** File ini adalah
+> tanggapan atas audit pertama dan dipertahankan sebagai riwayat. Usulan di
+> dalamnya yang **sudah digantikan** keputusan berlaku di file 19–24 antara
+> lain: hub kanonis fisik folder Git, penyempitan web AI UI keluar dari
+> janji tingkat 2, dan status APM v0.x. Keputusan yang mengikat penyusun
+> blueprint adalah file 19 (backend pilihan user + gerbang aktivasi), 20
+> (matriks/label), 22 (katalog tools), 23 (sintesis audit revisi), dan 24
+> (peta bahan blueprint). Temuan audit yang masih berlaku: data-plane,
+> enforcement, dan kontrak mesin harus dibuktikan, bukan diklaim.
+
 ## Penilaian umum
 
 Audit ini valid dan tajam. Putusan intinya diterima: model konseptual Jalora
@@ -4806,6 +4937,17 @@ atas semua sanggahan serta konteks yang sebelumnya belum terlampir.
 Tanggal: 1 Januari 2027 · Status: bahan pembahasan Dio dan gatis sebelum
 revisi file poin dan sebelum build. Sumber: `audit/audit-gemini-2027-01-01.txt`.
 Dibaca bersama `17-tanggapan-audit-chatgpt.md`.
+
+> **STATUS HISTORIS — SUPERSEDED SEBAGIAN (1 Jan 2027).** File ini adalah
+> tanggapan atas audit pertama dan dipertahankan sebagai riwayat. Usulan di
+> dalamnya yang **sudah digantikan** keputusan berlaku di file 19–24 antara
+> lain: hub kanonis fisik folder Git, pernyataan web AI UI tidak bisa ikut
+> tingkat 2, dan status APM v0.x. Keputusan yang mengikat penyusun
+> blueprint adalah file 19 (backend pilihan user + gerbang aktivasi), 20
+> (matriks/label), 22 (katalog tools), 23 (sintesis audit revisi), dan 24
+> (peta bahan blueprint). Temuan audit yang masih berlaku: platform target
+> eksplisit, anti-snowflake, beban meta-tugas, threat model, dan secret
+> scanner deterministik.
 
 ## Penilaian umum
 
@@ -5037,13 +5179,14 @@ permukaan persisten yang bisa diandalkan; ? wajib diverifikasi tangan.
 
 | Platform | Instruksi persisten | Project/file | Memory | Konektor/MCP | Jadwal | Filesystem | Cara peta Jalora dibawa |
 |---|---|---|---|---|---|---|---|
-| Muse (target pertama) | ● | ● | ● | ● | ● | ● | Skill/instruksi native + file workspace + konektor; HOT tipis selalu termuat, WARM/COLD on-demand |
+| Muse (target pertama, provisional/unverified) | ? | ? | ? | ? | ? | ? | Kandidat: skill/instruksi native + file workspace + konektor; semua sel wajib uji tangan sebelum label apa pun diberikan |
 | Hermes | ● | ● | ● terbatas | ● | ● | ● | SOUL/AGENTS + memory snapshot + skill progressive disclosure + cron |
 | OpenClaw | ● | ● | ● | ● | ● | ● | File bootstrap workspace + skill on-demand + heartbeat/cron |
 | Claude Code | ● | ● | ● | ● | ◐ | ● | CLAUDE.md/AGENTS.md + skill + MCP + scheduled cloud/local |
-| ChatGPT web | ◐ | ● | ◐ | ◐ | ◐ | ○/◐ desktop | Project instructions + file project + plugin/skill/app/MCP bila paket mendukung; tanpa itu snapshot manual |
+| ChatGPT web | ◐ | ● | ◐ | ◐ custom MCP terbatas Business/Enterprise/Edu + admin/RBAC | ◐ Scheduled Task tidak membaca file Project | ○ | Project instructions + file project = snapshot terkelola; terhubung lewat konektor hanya bila custom MCP app terbukti baca/tulis |
+| ChatGPT desktop | ◐ | ● | ◐ | ◐ sama, per paket/workspace | ◐ | ◐ file lokal dengan izin, per permukaan | Baris terpisah dari web; filesystem lokal tidak diasumsikan dari web |
 | Claude web/Cowork | ◐ | ● | ◐ | ●/◐ | ◐ | ◐ cloud/desktop | Project instructions/knowledge + skill/plugin/connector + scheduled task |
-| Gemini web | ◐ | ◐ | ◐ | ◐ terbatas wilayah/akun | ◐ | ○ | Gem/Skill instructions + knowledge file + Connected Apps/custom MCP bila tersedia; tanpa itu snapshot manual |
+| Gemini web | ◐ Skills jalur default (Gems transisi) | ◐ file skill | ◐ | ◐ custom MCP terbatas wilayah/akun/bahasa/History | ◐ | ○ | Default Indonesia: snapshot terkelola/manual; skill diterapkan ketika relevan, bukan jaminan termuat tiap prompt |
 
 ## Temuan per platform
 
@@ -5055,8 +5198,8 @@ instruksi dan skill persisten, file workspace, memory, konektor layanan,
 browser, dan pekerjaan terjadwal/background. Peta Jalora dibawa sebagai HOT
 yang tipis di instruksi/skill inti, WARM sebagai skill dan ringkasan yang
 dimuat saat relevan, COLD sebagai file knowledge detail on-demand. Label
-sementara: **terhubung penuh**, dengan catatan capability matrix final tetap
-diverifikasi tangan per kemampuan yang dipakai vertical slice, termasuk
+sementara: **provisional/unverified** — label terhubung penuh dicabut sampai
+capability matrix diuji tangan per kemampuan yang dipakai vertical slice, termasuk
 batas izin konektor dan kelas enforcement-nya.
 
 ### Hermes
@@ -5106,18 +5249,19 @@ Sumber: https://support.claude.com/en/articles/14554000-claude-code-power-user-t
 ### ChatGPT web
 
 ChatGPT punya Projects yang menyatukan chat, file, dan instruksi project;
-memory personal; custom instructions; plugin yang dapat berisi skill dan
-connected apps; custom MCP server pada jalur yang didukung; dan Scheduled
-Tasks pada paket yang memenuhi syarat. Di web murni tidak ada filesystem
-lokal persisten seperti agent desktop; desktop dapat memakai file lokal
-dengan izin pada paket/permukaan tertentu. Karena itu labelnya bercabang:
+memory personal; custom instructions; distribusi skill/plugin; dan custom
+MCP sebagai custom app via URL server — terbatas paket Business dan
+Enterprise/Edu di web dengan kontrol admin/RBAC, bukan jalur default akun
+personal. Scheduled Task yang dibuat dalam Project tidak membaca file
+Project. Di web murni tidak ada filesystem lokal persisten; desktop adalah
+baris terpisah dan dapat memakai file lokal dengan izin pada
+paket/permukaan tertentu. Karena itu labelnya bercabang:
 
-- Bila akun user terbukti mendukung Project + plugin/skill/app atau MCP ke
-  backend hub pilihan user: **terhubung lewat konektor**, peta Jalora dibawa
-  project instructions + file project HOT/WARM + konektor untuk COLD dan
-  pembaruan.
-- Bila hanya chat web biasa: **snapshot manual**, peta dilampirkan sebagai
-  satu file dan diperbarui manual; tidak ada janji sinkronisasi atau
+- Project + instruksi + file saja: **snapshot terkelola**.
+- Custom MCP app ke backend hub pilihan user, terbukti baca/tulis pada akun
+  yang memenuhi syarat: **terhubung lewat konektor** — bukan sinkronisasi
+  otomatis dan bukan pemanggilan hub di setiap pesan.
+- Chat web biasa: **snapshot manual**, tanpa janji sinkronisasi atau
   pengumuman hidup.
 
 Sumber: https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview ,
@@ -5138,10 +5282,12 @@ https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-clau
 
 ### Gemini web
 
-Gemini punya tiga permukaan yang relevan. Pertama, Gems: instruksi persisten
-plus file Knowledge. Kedua, Skills: instruksi tersimpan yang dapat dipakai
-lintas chat/task, termasuk upload folder berisi SKILL.md dan file referensi
-di web app. Ketiga, Connected Apps dan custom app berbasis MCP server URL.
+Gemini punya tiga permukaan yang relevan. Pertama, Skills sebagai jalur
+default: instruksi tersimpan yang dapat dipakai lintas chat/task, termasuk
+upload folder berisi SKILL.md dan file referensi di web app; skill
+tersedia lintas chat dan diterapkan ketika relevan, bukan jaminan isinya
+termuat di setiap prompt. Gems adalah permukaan transisi. Ketiga,
+Connected Apps dan custom app berbasis MCP server URL.
 Tetapi custom MCP saat riset ini dibatasi, antara lain akun personal, bahasa
 Inggris, wilayah tertentu, dan History harus aktif; ketersediaannya untuk
 user di Indonesia wajib diverifikasi tangan dan tidak boleh diasumsikan.
@@ -5150,11 +5296,12 @@ dengan batas perangkat/mode.
 
 Label Gemini karena itu bercabang tegas:
 
-- Bila Skill/Gem terbukti bisa membawa instruksi dan file peta, dan custom
+- Bila Skill terbukti membawa instruksi/file peta dan custom
   MCP/Connected Apps terbukti tersedia di akun user untuk backend hub
   pilihan: **terhubung lewat konektor**.
-- Bila hanya Gem/Skill + file: **snapshot terkelola** — peta terbawa di
-  setiap chat Gem/Skill, tetapi pembaruan hub dilakukan manual berkala.
+- Default untuk instalasi di Indonesia, dan bila hanya Skill + file:
+  **snapshot terkelola** — skill tersedia lintas chat dan diterapkan ketika
+  relevan, pembaruan hub manual berkala.
 - Bila hanya chat biasa: **snapshot manual** satu file.
 
 Sumber: https://support.google.com/gemini/answer/15235603?hl=en-GB ,
@@ -5177,6 +5324,12 @@ Label diberikan per instalasi user, bukan per merek platform:
 4. **Snapshot manual** — satu file dilampirkan per sesi/chat.
 5. **Tingkat 1 saja** — hanya membaca repo dan memahami sistem.
 
+Setiap sel matriks final wajib punya kolom bukti: sumber resmi, tanggal
+verifikasi, akun/paket/wilayah, cara uji, hasil uji, label jaminan, plus
+kolom write-back, batas file/konteks, dan perilaku saat tool gagal atau
+tidak dipanggil. Simbol ●/◐ tanpa bukti itu adalah peta awal, bukan hasil
+uji.
+
 Doctor wajib menampilkan label ini, bukti verifikasinya, mode operasional
 background/session-start/manual, kesegaran terakhir, dan kelas keamanan
 enforced/platform-assisted/instructional. Label naik hanya setelah uji
@@ -5196,7 +5349,7 @@ tangan, bukan karena dokumentasi vendor menyebut fiturnya ada.
 5. Hasil uji ini masuk blueprint sebagai tabel adapter dan label, sebelum
    blueprint diuji ulang antar-AI dan sebelum build apa pun.
 
-## Koreksi audit revisi ChatGPT (1 Jan 2027)
+## Koreksi audit revisi yang sudah diterapkan ke badan matriks (1 Jan 2027)
 
 - Baris Muse berstatus **provisional/unverified** sampai capability
   matrix-nya diuji tangan pada vertical slice; label terhubung penuh belum
@@ -5304,7 +5457,9 @@ sebelum fiturnya dinyatakan aktif.
 
 ### Backend hub dan memory
 
-- Record kanonis Tier A: **GitHub** default (Free $0, Team $4/user/bln),
+- Record kanonis: **GitHub Tier A bersyarat** — default hanya bila rulesets
+  mengunci bypass/force-push, hak agent dan operator terpisah, dan ada audit
+  anchor eksternal; tanpa itu label turun (Free $0, Team $4/user/bln),
   **GitLab self-managed** untuk kedaulatan, **Neon** referensi Postgres SaaS
   utama (branch, instant restore, pgvector, RLS, usage-based), **Supabase**
   opsi bundel (Pro $25/bln), Postgres self-host jalur kedaulatan.
@@ -5338,14 +5493,18 @@ sebelum fiturnya dinyatakan aktif.
 
 - Format skill: **agentskills.io** utama (SKILL.md + progressive disclosure
   memetakan HOT/WARM/COLD, Apache-2.0).
-- Manifest/lockfile/policy: **Microsoft APM** utama (lock SHA-256, policy
-  hanya bisa diperketat, compile ke banyak harness, Apache-2.0; policy-nya
-  install-time, bukan sandbox runtime).
+- Manifest/lockfile/policy: **Microsoft APM** utama, spesifikasi OpenAPM
+  1.0.0 (bukan v0.x; lock SHA-256, policy hanya bisa diperketat, compile ke
+  banyak harness, Apache-2.0; policy-nya install-time, bukan sandbox
+  runtime).
 - Artefak kanonis: **GitHub Releases**; satu registry bahasa saja (npm bila
   JS/TS, PyPI+uv bila Python); skills.sh kanal kedua berlabel jujur.
-- Adapter per permukaan dari kontrak yang sama: Claude plugin, ChatGPT
-  plugin skill+MCP, Gemini Skill SKILL.md, OpenClaw ClawHub, Hermes Skills
-  Hub tap. Homebrew tap dan MCPB opsi lanjutan.
+- Adapter per permukaan dari kontrak yang sama: Claude plugin; ChatGPT
+  dipisah menjadi distribusi skill/plugin, custom MCP app via URL server
+  (terbatas Business/Enterprise/Edu + admin/RBAC), dan Projects (snapshot
+  terkelola; Scheduled Task tidak membaca file Project); Gemini Skill
+  SKILL.md; OpenClaw ClawHub; Hermes Skills Hub tap. Homebrew tap dan MCPB
+  opsi lanjutan.
 
 ### Keamanan, eval, sync
 
@@ -5362,7 +5521,7 @@ sebelum fiturnya dinyatakan aktif.
 
 ## Jalur aktivasi yang direkomendasikan
 
-1. **Default non-teknis:** GitHub record kanonis + permukaan manusia
+1. **Default non-teknis:** GitHub record kanonis Tier A bersyarat + permukaan manusia
    Notion/Obsidian + R2 arsip + Composio/Zapier/Make konektor.
 2. **Agent-heavy/database:** Neon atau Supabase + R2 + Git + MCPHub.
 3. **Kedaulatan self-host:** GitLab CE/Postgres + EverOS/Cognee + MCPHub.
@@ -5446,6 +5605,198 @@ Build tetap menunggu izin eksplisit Dio.
 
 ---
 
+<!-- ===== docs/design/24-peta-repo-bahan-blueprint.md ===== -->
+
+# 24 — Peta Repo dan Bahan Pembuatan Blueprint
+
+Tanggal: 1 Januari 2027 · Revisi: audit-revisi-2027-01-01 ·
+Status: bahan uji konsep Fase 0 dan bahan pembuatan blueprint antar-agent.
+Bukan blueprint final. Bukan izin build. Build hanya setelah Dio bilang
+build.
+
+## Tujuan repo saat ini
+
+Repo ini dibersihkan dan dilengkapi agar agent mana pun, dari chat baru
+tanpa konteks sebelumnya, bisa:
+
+1. Memahami Jalora, janji, batas, tingkat, dan statusnya tanpa mengarang.
+2. Menilai apakah bahan ini cukup baik untuk lanjut menyusun blueprint, atau
+   masih perlu revisi dulu.
+3. Menyusun blueprint Jalora dari bahan yang sama, agar blueprint antar-agent
+   bisa dibandingkan dan celahnya saling diisi.
+
+## Glosarium
+
+- **Jalora** — framework ini: composition layer open source Apache-2.0 berisi
+  peta, kontrak logis, template, skill, policy, dan resep adapter.
+- **Dio** — Dio Irvan, pemilik dan pengambil keputusan material Jalora.
+- **gatis** — nama asisten/partner kerja Dio yang menyusun bahan ini bersama
+  Dio; bukan komponen produk Jalora.
+- **Muse** — platform agent yang dipakai Dio dan gatis saat ini, ditetapkan
+  sebagai platform target pertama Jalora (provisional/unverified sampai
+  capability matrix-nya diuji tangan).
+- **Hub** — satu sumber kebenaran logis knowledge, workspace, mandat, dan
+  cara kerja milik user, di backend pilihan user.
+- **Backend hub** — tempat fisik hub disimpan: native platform, folder/Git,
+  Notion, Drive, Supabase/Postgres, memory engine, atau kombinasi.
+- **Gerbang aktivasi** — urutan install → pilih backend/tools → setup →
+  verifikasi koneksi → onboarding → fitur aktif sebatas yang terbukti.
+- **HOT/WARM/COLD** — lapisan konteks: HOT tipis yang selalu termuat, WARM
+  dimuat saat relevan, COLD detail on-demand.
+- **Doctor** — pemeriksa keadaan instalasi yang menyatakan label, mode,
+  kesegaran, dan kekurangan dalam bahasa manusia.
+
+## Janji, dengan kualifikasinya
+
+Headline janji Jalora — agent yang terpasang framework, setelah onboarding,
+langsung tahu siapa user-nya, batas kuasanya, cara kerja, dan knowledge
+relevan — berlaku **hanya sebatas bootstrap dan pemanggilan hub yang terbukti
+di platform itu**: skill tersedia tidak sama dengan skill termuat, dan skill
+termuat tidak sama dengan data terbaru terbaca. Blueprint wajib membuktikan
+ketiganya per platform; sebelum bukti itu ada, janji dinyatakan bersyarat,
+bukan mutlak di setiap prompt.
+
+## Padanan label instalasi
+
+Mode bergabung (perjalanan user, file 04) dan label instalasi (status
+doctor) adalah dua taksonomi berbeda dengan padanan resmi:
+
+| Mode bergabung | Label instalasi doctor |
+|---|---|
+| Terhubung ke hub yang sama | Terhubung penuh, atau terhubung lewat konektor bila tanpa filesystem lokal |
+| Ekspor-snapshot manual | Snapshot terkelola bila instruksi/file persisten terbawa; snapshot manual bila dilampirkan per sesi |
+| Tingkat 1 saja | Tingkat 1 saja |
+
+## Kosakata resmi kelas keamanan untuk doctor
+
+Satu kosakata resmi yang dipakai doctor dan jejak adalah tiga kelas
+penegakan: **install-time policy**, **runtime hard enforcement**, dan
+**prompt-only advisory**. Label jaminan lama dipetakan resmi:
+`enforced` = runtime hard enforcement yang terbukti menolak secara teknis;
+`platform-assisted` = enforcement native platform yang belum tentu setara
+runtime hard dan dinyatakan batasnya; `instructional`/advisory =
+prompt-only advisory. Taksonomi sensitivitas data adalah sumbu terpisah dan
+tidak memakai istilah kelas keamanan.
+
+## Batas fungsional tingkat 2 vs tingkat 3
+
+| Fitur | Tingkat 2 terkoneksi | Tingkat 3 live penuh |
+|---|---|---|
+| Baca/tulis satu hub lewat backend/konektor pilihan user | Ya, setelah gerbang aktivasi | Ya |
+| Snapshot/ekspor-impor dan rollback pin manual/semi-manual | Ya | Ya, terotomasi |
+| Auth dan pencabutan kredensial per instance agent terpusat | Tidak dijanjikan | Ya |
+| Inbox pengumuman live push/webhook | Tidak; background/session-start/manual | Ya |
+| Enforcement kewenangan di jalur operasi hub | Sebatas backend/platform | Ya, di operasi hub |
+| Layanan terkelola/multi-tenant | Tidak | Bentuk berbayar yang diputuskan nanti |
+
+Memakai Supabase + gateway MCP tetap tingkat 2 selama fitur kolom tingkat 3
+belum ada; batasnya fungsional, bukan ada/tidaknya server atau database.
+
+## Keputusan pemilik yang masih mengganjal
+
+Satu-satunya keputusan pemilik yang mengganjal blueprint adalah **backend
+referensi vertical slice pertama**, yang masih menunggu keputusan Dio:
+Git privat sebagai record slice pertama (audit/rollback paling mudah
+dibuktikan, Supabase adapter kedua), atau Supabase sebagai slice pertama
+karena itu hub Dio sendiri (Git sebagai sidecar record). Rekomendasi produk
+umum dan pilihan hub pribadi Dio adalah hal berbeda dari keputusan ini dan
+tidak menggantikannya. Penyusun blueprint tidak boleh mengarang pilihan ini;
+ia dinyatakan sebagai asumsi terbuka sampai Dio memutuskan.
+
+## Peta baca
+
+### Pintu masuk
+
+- `README.md` — pintu manusia dan agent: definisi, status, tiga tingkat,
+  prinsip, dan peta file.
+- `REVIEW.md` — satu file gabungan seluruh bahan uji revisi audit. Lampirkan
+  file ini sekali ke agent/model penguji atau penyusun blueprint.
+- File ini (24) — peta repo, urutan baca, dan kontrak bahan blueprint.
+
+### Konsep inti (01–15)
+
+Dokumen diskusi revisi audit, berurutan: masalah dan janji hasil; definisi
+dan batas framework; lima pilar; perjalanan user; tingkat 1 repo; tingkat 2
+install dan terkoneksi; onboarding wajib dan jejak hidup; siklus knowledge
+dan belajar; propagasi dan papan pengumuman; kewenangan dan keamanan;
+tingkat 3 kontrak; pembuktian di kita dulu; open source dan publikasi;
+roadmap; sintesis garis besar.
+
+### Paket uji dan audit (16–24)
+
+- 16 paket uji agent luar revisi, termasuk prompt pengujian.
+- 17 tanggapan audit ChatGPT pertama; 18 tanggapan audit Gemini pertama.
+  Keduanya **historis**: usulan yang dikoreksi file 19/23 tidak berlaku lagi;
+  keputusan berlaku adalah file 19, 23, dan file ini.
+- 19 sanggahan Dio: arah hub dan tools penghubung sejak awal.
+- 20 riset matriks kapabilitas platform, termasuk koreksi audit revisi.
+- 21 tanggapan audit Gemini atas revisi.
+- 22 katalog tools aktivasi Jalora; detailnya di `docs/research/tools/`
+  (22a backend/memory, 22b gateway/konektor/docs, 22c distribusi/skill/
+  policy/adapter, 22d keamanan/eval/sync).
+- 23 sintesis audit revisi ChatGPT dan Gemini: skor, temuan bersama, dan
+  tiga paket pekerjaan blueprint.
+- Laporan audit mentah ada di `docs/audit/` untuk verifikasi.
+
+### Index
+
+`00-index-diskusi-framework.md` adalah index seluruh pembahasan, keputusan,
+dan pengingat terbuka.
+
+## Keputusan yang sudah dikunci bahan ini
+
+- Jalora adalah composition layer open source Apache-2.0: peta, kontrak
+  logis kanonis, template, skill, dan policy. Bukan LLM, runtime, vendor,
+  atau layanan hosted yang memegang data user.
+- Backend hub pilihan user; tools penghubung di luar framework, resepnya di
+  dalam framework; fitur koneksi aktif hanya setelah setup terkoneksi
+  terverifikasi lewat gerbang aktivasi.
+- Label jujur per instalasi dan mode operasional background/session-start/
+  manual; kelas keamanan install-time, runtime hard enforcement, dan
+  prompt-only advisory.
+- HOT/WARM/COLD, meta-tugas opsional, platform target pertama Muse
+  (provisional/unverified sampai uji tangan), adopsi agentskills.io dan
+  Microsoft APM bila teruji.
+- Skor audit revisi: tingkat 1 sekitar 7/10, tingkat 2 sekitar 4–4,5/10.
+  Cukup matang untuk menyusun blueprint, belum cukup untuk blueprint final
+  atau build.
+
+## Yang wajib dihasilkan blueprint dari bahan ini
+
+Blueprint bukan rangkuman ulang. Ia harus menghasilkan artefak yang bisa
+diperiksa:
+
+1. Arsitektur: komponen, alur data, trust boundary, hubungan
+   agent–backend–gateway.
+2. Kontrak mesin: manifest, schema definitif entitas inti, ID, versi,
+   migrasi, kompatibilitas, contoh valid/invalid, conformance test.
+3. Backend: capability profile/tier per backend, satu jalur tulis
+   otoritatif, atomicity/concurrency/idempotency/konflik, resep setup dan
+   koneksi, ekspor/impor, fitur yang dinonaktifkan per backend.
+4. Adapter: capability matrix berbasis uji, bootstrap HOT yang benar-benar
+   termuat, pemanggilan dan refresh hub, jadwal, izin, label per instalasi.
+5. Keamanan: threat model menjadi kontrol spesifik, model kredensial per
+   agent, secret scanner terpilih dan teruji, enforcement, revoke, audit,
+   uji negatif teknis.
+6. UX: state machine onboarding, skip, gagal koneksi, retry, resume,
+   doctor, bahasa untuk user non-teknis.
+7. Pengujian: conformance suite, vertical slice dua agent, rollback, beban
+   konteks/token, kriteria gagal.
+8. Katalog aktivasi: pilihan tools per kategori dari file 22 dan riset
+   pendampingnya, dengan harga dan batas yang diverifikasi ulang saat
+   aktivasi.
+
+## Cara menguji bahan ini dari chat baru
+
+Lampirkan `REVIEW.md` terbaru dan beri link repo. Minta penguji membaca
+sampai habis, membedakan fakta/asumsi/pendapat, menilai pemahaman, celah,
+matriks platform, skor tingkat 1–2, dan putusan eksplisit: cukup baik untuk
+lanjut menyusun blueprint, atau masih perlu revisi dulu beserta daftar
+revisinya. Prompt lengkap ada di file 16.
+
+
+---
+
 <!-- ===== docs/design/00-index-diskusi-framework.md ===== -->
 
 # Index Diskusi Framework Jalora
@@ -5486,11 +5837,16 @@ Repo publik bahan uji konsep: https://github.com/dio-tis/jalora
 
 | Dokumen | File | Isi |
 |---|---|---|
-| Audit ChatGPT | `audit/audit-chatgpt-2027-01-01.txt` | Audit independen pertama, ChatGPT versi free |
-| Audit Gemini | `audit/audit-gemini-2027-01-01.txt` | Audit independen kedua |
-| 17 Tanggapan atas audit ChatGPT | `17-tanggapan-audit-chatgpt.md` | Pemilahan sanggahan dan usulan penutup celah |
-| 18 Tanggapan atas audit Gemini | `18-tanggapan-audit-gemini.md` | Temuan tambahan Gemini dan keputusan arah dua audit |
+| Audit ChatGPT | `audit/` (repo: `docs/audit/`) `audit-chatgpt-2027-01-01.txt` | Audit independen pertama, ChatGPT versi free |
+| Audit Gemini | `audit/` (repo: `docs/audit/`) `audit-gemini-2027-01-01.txt` | Audit independen kedua |
+| 17 Tanggapan atas audit ChatGPT | `17-tanggapan-audit-chatgpt.md` | **Historis** — usulan yang dikoreksi file 19/23 tidak berlaku |
+| 18 Tanggapan atas audit Gemini | `18-tanggapan-audit-gemini.md` | **Historis** — usulan yang dikoreksi file 19/23 tidak berlaku |
 | 19 Sanggahan Dio: arah hub dan tools penghubung | `19-sanggahan-dio-arah-hub-tools.md` | Koreksi arah yang mengikat revisi: backend pilihan user, tools di luar framework, gerbang aktivasi terkoneksi, web AI UI per kemampuan nyata |
+| 20 Riset matriks kapabilitas platform | `20-riset-matriks-kapabilitas-platform.md` | Matriks per platform dan label jujur per instalasi, termasuk koreksi audit revisi |
+| 21 Tanggapan audit Gemini atas revisi | `21-tanggapan-audit-gemini-revisi.md` | Skor dan celah blueprint dari audit revisi Gemini |
+| 22 Katalog tools aktivasi Jalora | `22-katalog-tools-aktivasi-jalora.md` | Rekomendasi tools per kategori; detail di `riset-tools/22a–22d` (repo: `docs/research/tools/`) |
+| 23 Sintesis audit revisi ChatGPT dan Gemini | `23-sintesis-audit-revisi-chatgpt-gemini.md` | Putusan bersama dan tiga paket pekerjaan blueprint |
+| 24 Peta repo dan bahan blueprint | `24-peta-repo-bahan-blueprint.md` | Glosarium, padanan label, batas fungsional tingkat 2/3, keputusan pemilik yang menunggu |
 
 ## Keputusan hasil audit dan sanggahan Dio
 
@@ -5587,8 +5943,6 @@ Dokumen konsep, blueprint, dan kode dibedakan statusnya. Tidak ada file yang
 boleh mengklaim fitur aktif, koneksi terbukti, atau keamanan enforced sebelum
 bukti ujinya ada.
 
-- `20-riset-matriks-kapabilitas-platform.md` — riset matriks kapabilitas
-  platform fokus web AI UI dan label jujur per instalasi.
 
 
 ---
@@ -5619,7 +5973,7 @@ dijanjikan sebelum cek tangan.
 
 ## Putusan ringkas
 
-- **Record kanonis Tier A:** GitHub (default) atau GitLab self-managed
+- **Record kanonis Tier A bersyarat:** GitHub (default hanya bila rulesets mengunci bypass/force-push, hak agent/operator terpisah, dan audit anchor eksternal ada; tanpa itu label turun) atau GitLab self-managed
   (kedaulatan), dan/atau Postgres — Neon sebagai referensi SaaS, Supabase
   opsi bundel, Postgres self-host jalur kedaulatan.
 - **Permukaan manusia Tier B:** Notion, Obsidian (+Git menjadi A), Anytype,
@@ -5675,7 +6029,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
 
 | Kandidat | Fungsi utama di Jalora | Koneksi agent | Tier | OSS/self-host | Harga mulai | Rekomendasi |
 |---|---|---|---|---|---|---|
-| GitHub | System of record kanonis (repo hub), audit, propagasi | Git native, REST/GraphQL API, MCP resmi | **A** (audit streaming Enterprise) | SaaS; Enterprise Server self-host berbayar | $0; Team $4/user/bln | **Utama** |
+| GitHub | System of record kanonis (repo hub), audit, propagasi | Git native, REST/GraphQL API, MCP resmi | **A bersyarat** (rulesets anti-bypass/force-push + pemisahan hak + audit anchor eksternal; audit streaming Enterprise) | SaaS; Enterprise Server self-host berbayar | $0; Team $4/user/bln | **Utama** |
 | GitLab | System of record kanonis alternatif, self-host penuh | Git native, REST/GraphQL API, MCP bawaan | **A** (audit events Premium+) | CE open-source self-host gratis; SaaS | $0; Premium $29/user/bln tahunan | **Utama (self-host)** |
 | Notion | Permukaan manusia: WARM peta, database task/knowledge | API resmi, MCP resmi hosted | **B** (sidecar wajib utk audit) | SaaS proprietary saja | $0; Plus $10/seat/bln tahunan | **Utama sbg permukaan, bukan record tunggal** |
 | Google Drive | Arsip file COLD, dokumen kolaboratif Workspace | Drive API, MCP resmi GA Nov 2026 | **B−** (sidecar utk rollback) | SaaS proprietary saja | 15 GB $0; One Basic $1.99/bln | **Opsi** |
@@ -5701,7 +6055,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
   REST/GraphQL API, dan MCP server resmi GitHub (hosted maupun lokal
   open-source; toolset bisa dibatasi read-only). Token/App harus
   least-privilege per repo — MCP tidak boleh lebih luas dari mandat.
-- **Tier: A.** Commit history append-only secara kriptografis (hash
+- **Tier: A bersyarat.** Commit history append-only secara kriptografis (hash
   chain), revert/rollback jelas, ACL per repo/org ditegakkan server,
   branch protection = runtime hard enforcement untuk jalur tulis.
   Catatan jujur: audit log API/streaming dan SSO/SCIM adalah fitur
@@ -5722,9 +6076,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
   50.000 menit per bulan; Packages: 500 MB / 2 GB / 50 GB. Harga
   personal Pro: belum terverifikasi dari halaman pricing utama.
 - **Rekomendasi: UTAMA** untuk hampir semua user, terutama tim dan
-  user yang sudah di ekosistem GitHub. Label instalasi: "Tier A,
-  runtime hard enforcement pada branch terlindungi; audit organisasi
-  penuh hanya Enterprise."
+  user yang sudah di ekosistem GitHub. Label instalasi hanya boleh "Tier A" bila rulesets terbukti menolak bypass dan force-push, hak agent terpisah dari operator/admin, dan audit anchor eksternal berjalan; tanpa syarat itu label turun dan kontrol yang belum ada disebut. Audit organisasi penuh hanya Enterprise.
 
 ## 2. GitLab
 
@@ -6001,7 +6353,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
    pribadi menolak agent workspace lain); rollback satu perubahan
    uji berhasil; ekspor terbuka berhasil dan bisa dibaca tanpa
    vendor; label tier + kelas keamanan dicatat dari hasil uji.
-5. **Label jujur contoh:** "GitHub Team — Tier A, hard enforcement
+5. **Label jujur contoh:** "GitHub Team — Tier A bersyarat terpenuhi, hard enforcement
    branch, audit organisasi terbatas"; "Notion Plus + sidecar Git —
    Tier B"; "Obsidian saja — Tier C snapshot"; "AFFiNE self-host —
    Tier B, MCP read-only terverifikasi, write belum aktif".
@@ -6439,7 +6791,7 @@ Konsekuensi untuk kelompok C:
 
 1. **Memory engine bukan sumber kebenaran tunggal secara default.** Kontrak kanonis Jalora (episode, fakta, lesson/skill, provenance, scope, kelas keamanan, status validasi) harus bisa diekspor dan dipindah. Engine yang menyimpan memori dalam format terbaca/terversioning lebih aman daripada yang opak.
 2. **HOT** = konteks sesi/agen aktif (cepat, boleh efemeral). **WARM** = memori kerja terkurasi (profil, keputusan, lesson tervalidasi). **COLD** = arsip episode mentah/provenance (jarang dibaca, wajib bisa diaudit dan di-rollback).
-3. **Tiga kelas keamanan** (operasionalisasi di dokumen ini): Kelas-1 publik/umum, Kelas-2 internal workspace/project, Kelas-3 sensitif (data pribadi, kredensial — kredensial tidak pernah masuk memori; data sensitif lain hanya di backend yang dikontrol user dengan akses ter-scope dan audit). Engine SaaS opak tidak boleh menerima Kelas-3 kecuali user secara eksplisit menerima label degradasi.
+3. **Taksonomi sensitivitas data** (terpisah dari tiga kelas keamanan penegakan install-time/runtime hard/prompt-only; jangan dicampur): D1 Data-Publik/umum, D2 Data-Internal workspace/project, D3 Data-Sensitif (data pribadi, kredensial — kredensial tidak pernah masuk memori; data sensitif lain hanya di backend yang dikontrol user dengan akses ter-scope dan audit). Engine SaaS opak tidak boleh menerima D3 Data-Sensitif kecuali user secara eksplisit menerima label degradasi.
 4. **Siklus belajar** butuh lebih dari retrieval: capture episode → distill jadi lesson/skill → validate (gerbang manusia/otomatis) → publish ke scope yang tepat → reuse lintas agen → decay/forget yang terkendali dan teraudit. Engine yang hanya mengekstrak fakta otomatis tanpa gerbang validasi harus dibungkus Jalora; hasil ekstraksi otomatis berstatus *kandidat*, bukan *tervalidasi*.
 
 ### Definisi tier backend (penilaian Jalora, bukan klaim vendor)
@@ -6463,7 +6815,7 @@ Mesin memori berbasis *knowledge graph + vector search*: dokumen, kode, dan perc
 - Empat operasi memori + session memory (HOT) dan graf permanen (WARM/COLD).
 - Dataset sebagai unit scope; izin dataset per user (read/write/delete/share terpisah menurut docs resmi) — fondasi pemetaan workspace/project Jalora.
 - Ontology (auto-ontology di Premium) untuk menyelaraskan skema entitas dengan kontrak kanonis Jalora — dipakai hati-hati: ontology hasil belajar mesin tetap kandidat sampai divalidasi.
-- Konektor sumber data (Slack, Notion, Linear, Google/Microsoft) di Cloud — hanya diaktifkan per sumber setelah verifikasi scope, karena konektor memperluas permukaan data Kelas-2/3.
+- Konektor sumber data (Slack, Notion, Linear, Google/Microsoft) di Cloud — hanya diaktifkan per sumber setelah verifikasi scope, karena konektor memperluas permukaan data D2/D3.
 - `improve` sebagai bahan distill; `forget` per dataset untuk decay/penghapusan ter-scope.
 
 ### Cara koneksi agent
@@ -6521,7 +6873,7 @@ Lapisan memori aplikasi: percakapan dikirim, fakta diekstrak dan di-scope per us
 - Proyek matang dan sangat populer (Apache-2.0, puluhan ribu star, rilis SDK 2.x pada 2026), tetapi arah produk bergeser ke Platform: fitur pembeda (graph, Dream, decay, profil) terkonsentrasi di Custom berbayar tak terpublikasi harganya. Risiko Jalora: rekomendasi yang bergantung fitur Custom tidak bisa dianggarkan user.
 - Harga berubah besar pada akhir Okt 2026 (plan Starter/Pro lama tidak lagi dijual ke akun baru; FAQ di halaman pricing masih menyebut angka lama $19/$249 — **jangan kutip FAQ itu sebagai harga berlaku**; yang berlaku adalah Free + Custom di badan halaman dan docs pricing FAQ resmi).
 - Ekstraksi otomatis bisa menyimpan fakta salah/berlebihan; gerbang validasi Jalora wajib sebelum fakta naik kelas menjadi lesson.
-- Insiden keamanan pihak ketiga pernah dilaporkan pada akhir 2026 di sumber non-resmi; **belum terverifikasi dari sumber resmi dalam riset ini** — jangan jadikan dasar keputusan, tetapi alasan tambahan untuk tidak menaruh Kelas-3 di SaaS mana pun tanpa label eksplisit.
+- Insiden keamanan pihak ketiga pernah dilaporkan pada akhir 2026 di sumber non-resmi; **belum terverifikasi dari sumber resmi dalam riset ini** — jangan jadikan dasar keputusan, tetapi alasan tambahan untuk tidak menaruh D3 Data-Sensitif di SaaS mana pun tanpa label eksplisit.
 
 ### OSS/self-host vs SaaS & harga (sumber resmi)
 - **OSS self-host: gratis** (Apache-2.0); user membayar infra, vector DB, dan model. GitHub: https://github.com/mem0ai/mem0
@@ -6582,7 +6934,7 @@ Dalam Jalora, Graphiti adalah kandidat **COLD/WARM temporal**: lapisan fakta yan
 ### Fitur yang dipakai Jalora
 - Episode → ekstraksi entitas/fakta → invalidasi fakta lama (`valid_at`/`invalid_at`/`expired_at`) + provenance ke episode sumber: bahan capture dan audit Jalora.
 - Hybrid retrieval (semantic + BM25 + graph traversal) dan ontology terpreskripsi/dipelajari.
-- `group_id` sebagai scope graf (wajib eksplisit di versi 1.0 menurut catatan rilis akhir 2026) — petakan ke workspace/project Jalora, jangan pakai group bersama untuk kelas keamanan berbeda.
+- `group_id` sebagai scope graf (wajib eksplisit di versi 1.0 menurut catatan rilis akhir 2026) — petakan ke workspace/project Jalora, jangan pakai group bersama untuk tingkat sensitivitas data berbeda.
 - Zep Cloud: Context MCP Server, webhooks/custom extraction/analytics (Flex Plus ke atas), audit logs + SSO/SCIM + SOC 2/HIPAA (Enterprise).
 
 ### Cara koneksi agent
@@ -6623,12 +6975,12 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 - Tipe memori Profile/Episodic/Skill (+ knowledge/wiki), ingest multimodal (dokumen, PDF, gambar, audio, Office, URL menurut docs resmi).
 - Hybrid retrieval (vector + keyword/BM25 + filter skalar).
 - MCP tools termasuk `add_memory`, `search_memory`, `get_profile`, `list_memories`, `delete_session`/`delete_memories`, `record_trajectory`, `recall_agent_experience` — cukup untuk gerbang round-trip dan decay ter-scope.
-- Penolakan menulis secret (API key/token/password) dan perlakuan recall sebagai data, bukan instruksi, menurut docs MCP resmi — selaras kelas keamanan Jalora, tetap diverifikasi saat aktivasi.
+- Penolakan menulis secret (API key/token/password) dan perlakuan recall sebagai data, bukan instruksi, menurut docs MCP resmi — selaras taksonomi sensitivitas data Jalora, tetap diverifikasi saat aktivasi.
 
 ### Cara koneksi agent
 - **HTTP API v2** yang sama untuk Cloud dan self-host (`/api/v2/memory/add`, `/search`, dll.; Bearer auth di Cloud), **Python SDK** (cloud: `everos-cloud`), dan **MCP server** tiga jalur: connector cloud OAuth (`https://everos-mcp.evermind.ai/mcp`, pilih Memory Space saat consent), server lokal `uvx everos-mcp` (API key untuk Cloud; tanpa key untuk deployment self-host non-evermind.ai), dan MCP bawaan server lokal (Streamable HTTP di `127.0.0.1:8000/mcp` pada versi terbaru menurut README).
 - Plugin/skill untuk agen coding (Claude Code plugin, OpenClaw/Hermes/Codex kompatibel menurut docs/README resmi).
-- Identitas/scope MCP adalah konfigurasi server (`EVEROS_USER_ID`, `EVEROS_APP_ID`/`EVEROS_PROJECT_ID`), bukan argumen tool — bagus untuk mencegah agen mengarang scope, tetapi Jalora harus mengatur satu konfigurasi per scope/kelas keamanan.
+- Identitas/scope MCP adalah konfigurasi server (`EVEROS_USER_ID`, `EVEROS_APP_ID`/`EVEROS_PROJECT_ID`), bukan argumen tool — bagus untuk mencegah agen mengarang scope, tetapi Jalora harus mengatur satu konfigurasi per scope/tingkat sensitivitas data.
 
 ### Tier backend
 - **Self-host + Git + gateway Jalora: Tier A−.** Sumber kebenaran Markdown bisa di-commit, di-diff, di-rollback dengan git; indeks turunan bisa dibuang dan dibangun ulang; scope per user/app/project jelas. Kekurangan native: server lokal bind `127.0.0.1` dan **mempercayai caller lokal (tanpa autentikasi)** menurut docs resmi — RLS/audit append-only bukan primitif bawaan. Tanpa gateway + commit otomatis Jalora, instalasi adalah **Tier B** (single-user lokal tepercaya). Dengan keduanya, naik A− untuk hub pribadi/tim kecil; multi-tenant end-user tetap B.
@@ -6636,7 +6988,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 
 ### Batas penting & kematangan
 - Paling muda di kelompok ini: repo berasal dari akhir Okt 2025 (nama EverMemOS), rilis cepat sepanjang 2026 (1.x), API v1 cloud sudah dipensiunkan Nov 2026 dan diganti v2 — tanda iterasi cepat sekaligus risiko breaking change. Pin versi, uji migrasi, dan jangan jadikan satu-satunya salinan tanpa backup Markdown+git (yang memang mudah karena formatnya file).
-- Butuh model ekstraksi/embedding/rerank (quickstart resmi mengarah ke provider seperti OpenRouter; endpoint OpenAI-compatible lokal didukung menurut docs) — biaya dan privasi mengikuti pilihan model; untuk Kelas-3, model lokal atau provider yang disetujui user wajib.
+- Butuh model ekstraksi/embedding/rerank (quickstart resmi mengarah ke provider seperti OpenRouter; endpoint OpenAI-compatible lokal didukung menurut docs) — biaya dan privasi mengikuti pilihan model; untuk D3 Data-Sensitif, model lokal atau provider yang disetujui user wajib.
 - Satuan kuota Cloud **MCU tidak didefinisikan** di halaman pricing yang dibaca — **belum terverifikasi** arti/konversinya; Jalora tidak boleh menjanjikan kapasitas Cloud dalam satuan episode/token.
 - Benchmark (#1 LoCoMo/LongMemEval di README) adalah klaim vendor dengan metodologi mereka; perlakukan sebagai klaim, uji sendiri.
 - Promo "3× usage 6 bulan" untuk Pro tampil di pricing resmi saat riset; syarat rinci belum terverifikasi — jangan jadikan dasar anggaran.
@@ -6669,7 +7021,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 2. **Tambahkan Cognee self-host** bila korpus user berat dokumen/kode dan pertanyaan relasional gagal dijawab pencarian file/vektor — sebagai lapisan graf WARM/COLD kedua, bukan pengganti log kanonis. Cloud Cognee hanya turunan berlabel.
 3. **Tambahkan Graphiti** hanya bila kebutuhan temporal terbukti (fakta sering berubah dan riwayatnya ditanyakan) dan user sanggup graph DB + gateway; jangan ekspos reference server apa adanya.
 4. **Mem0** untuk user developer aplikasi end-user; **Letta** hanya mengikuti pilihan runtime user. Keduanya bukan default hub.
-5. **Tidak ada engine yang diaktifkan untuk Kelas-3 di SaaS** tanpa persetujuan eksplisit + label degradasi; kredensial tidak pernah masuk memori engine mana pun.
+5. **Tidak ada engine yang diaktifkan untuk D3 Data-Sensitif di SaaS** tanpa persetujuan eksplisit + label degradasi; kredensial tidak pernah masuk memori engine mana pun.
 
 ### Gerbang verifikasi minimum sebelum label "aktif" (semua kandidat)
 - Round-trip nyata: tulis episode uji ber-scope → baca kembali dari agen/klien kedua → hapus/decay → buktikan hilang dari retrieval.
@@ -6694,7 +7046,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 
 | Kandidat | Kategori | Tier | Koneksi agent | Model | Harga mulai (1 Jan 2027) | Rekomendasi |
 |---|---|---|---|---|---|---|
-| GitHub | Git/record | A (audit org: Enterprise) | API, MCP resmi, Git | SaaS | Free $0; Team $4/user/bln | **Utama default** |
+| GitHub | Git/record | A bersyarat (anti-bypass/force-push + pemisahan hak + audit anchor; audit org: Enterprise) | API, MCP resmi, Git | SaaS | Free $0; Team $4/user/bln | **Utama default** |
 | GitLab | Git/record | A (audit: Premium+) | API, MCP resmi, Git | SaaS + CE self-host OSS | Free $0; Premium $29/user/bln tahunan | Utama kedaulatan self-host |
 | Notion | Docs/database manusia | B | API, MCP resmi | SaaS | Free $0; Plus $10/seat/bln tahunan | Opsi permukaan tim + sidecar |
 | Google Drive | File/arsip | B− | API, MCP resmi | SaaS | 15 GB gratis; One $1.99/bln | Opsi COLD |
@@ -6714,7 +7066,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 
 # Rekomendasi Jalur Aktivasi
 
-1. **Jalur default non-teknis:** record Tier A GitHub privat + permukaan
+1. **Jalur default non-teknis:** record GitHub privat Tier A bersyarat + permukaan
    Notion/Obsidian bila perlu + R2 untuk COLD. Aktivasi wajib membuktikan
    baca/tulis, rollback revert, penolakan akses di luar scope, ekspor
    terbuka, dan sidecar snapshot permukaan Tier B.
@@ -7287,7 +7639,7 @@ Ringkasan keputusan di depan:
 | Artefak kanonis | GitHub Releases | — | server distribusi sendiri |
 | Registry bahasa | npm bila core JS/TS; PyPI+uv bila core Python | pipx fallback; Homebrew tap tingkat 2 | dua implementasi penuh npm+PyPI sekaligus |
 | Adapter Claude | plugin + marketplace Jalora sendiri | Anthropic Directory | marketplace Claude deprecated, MCPB sebagai satu-satunya jalur |
-| Adapter ChatGPT | Plugin Directory (skill+MCP) | workspace/GitHub marketplace tim | Custom GPT (pensiun) |
+| Adapter ChatGPT | Distribusi skill/plugin terpisah dari custom MCP app (URL server, Business/Enterprise/Edu + admin/RBAC); Projects = snapshot terkelola | workspace marketplace tim | Custom GPT (pensiun); mengasumsikan plugin ZIP skill+MCP sebagai jalur koneksi hub |
 | Adapter Gemini | Gemini Skills (`SKILL.md`) | — | Gems untuk pengembangan baru |
 | Adapter agent self-hosted | ClawHub (OpenClaw), Hermes Skills Hub via GitHub tap | Skillpack.app registry privat tim | CreminiAI SkillPack (runtime), OpenClaw Template eksperimental |
 | Bundle MCP lokal | — | MCPB sebagai asset release | MCPB sebagai distribusi umum |
@@ -7320,7 +7672,7 @@ adapter pertama.
   registry wajib. Secret MCP sebagai referensi `${VAR}`; MCP self-defined
   dari paket orang lain ditahan sampai dideklarasikan/di-approve.
   Transitive dependencies, inventory CycloneDX/SPDX, content scanning
-  hidden Unicode. Spesifikasi terbuka OpenAPM 1.0.0 dengan conformance
+  hidden Unicode. Spesifikasi terbuka OpenAPM 1.0.0 (bukan v0.x) dengan conformance
   tests, dibangun di atas AGENTS.md, Agent Skills, dan MCP.
 - **Platform didukung (resmi):** GitHub Copilot, Claude Code, Grok Build,
   Cursor, OpenCode, Codex, Gemini CLI, Windsurf, Kiro, Pi. OS macOS,
@@ -7547,21 +7899,23 @@ bukan fondasi policy/kontrak.
 
 ## 6. ChatGPT plugins/apps (OpenAI)
 
-**Rekomendasi: Utama** untuk permukaan ChatGPT; **Skip Custom GPT**
-(pensiun).
+**Rekomendasi: Utama terpisah per jalur** untuk permukaan ChatGPT; **Skip
+Custom GPT** (pensiun). Model lama "plugin ZIP skill+MCP" sebagai jalur
+koneksi hub **tidak akurat dan tidak dipakai**.
 
-- **Fungsi dalam Jalora:** emitter permukaan konsumen/workspace; skill
-  Jalora + app/MCP ke hub user dalam satu paket workflow.
+- **Fungsi dalam Jalora:** tiga jalur yang tidak boleh dicampur. (1)
+  Distribusi skill/plugin membawa cara kerja Jalora. (2) Custom MCP adalah
+  custom app via URL server remote untuk koneksi ke backend hub user,
+  terbatas paket Business dan Enterprise/Edu di web dengan kontrol
+  admin/RBAC — bukan jalur default akun personal Free/Plus/Pro. (3)
+  Projects membawa instruksi + file sebagai snapshot terkelola; Scheduled
+  Task yang dibuat dalam Project tidak membaca file Project. Codex adalah
+  target adapter sendiri, bukan permukaan ChatGPT web.
 - **Format/mekanisme:** plugin = bundle skills, connected apps, app
-  templates, extensions. App menghubungkan satu layanan; plugin mengemas
-  app+skill. Submit publik ZIP via portal developer, review OpenAI,
-  publish manual setelah approved. Plugin MCP: server remote HTTPS
-  publik, hanya 1 MCP server per plugin, verifikasi domain, scan tools;
-  menambah MCP ke plugin skills-only yang sudah ada tidak didukung —
-  harus masuk ZIP awal. Plugin lokal/desktop-only tidak jalan di web.
-  Workspace plugin: admin import marketplace repo GitHub (katalog JSON,
-  sinkron harian) atau upload ZIP; kebijakan Available/Installed per
-  role.
+  templates, extensions untuk distribusi; koneksi hub berjalan lewat
+  custom MCP app terpisah, bukan diasumsikan menyatu dalam paket plugin.
+  Workspace plugin: admin import marketplace repo GitHub atau upload ZIP;
+  kebijakan Available/Installed per role.
 - **Platform:** ChatGPT web/desktop/mobile + Codex, direktori universal
   sama; fitur beda per permukaan, label "Desktop only" eksplisit.
 - **Kematangan/versi:** generasi baru menggantikan App Directory dan
@@ -7863,7 +8217,7 @@ dan bukan satu-satunya jalur.
 | CreminiAI SkillPack | Runtime agent Slack/Telegram | Skip | MIT | Angka resmi belum terverifikasi; API key user |
 | Claude plugin/marketplace | Emitter lokal + marketplace Jalora | **Utama** | Format terbuka; Claude proprietary | Listing tanpa biaya dinyatakan; Pro $20, Max $100, Team $20/$100 per member/bln |
 | Anthropic Directory | Discovery claude.ai | Opsi | Proprietary directory | Plan berbayar pen-submit |
-| ChatGPT plugins/apps | Emitter ChatGPT/Codex skill+MCP | **Utama** | Paket bebas; platform proprietary | Plus $20; Pro $100/$200/$500 per bln |
+| ChatGPT plugins/apps | Distribusi skill/plugin; custom MCP app terpisah (Business/Enterprise/Edu + admin/RBAC); Projects snapshot terkelola | **Utama terpisah per jalur** | Paket bebas; platform proprietary | Plus $20; Pro $100/$200/$500 per bln; custom MCP per paket workspace |
 | Gemini Skills | Emitter skill instruksi | **Utama** | Format terbuka; Gemini proprietary | Free $0; Plus $4.99; Pro $19.99; Ultra $99.99/$199.99 per bln |
 | OpenClaw ClawHub | Registry skill self-hosted | **Utama** | MIT | Gratis resmi; model/hardware user |
 | Hermes Skills Hub | Tap GitHub + gerbang deklaratif | **Utama** | README MIT, LICENSE wajib dibaca | Agent gratis; Portal belum terverifikasi |
@@ -7894,8 +8248,8 @@ dan bukan satu-satunya jalur.
 **Tingkat 2 — menempel di platform asal, aktivasi terverifikasi:**
 
 1. Emitter per platform dari kontrak kanonis yang sama: Claude plugin +
-   marketplace Jalora sendiri; ChatGPT plugin ZIP skill+MCP (MCP masuk
-   sejak ZIP awal); Gemini Skill folder `SKILL.md` berlabel instruksi
+   marketplace Jalora sendiri; ChatGPT distribusi skill/plugin terpisah
+   dari custom MCP app dan Projects; Gemini Skill folder `SKILL.md` berlabel instruksi
    saja; skill ClawHub; skill Hermes via GitHub tap dengan deklarasi
    `requires_toolsets`/env sebagai referensi gerbang aktivasi.
 2. Homebrew tap sendiri untuk macOS/Linux setelah CLI stabil; MCPB

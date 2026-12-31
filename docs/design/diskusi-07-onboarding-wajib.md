@@ -110,7 +110,10 @@ menawarkan transfer masuk per sumber (iya/skip), lalu memprosesnya ke backend
 hub yang sudah terkoneksi: klasifikasi workspace, dedup, konflik diputuskan
 user, timestamp dan provenance wajib, status dan tingkat kepercayaan dicatat.
 
-Penyaringan secret dan data sensitif tidak mengandalkan instruksi LLM.
+Penyaringan secret tidak mengandalkan instruksi LLM. Janji PII dinyatakan
+jujur: tanpa engine PII/DLP yang terpasang dan teruji, v0.x tidak menjanjikan
+deteksi data pribadi sensitif dalam bahasa bebas; yang dijanjikan adalah
+secret scanner deterministik dan persetujuan user sebelum transfer.
 Sebelum artefak masuk hub bersama, dipromosikan, atau di-commit, ia melewati
 secret scanner deterministik (aturan regex/entropy/pre-commit, pola seperti
 gitleaks) sesuai threat model nomor 10. Temuan scanner menghentikan transfer
@@ -165,6 +168,15 @@ menampung keadaan setiap bagian onboarding dan aktivasi fitur:
 - kesegaran terakhir: kapan terakhir cek pengumuman/perawatan, pengumuman
   belum dibaca, dan beban token HOT/WARM terakhir diukur doctor;
 - keputusan user apakah satu bagian benar-benar final atau belum.
+
+**Lokasi jejak saat skip/native-only:** jejak tetap wajib ada. Bila hub
+bersama di-skip, jejak disimpan di permukaan persisten platform asal
+(memory/workspace native atau file lokal platform) dan dilabeli
+snapshot/native-only; bila platform tidak punya permukaan persisten, jejak
+diekspor sebagai satu file milik user dan doctor menyatakan mode manual.
+Jejak tidak pernah hanya hidup di riwayat chat. Kegagalan verifikasi
+bersifat fail-closed: fitur tidak aktif dan label tidak naik sampai bukti
+ada.
 
 Tujuannya agar sistem tetap ingat dan bisa mengingatkan user:
 merekomendasikan bagian yang di-skip atau belum aktif saat memang dibutuhkan,

@@ -4,6 +4,16 @@ Tanggal: 1 Januari 2027 · Status: bahan pembahasan Dio dan gatis sebelum
 revisi file poin dan sebelum build. Sumber: `audit/audit-chatgpt-2027-01-01.txt`
 (ChatGPT versi free, diuji Dio dengan paket uji Jalora).
 
+> **STATUS HISTORIS — SUPERSEDED SEBAGIAN (1 Jan 2027).** File ini adalah
+> tanggapan atas audit pertama dan dipertahankan sebagai riwayat. Usulan di
+> dalamnya yang **sudah digantikan** keputusan berlaku di file 19–24 antara
+> lain: hub kanonis fisik folder Git, penyempitan web AI UI keluar dari
+> janji tingkat 2, dan status APM v0.x. Keputusan yang mengikat penyusun
+> blueprint adalah file 19 (backend pilihan user + gerbang aktivasi), 20
+> (matriks/label), 22 (katalog tools), 23 (sintesis audit revisi), dan 24
+> (peta bahan blueprint). Temuan audit yang masih berlaku: data-plane,
+> enforcement, dan kontrak mesin harus dibuktikan, bukan diklaim.
+
 ## Penilaian umum
 
 Audit ini valid dan tajam. Putusan intinya diterima: model konseptual Jalora

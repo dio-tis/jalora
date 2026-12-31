@@ -98,6 +98,21 @@ Tingkat 3 tidak mengganti kontrak tingkat 1–2. Ia mengautomasi dan
 menghidupkan langkah yang sebelumnya manual/semi-manual di belakang kontrak
 yang sama.
 
+### 3.3 Daftar fitur fungsional yang bisa diuji
+
+Batas tingkat 2/3 ditentukan fitur, bukan ada/tidaknya server, database,
+atau gateway MCP. Supabase + gateway MCP tetap tingkat 2 selama fitur
+tingkat 3 belum ada.
+
+| Fitur | Tingkat 2 | Tingkat 3 |
+|---|---|---|
+| Baca/tulis satu hub lewat backend/konektor pilihan user | Ya | Ya |
+| Snapshot, ekspor/impor, rollback pin manual/semi-manual | Ya | Terotomasi |
+| Auth/revoke kredensial per instance agent terpusat | Tidak dijanjikan | Ya |
+| Inbox live push/webhook | Tidak; mode background/session-start/manual | Ya |
+| Enforcement di jalur operasi hub | Sebatas backend/platform | Ya |
+| Terkelola/multi-tenant | Tidak | Diputuskan saat fase dibuka |
+
 ## 4. Backend hub pilihan user
 
 Sebelum onboarding dinyatakan selesai, user wajib menentukan tempat menyimpan

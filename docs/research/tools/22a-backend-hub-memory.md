@@ -22,7 +22,7 @@ dijanjikan sebelum cek tangan.
 
 ## Putusan ringkas
 
-- **Record kanonis Tier A:** GitHub (default) atau GitLab self-managed
+- **Record kanonis Tier A bersyarat:** GitHub (default hanya bila rulesets mengunci bypass/force-push, hak agent/operator terpisah, dan audit anchor eksternal ada; tanpa itu label turun) atau GitLab self-managed
   (kedaulatan), dan/atau Postgres — Neon sebagai referensi SaaS, Supabase
   opsi bundel, Postgres self-host jalur kedaulatan.
 - **Permukaan manusia Tier B:** Notion, Obsidian (+Git menjadi A), Anytype,
@@ -78,7 +78,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
 
 | Kandidat | Fungsi utama di Jalora | Koneksi agent | Tier | OSS/self-host | Harga mulai | Rekomendasi |
 |---|---|---|---|---|---|---|
-| GitHub | System of record kanonis (repo hub), audit, propagasi | Git native, REST/GraphQL API, MCP resmi | **A** (audit streaming Enterprise) | SaaS; Enterprise Server self-host berbayar | $0; Team $4/user/bln | **Utama** |
+| GitHub | System of record kanonis (repo hub), audit, propagasi | Git native, REST/GraphQL API, MCP resmi | **A bersyarat** (rulesets anti-bypass/force-push + pemisahan hak + audit anchor eksternal; audit streaming Enterprise) | SaaS; Enterprise Server self-host berbayar | $0; Team $4/user/bln | **Utama** |
 | GitLab | System of record kanonis alternatif, self-host penuh | Git native, REST/GraphQL API, MCP bawaan | **A** (audit events Premium+) | CE open-source self-host gratis; SaaS | $0; Premium $29/user/bln tahunan | **Utama (self-host)** |
 | Notion | Permukaan manusia: WARM peta, database task/knowledge | API resmi, MCP resmi hosted | **B** (sidecar wajib utk audit) | SaaS proprietary saja | $0; Plus $10/seat/bln tahunan | **Utama sbg permukaan, bukan record tunggal** |
 | Google Drive | Arsip file COLD, dokumen kolaboratif Workspace | Drive API, MCP resmi GA Nov 2026 | **B−** (sidecar utk rollback) | SaaS proprietary saja | 15 GB $0; One Basic $1.99/bln | **Opsi** |
@@ -104,7 +104,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
   REST/GraphQL API, dan MCP server resmi GitHub (hosted maupun lokal
   open-source; toolset bisa dibatasi read-only). Token/App harus
   least-privilege per repo — MCP tidak boleh lebih luas dari mandat.
-- **Tier: A.** Commit history append-only secara kriptografis (hash
+- **Tier: A bersyarat.** Commit history append-only secara kriptografis (hash
   chain), revert/rollback jelas, ACL per repo/org ditegakkan server,
   branch protection = runtime hard enforcement untuk jalur tulis.
   Catatan jujur: audit log API/streaming dan SSO/SCIM adalah fitur
@@ -125,9 +125,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
   50.000 menit per bulan; Packages: 500 MB / 2 GB / 50 GB. Harga
   personal Pro: belum terverifikasi dari halaman pricing utama.
 - **Rekomendasi: UTAMA** untuk hampir semua user, terutama tim dan
-  user yang sudah di ekosistem GitHub. Label instalasi: "Tier A,
-  runtime hard enforcement pada branch terlindungi; audit organisasi
-  penuh hanya Enterprise."
+  user yang sudah di ekosistem GitHub. Label instalasi hanya boleh "Tier A" bila rulesets terbukti menolak bypass dan force-push, hak agent terpisah dari operator/admin, dan audit anchor eksternal berjalan; tanpa syarat itu label turun dan kontrol yang belum ada disebut. Audit organisasi penuh hanya Enterprise.
 
 ## 2. GitLab
 
@@ -404,7 +402,7 @@ prompt-only advisory). Dokumen ini riset aktivasi, bukan build/signup.
    pribadi menolak agent workspace lain); rollback satu perubahan
    uji berhasil; ekspor terbuka berhasil dan bisa dibaca tanpa
    vendor; label tier + kelas keamanan dicatat dari hasil uji.
-5. **Label jujur contoh:** "GitHub Team — Tier A, hard enforcement
+5. **Label jujur contoh:** "GitHub Team — Tier A bersyarat terpenuhi, hard enforcement
    branch, audit organisasi terbatas"; "Notion Plus + sidecar Git —
    Tier B"; "Obsidian saja — Tier C snapshot"; "AFFiNE self-host —
    Tier B, MCP read-only terverifikasi, write belum aktif".
@@ -842,7 +840,7 @@ Konsekuensi untuk kelompok C:
 
 1. **Memory engine bukan sumber kebenaran tunggal secara default.** Kontrak kanonis Jalora (episode, fakta, lesson/skill, provenance, scope, kelas keamanan, status validasi) harus bisa diekspor dan dipindah. Engine yang menyimpan memori dalam format terbaca/terversioning lebih aman daripada yang opak.
 2. **HOT** = konteks sesi/agen aktif (cepat, boleh efemeral). **WARM** = memori kerja terkurasi (profil, keputusan, lesson tervalidasi). **COLD** = arsip episode mentah/provenance (jarang dibaca, wajib bisa diaudit dan di-rollback).
-3. **Tiga kelas keamanan** (operasionalisasi di dokumen ini): Kelas-1 publik/umum, Kelas-2 internal workspace/project, Kelas-3 sensitif (data pribadi, kredensial — kredensial tidak pernah masuk memori; data sensitif lain hanya di backend yang dikontrol user dengan akses ter-scope dan audit). Engine SaaS opak tidak boleh menerima Kelas-3 kecuali user secara eksplisit menerima label degradasi.
+3. **Taksonomi sensitivitas data** (terpisah dari tiga kelas keamanan penegakan install-time/runtime hard/prompt-only; jangan dicampur): D1 Data-Publik/umum, D2 Data-Internal workspace/project, D3 Data-Sensitif (data pribadi, kredensial — kredensial tidak pernah masuk memori; data sensitif lain hanya di backend yang dikontrol user dengan akses ter-scope dan audit). Engine SaaS opak tidak boleh menerima D3 Data-Sensitif kecuali user secara eksplisit menerima label degradasi.
 4. **Siklus belajar** butuh lebih dari retrieval: capture episode → distill jadi lesson/skill → validate (gerbang manusia/otomatis) → publish ke scope yang tepat → reuse lintas agen → decay/forget yang terkendali dan teraudit. Engine yang hanya mengekstrak fakta otomatis tanpa gerbang validasi harus dibungkus Jalora; hasil ekstraksi otomatis berstatus *kandidat*, bukan *tervalidasi*.
 
 ### Definisi tier backend (penilaian Jalora, bukan klaim vendor)
@@ -866,7 +864,7 @@ Mesin memori berbasis *knowledge graph + vector search*: dokumen, kode, dan perc
 - Empat operasi memori + session memory (HOT) dan graf permanen (WARM/COLD).
 - Dataset sebagai unit scope; izin dataset per user (read/write/delete/share terpisah menurut docs resmi) — fondasi pemetaan workspace/project Jalora.
 - Ontology (auto-ontology di Premium) untuk menyelaraskan skema entitas dengan kontrak kanonis Jalora — dipakai hati-hati: ontology hasil belajar mesin tetap kandidat sampai divalidasi.
-- Konektor sumber data (Slack, Notion, Linear, Google/Microsoft) di Cloud — hanya diaktifkan per sumber setelah verifikasi scope, karena konektor memperluas permukaan data Kelas-2/3.
+- Konektor sumber data (Slack, Notion, Linear, Google/Microsoft) di Cloud — hanya diaktifkan per sumber setelah verifikasi scope, karena konektor memperluas permukaan data D2/D3.
 - `improve` sebagai bahan distill; `forget` per dataset untuk decay/penghapusan ter-scope.
 
 ### Cara koneksi agent
@@ -924,7 +922,7 @@ Lapisan memori aplikasi: percakapan dikirim, fakta diekstrak dan di-scope per us
 - Proyek matang dan sangat populer (Apache-2.0, puluhan ribu star, rilis SDK 2.x pada 2026), tetapi arah produk bergeser ke Platform: fitur pembeda (graph, Dream, decay, profil) terkonsentrasi di Custom berbayar tak terpublikasi harganya. Risiko Jalora: rekomendasi yang bergantung fitur Custom tidak bisa dianggarkan user.
 - Harga berubah besar pada akhir Okt 2026 (plan Starter/Pro lama tidak lagi dijual ke akun baru; FAQ di halaman pricing masih menyebut angka lama $19/$249 — **jangan kutip FAQ itu sebagai harga berlaku**; yang berlaku adalah Free + Custom di badan halaman dan docs pricing FAQ resmi).
 - Ekstraksi otomatis bisa menyimpan fakta salah/berlebihan; gerbang validasi Jalora wajib sebelum fakta naik kelas menjadi lesson.
-- Insiden keamanan pihak ketiga pernah dilaporkan pada akhir 2026 di sumber non-resmi; **belum terverifikasi dari sumber resmi dalam riset ini** — jangan jadikan dasar keputusan, tetapi alasan tambahan untuk tidak menaruh Kelas-3 di SaaS mana pun tanpa label eksplisit.
+- Insiden keamanan pihak ketiga pernah dilaporkan pada akhir 2026 di sumber non-resmi; **belum terverifikasi dari sumber resmi dalam riset ini** — jangan jadikan dasar keputusan, tetapi alasan tambahan untuk tidak menaruh D3 Data-Sensitif di SaaS mana pun tanpa label eksplisit.
 
 ### OSS/self-host vs SaaS & harga (sumber resmi)
 - **OSS self-host: gratis** (Apache-2.0); user membayar infra, vector DB, dan model. GitHub: https://github.com/mem0ai/mem0
@@ -985,7 +983,7 @@ Dalam Jalora, Graphiti adalah kandidat **COLD/WARM temporal**: lapisan fakta yan
 ### Fitur yang dipakai Jalora
 - Episode → ekstraksi entitas/fakta → invalidasi fakta lama (`valid_at`/`invalid_at`/`expired_at`) + provenance ke episode sumber: bahan capture dan audit Jalora.
 - Hybrid retrieval (semantic + BM25 + graph traversal) dan ontology terpreskripsi/dipelajari.
-- `group_id` sebagai scope graf (wajib eksplisit di versi 1.0 menurut catatan rilis akhir 2026) — petakan ke workspace/project Jalora, jangan pakai group bersama untuk kelas keamanan berbeda.
+- `group_id` sebagai scope graf (wajib eksplisit di versi 1.0 menurut catatan rilis akhir 2026) — petakan ke workspace/project Jalora, jangan pakai group bersama untuk tingkat sensitivitas data berbeda.
 - Zep Cloud: Context MCP Server, webhooks/custom extraction/analytics (Flex Plus ke atas), audit logs + SSO/SCIM + SOC 2/HIPAA (Enterprise).
 
 ### Cara koneksi agent
@@ -1026,12 +1024,12 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 - Tipe memori Profile/Episodic/Skill (+ knowledge/wiki), ingest multimodal (dokumen, PDF, gambar, audio, Office, URL menurut docs resmi).
 - Hybrid retrieval (vector + keyword/BM25 + filter skalar).
 - MCP tools termasuk `add_memory`, `search_memory`, `get_profile`, `list_memories`, `delete_session`/`delete_memories`, `record_trajectory`, `recall_agent_experience` — cukup untuk gerbang round-trip dan decay ter-scope.
-- Penolakan menulis secret (API key/token/password) dan perlakuan recall sebagai data, bukan instruksi, menurut docs MCP resmi — selaras kelas keamanan Jalora, tetap diverifikasi saat aktivasi.
+- Penolakan menulis secret (API key/token/password) dan perlakuan recall sebagai data, bukan instruksi, menurut docs MCP resmi — selaras taksonomi sensitivitas data Jalora, tetap diverifikasi saat aktivasi.
 
 ### Cara koneksi agent
 - **HTTP API v2** yang sama untuk Cloud dan self-host (`/api/v2/memory/add`, `/search`, dll.; Bearer auth di Cloud), **Python SDK** (cloud: `everos-cloud`), dan **MCP server** tiga jalur: connector cloud OAuth (`https://everos-mcp.evermind.ai/mcp`, pilih Memory Space saat consent), server lokal `uvx everos-mcp` (API key untuk Cloud; tanpa key untuk deployment self-host non-evermind.ai), dan MCP bawaan server lokal (Streamable HTTP di `127.0.0.1:8000/mcp` pada versi terbaru menurut README).
 - Plugin/skill untuk agen coding (Claude Code plugin, OpenClaw/Hermes/Codex kompatibel menurut docs/README resmi).
-- Identitas/scope MCP adalah konfigurasi server (`EVEROS_USER_ID`, `EVEROS_APP_ID`/`EVEROS_PROJECT_ID`), bukan argumen tool — bagus untuk mencegah agen mengarang scope, tetapi Jalora harus mengatur satu konfigurasi per scope/kelas keamanan.
+- Identitas/scope MCP adalah konfigurasi server (`EVEROS_USER_ID`, `EVEROS_APP_ID`/`EVEROS_PROJECT_ID`), bukan argumen tool — bagus untuk mencegah agen mengarang scope, tetapi Jalora harus mengatur satu konfigurasi per scope/tingkat sensitivitas data.
 
 ### Tier backend
 - **Self-host + Git + gateway Jalora: Tier A−.** Sumber kebenaran Markdown bisa di-commit, di-diff, di-rollback dengan git; indeks turunan bisa dibuang dan dibangun ulang; scope per user/app/project jelas. Kekurangan native: server lokal bind `127.0.0.1` dan **mempercayai caller lokal (tanpa autentikasi)** menurut docs resmi — RLS/audit append-only bukan primitif bawaan. Tanpa gateway + commit otomatis Jalora, instalasi adalah **Tier B** (single-user lokal tepercaya). Dengan keduanya, naik A− untuk hub pribadi/tim kecil; multi-tenant end-user tetap B.
@@ -1039,7 +1037,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 
 ### Batas penting & kematangan
 - Paling muda di kelompok ini: repo berasal dari akhir Okt 2025 (nama EverMemOS), rilis cepat sepanjang 2026 (1.x), API v1 cloud sudah dipensiunkan Nov 2026 dan diganti v2 — tanda iterasi cepat sekaligus risiko breaking change. Pin versi, uji migrasi, dan jangan jadikan satu-satunya salinan tanpa backup Markdown+git (yang memang mudah karena formatnya file).
-- Butuh model ekstraksi/embedding/rerank (quickstart resmi mengarah ke provider seperti OpenRouter; endpoint OpenAI-compatible lokal didukung menurut docs) — biaya dan privasi mengikuti pilihan model; untuk Kelas-3, model lokal atau provider yang disetujui user wajib.
+- Butuh model ekstraksi/embedding/rerank (quickstart resmi mengarah ke provider seperti OpenRouter; endpoint OpenAI-compatible lokal didukung menurut docs) — biaya dan privasi mengikuti pilihan model; untuk D3 Data-Sensitif, model lokal atau provider yang disetujui user wajib.
 - Satuan kuota Cloud **MCU tidak didefinisikan** di halaman pricing yang dibaca — **belum terverifikasi** arti/konversinya; Jalora tidak boleh menjanjikan kapasitas Cloud dalam satuan episode/token.
 - Benchmark (#1 LoCoMo/LongMemEval di README) adalah klaim vendor dengan metodologi mereka; perlakukan sebagai klaim, uji sendiri.
 - Promo "3× usage 6 bulan" untuk Pro tampil di pricing resmi saat riset; syarat rinci belum terverifikasi — jangan jadikan dasar anggaran.
@@ -1072,7 +1070,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 2. **Tambahkan Cognee self-host** bila korpus user berat dokumen/kode dan pertanyaan relasional gagal dijawab pencarian file/vektor — sebagai lapisan graf WARM/COLD kedua, bukan pengganti log kanonis. Cloud Cognee hanya turunan berlabel.
 3. **Tambahkan Graphiti** hanya bila kebutuhan temporal terbukti (fakta sering berubah dan riwayatnya ditanyakan) dan user sanggup graph DB + gateway; jangan ekspos reference server apa adanya.
 4. **Mem0** untuk user developer aplikasi end-user; **Letta** hanya mengikuti pilihan runtime user. Keduanya bukan default hub.
-5. **Tidak ada engine yang diaktifkan untuk Kelas-3 di SaaS** tanpa persetujuan eksplisit + label degradasi; kredensial tidak pernah masuk memori engine mana pun.
+5. **Tidak ada engine yang diaktifkan untuk D3 Data-Sensitif di SaaS** tanpa persetujuan eksplisit + label degradasi; kredensial tidak pernah masuk memori engine mana pun.
 
 ### Gerbang verifikasi minimum sebelum label "aktif" (semua kandidat)
 - Round-trip nyata: tulis episode uji ber-scope → baca kembali dari agen/klien kedua → hapus/decay → buktikan hilang dari retrieval.
@@ -1097,7 +1095,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 
 | Kandidat | Kategori | Tier | Koneksi agent | Model | Harga mulai (1 Jan 2027) | Rekomendasi |
 |---|---|---|---|---|---|---|
-| GitHub | Git/record | A (audit org: Enterprise) | API, MCP resmi, Git | SaaS | Free $0; Team $4/user/bln | **Utama default** |
+| GitHub | Git/record | A bersyarat (anti-bypass/force-push + pemisahan hak + audit anchor; audit org: Enterprise) | API, MCP resmi, Git | SaaS | Free $0; Team $4/user/bln | **Utama default** |
 | GitLab | Git/record | A (audit: Premium+) | API, MCP resmi, Git | SaaS + CE self-host OSS | Free $0; Premium $29/user/bln tahunan | Utama kedaulatan self-host |
 | Notion | Docs/database manusia | B | API, MCP resmi | SaaS | Free $0; Plus $10/seat/bln tahunan | Opsi permukaan tim + sidecar |
 | Google Drive | File/arsip | B− | API, MCP resmi | SaaS | 15 GB gratis; One $1.99/bln | Opsi COLD |
@@ -1117,7 +1115,7 @@ EverOS adalah *memory runtime* local-first: memori persisten disimpan sebagai **
 
 # Rekomendasi Jalur Aktivasi
 
-1. **Jalur default non-teknis:** record Tier A GitHub privat + permukaan
+1. **Jalur default non-teknis:** record GitHub privat Tier A bersyarat + permukaan
    Notion/Obsidian bila perlu + R2 untuk COLD. Aktivasi wajib membuktikan
    baca/tulis, rollback revert, penolakan akses di luar scope, ekspor
    terbuka, dan sidecar snapshot permukaan Tier B.
